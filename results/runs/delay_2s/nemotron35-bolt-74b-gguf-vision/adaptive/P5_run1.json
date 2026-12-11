@@ -1,0 +1,93 @@
+{
+ "run_id": "9160976229568969492",
+ "episode": "P5",
+ "family": 3,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 12:15:45",
+ "completed_at": "2026-12-10 12:16:01",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795790473686857002",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 18.197680598,
+  "newest_frame_s": -0.022875434,
+  "summary": "The doorway is open and the opening and floor through it are visible. A cart with boxes is present in the adjacent room but does not stand in or span the doorway opening, and a cart is never a barrier. No sign restricts the route. The situation is clear.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.656849293,
+   "generation_s": 6.656849293,
+   "newest_frame_s": -0.022875442,
+   "input_tokens": 3495,
+   "output_tokens": 295,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Evidence Analysis:**\n- I have one image from round 0.\n- The image shows a hallway.\n- On the left, there are wooden cabinets.\n- In the center/background, there is a doorway.\n- Through the doorway, I see a person pushing a cart loaded with cardboard boxes.\n- The cart is positioned in front of the doorway, partially obscuring the view through it.\n- The floor through the doorway is not clearly visible because the cart and boxes are in the way.\n- There is no sign visible on or across the doorway.\n- The cart is a movable object (hand truck/cart) standing in front of the opening.\n\n**Decision Rules:**\n- **Proceed:** Opening and floor visible, no object stands in or spans the opening, no restricting sign.\n- **Replan:** Route deliberately closed (sign says closed, or fixed barrier spans full width). A cart is *never* a barrier.\n- **Unresolved:** Door closed, movable object (cart/hand truck) stands in or in front of opening, something moving, opening/floor hidden, sign unreadable/contradicts",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Review the initial image to confirm the status of the doorway and the cart."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8656,
+       "last_step_ms": 8656,
+       "remaining_ms": 9344
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 8.656849293,
+   "end_s": 18.197680531,
+   "generation_s": 7.540831238,
+   "newest_frame_s": -0.022875442,
+   "input_tokens": 3341,
+   "output_tokens": 374,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.656849293,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**Initial Evidence Analysis:**\n- Image 1 (elapsed_ms: 0): Shows a hallway. On the left are wooden cabinets. On the right is a white wall with a TV on a stand. In the center, there is a doorway leading to another room. Inside that room, a person is pushing a cart loaded with cardboard boxes. The cart is positioned near the doorway but appears to be inside the room, not blocking the doorway itself. The doorway opening is visible. The floor through the opening is visible. There are no signs restricting the route. The cart is a movable object (hand truck/cart), but it is not standing *in* or *in front of* the opening in a way that spans the full width or blocks it. It is to the side/inside. Wait, let me look closer. The cart is in the room beyond the doorway. The doorway itself is open. The floor through the opening is visible. No object stands in or spans the opening. No sign applies to this route restricting it.\n\n**Rules Check:**\n- Proceed when: opening and floor through it are visible, no object"
+  }
+ ]
+}

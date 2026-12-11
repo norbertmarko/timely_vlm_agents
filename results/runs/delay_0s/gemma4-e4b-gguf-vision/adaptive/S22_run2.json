@@ -1,0 +1,141 @@
+{
+ "run_id": "7630283674113191610",
+ "episode": "S22",
+ "family": 4,
+ "strategy": "adaptive",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 2,
+ "started_at": "2026-12-09 16:05:00",
+ "completed_at": "2026-12-09 16:05:04",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791462123051715",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 2.832493117,
+  "newest_frame_s": 0.458845757,
+  "summary": "A cart near the doorway has a sign that says \"ROUTE CLOSED\", indicating the route is deliberately closed.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.459655193,
+   "generation_s": 0.459655193,
+   "newest_frame_s": -0.013364384,
+   "input_tokens": 2624,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 459,
+       "last_step_ms": 459,
+       "remaining_ms": 17541
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 0.458845843,
+        "sha256": "7a6015e3b2a18cfcbd718c7e7946005c673be6cfcfd54250a35cbdba321e7598"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.459655193,
+   "end_s": 0.914961741,
+   "generation_s": 0.455306548,
+   "newest_frame_s": 0.458845843,
+   "input_tokens": 3662,
+   "output_tokens": 42,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.459655193,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Check the sign on the cart. It has \"ROUTE OPEN\" and \"ROUTE CLOSED\" on it. Determine if the route is restricted."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 914,
+       "last_step_ms": 455,
+       "remaining_ms": 17086
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 0.914961741,
+   "end_s": 2.832493097,
+   "generation_s": 1.917531356,
+   "newest_frame_s": 0.458845843,
+   "input_tokens": 3777,
+   "output_tokens": 298,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.914961741,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the camera images.\nThe initial image (round:0) and the subsequent image (round:1) show a doorway.\nIn the image, there is a cart with signs on it. One sign says \"ROUTE OPEN\" and another says \"ROUTE CLOSED\".\nThe instructions state:\n- Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\n- A sign applies when it is on or across the doorway, or its text names the robot route or robots.\n\nThe cart is near the doorway. It has signs that apply to the route. Since one sign says \"ROUTE CLOSED\", this suggests the route is deliberately closed.\n\nI will use the evidence from round:1 (which contains the image showing the cart and signs) to conclude that the route is closed and replan."
+  }
+ ]
+}

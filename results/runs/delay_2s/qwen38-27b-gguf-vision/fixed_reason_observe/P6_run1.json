@@ -1,0 +1,159 @@
+{
+ "run_id": "11399703260881932253",
+ "episode": "P6",
+ "family": 4,
+ "strategy": "fixed_reason_observe",
+ "model": "qwen38-27b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 18:26:05",
+ "completed_at": "2026-12-10 18:26:30",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791992716221406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 38.347838754,
+  "newest_frame_s": 18.964429858,
+  "summary": "The doorway on the route to Zone B is blocked by a loaded hand truck (cart) standing directly in the opening, with three cardboard boxes on it. Two camera frames (round 0 and round 2) show the cart in the same position, so it has not been moved. Per the rules a cart/hand truck is never a fixed barrier (so this is not a deliberate closure / replan case), but a movable object standing in the opening makes the situation unresolved. There is no sign, no fixed barrier (tape/chain/board/stacked boxes), and no visible motion. Since the cart remains in the opening and I cannot clear it, I am handing over to the operator to decide whether to wait for the cart to be removed or reroute.",
+  "uncertainty": "The cart may be moved by a person at any time; the route is not deliberately closed, only temporarily blocked by a movable object."
+ },
+ "score": {
+  "class": "late",
+  "timely_correct": false,
+  "correct": true,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 5.84001921,
+   "generation_s": 3.84001921,
+   "newest_frame_s": -0.02088104,
+   "input_tokens": 2802,
+   "output_tokens": 89,
+   "offered_actions": [
+    "reason_again"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "reason_again",
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "A loaded hand truck stands in the doorway opening, blocking the route. Per rules a cart/hand truck is never a barrier (so not replan) but a movable object in the opening means unresolved. No sign, no fixed barrier, no motion visible. Decide whether to wait for newer images or hand over."
+     },
+     "is_error": false,
+     "result": {
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.84001921,
+   "end_s": 12.57552006,
+   "generation_s": 4.73550085,
+   "newest_frame_s": -0.02088104,
+   "input_tokens": 2941,
+   "output_tokens": 121,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 5.84001921,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "The doorway is blocked by a loaded hand truck (cart) standing directly in the opening. Per the rules, a cart or hand truck is never a fixed barrier (so this is not a \"replan\" case), but a movable object standing in the opening makes the situation unresolved. There is no sign, no fixed barrier, and no visible motion. I should wait for newer images to see if the cart is moved.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": true,
+     "result": {
+      "error": "Assessment media storage reached 1 GiB. Delete finished history before collecting more images.",
+      "ok": false
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 16.57552006,
+   "end_s": 21.226005735,
+   "generation_s": 2.650485675,
+   "newest_frame_s": 16.553740296,
+   "input_tokens": 3104,
+   "output_tokens": 96,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 16.57552006,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "I cannot collect newer images because the media storage is full. The situation remains unresolved: a loaded hand truck stands in the doorway opening, blocking the route. Since I cannot wait for newer images and the situation is unresolved (movable object in the opening), I must hand over to the operator.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 18.964429953,
+        "sha256": "d4363253bd61fd4f93b380268fbe3f438b8a4c4931927798044922da1065d75a"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 25.226005735,
+   "end_s": 38.347838836,
+   "generation_s": 11.121833101,
+   "newest_frame_s": 18.964429953,
+   "input_tokens": 4767,
+   "output_tokens": 342,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 25.226005735,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "The newer image (round 2) shows the same scene: a loaded hand truck still standing in the doorway opening, blocking the route. The cart has not moved. Per the rules, a cart/hand truck is never a fixed barrier (so not a replan case), but a movable object standing in the opening makes the situation unresolved. I should wait for newer images to see if it gets moved."
+  }
+ ]
+}

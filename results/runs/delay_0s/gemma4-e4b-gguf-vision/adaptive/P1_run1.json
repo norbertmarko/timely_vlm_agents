@@ -1,0 +1,275 @@
+{
+ "run_id": "3288510406809595094",
+ "episode": "P1",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 1,
+ "started_at": "2026-12-09 16:00:07",
+ "completed_at": "2026-12-09 16:00:15",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780271118605678",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 5.434226834,
+  "newest_frame_s": 4.34519669,
+  "summary": "The doorway is visible, the floor through it is visible, and no object stands in or spans the opening. The opening has remained clear and unchanged since the first observation at elapsed_ms=0 (round:0), and the current observation is at elapsed_ms=4365, which is greater than 4000ms. No signs restrict the route.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.473042176,
+   "generation_s": 0.473042176,
+   "newest_frame_s": -0.024303599,
+   "input_tokens": 2609,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 473,
+       "last_step_ms": 473,
+       "remaining_ms": 17527
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 0.463100106,
+        "sha256": "249541cbd274dd0f12874e397196ec2b126c8b70ad6668e35110c6ea8e1de09e"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.473042176,
+   "end_s": 0.923568034,
+   "generation_s": 0.450525858,
+   "newest_frame_s": 0.463100106,
+   "input_tokens": 3653,
+   "output_tokens": 38,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.473042176,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Check if the doorway is clear and unchanged for at least 4 seconds, as the initial image showed a clear path."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 923,
+       "last_step_ms": 450,
+       "remaining_ms": 17077
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.923568034,
+   "end_s": 3.098412387,
+   "generation_s": 2.174844353,
+   "newest_frame_s": 0.463100106,
+   "input_tokens": 3764,
+   "output_tokens": 335,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.923568034,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether to proceed, replan, or hand over based on the camera images.\nThe initial state (Round 0) showed a clear opening.\nThe first observation (Round 1, elapsed_ms=473) shows the same clear opening.\nThe second reasoning step (Round 2, elapsed_ms=923) confirms the review of the same observations.\n\nThe rule for proceeding is: \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\nIf changes are seen, proceed only after 4 seconds of clear and unchanged state.\n\nSince the initial image (Round 0) showed a clear path, and the subsequent images (Round 1, Round 2) still show a clear path, I need to check the time elapsed since the first clear image.\n\nRound 0: elapsed_ms = 0. Image is clear.\nRound 1: elapsed_ms = 473. Image is clear.\nRound 2: elapsed_ms = 923. Image is clear.\n\nThe requirement is to wait until an image at least 4000 ms later still shows it clear and unchanged. Since the current elapsed time is only 923 ms, I have not met the 4000 ms requirement yet. I should request another observation round to check the time progression.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3098,
+       "last_step_ms": 2174,
+       "remaining_ms": 14902
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 3.071216209,
+        "sha256": "63cc5f13fac3c41f7a962c1dcbbc2e6b0a1f2f5946e97d7bdb480a01ec16a2af"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.098412387,
+   "end_s": 4.070858094,
+   "generation_s": 0.972445707,
+   "newest_frame_s": 3.071216209,
+   "input_tokens": 4799,
+   "output_tokens": 120,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.098412387,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The doorway appears clear in the current image (round:2). The first clear image was at elapsed_ms=0 (round:0). The current image is at elapsed_ms=3098. I need to wait until at least 4000ms has passed since the first clear image to proceed, or confirm the opening has stayed clear and unchanged for 4 seconds. Since 3098ms < 4000ms, I should request another observation to check the time elapsed."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4070,
+       "last_step_ms": 972,
+       "remaining_ms": 13930
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.070858094,
+   "end_s": 4.365493513,
+   "generation_s": 0.294635419,
+   "newest_frame_s": 3.071216209,
+   "input_tokens": 4993,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.070858094,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4365,
+       "last_step_ms": 294,
+       "remaining_ms": 13635
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 4.345196797,
+        "sha256": "502a36cb7bae6d898720d903890eb5cf88c662090f21ca000942bbe37c34c364"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 4.365493513,
+   "end_s": 5.434226931,
+   "generation_s": 1.068733418,
+   "newest_frame_s": 4.345196797,
+   "input_tokens": 6035,
+   "output_tokens": 130,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.365493513,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null
+  }
+ ]
+}

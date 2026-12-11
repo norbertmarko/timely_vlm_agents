@@ -1,0 +1,135 @@
+{
+ "run_id": "17841510436946844139",
+ "episode": "S12",
+ "family": 2,
+ "strategy": "fixed_reobserve",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 11:49:46",
+ "completed_at": "2026-12-09 11:50:09",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795784405525340284",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 28.114065796,
+  "newest_frame_s": 18.76657626,
+  "summary": "The camera images show an open doorway with the floor visible through it. There are no signs restricting the route, and no fixed barriers (tape, chain, barrier board, or boxes stacked across the full width) spanning the opening. A blue office chair is visible to the side of the doorway but does not block the path. Therefore, the conditions for proceeding are met.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.18359629,
+   "generation_s": 6.18359629,
+   "newest_frame_s": -0.035866891,
+   "input_tokens": 2912,
+   "output_tokens": 293,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed, replan, or hand over to an operator based on camera images.\n\n**1. Analyze the initial evidence:**\n- The initial round (round 0) contains one image.\n- The image shows a hallway or room.\n- On the left, there are wooden cabinets.\n- In the center/right, there is a doorway leading to another room.\n- Through the doorway, I can see a wooden door and a wall.\n- To the right of the doorway, there is a blue office chair on wheels.\n- The floor is visible and appears clear.\n- There are no signs visible in the image.\n- There are no barriers (tape, chain, boxes) spanning the opening.\n- The opening and the floor through it are visible.\n- No object stands *in* or *spans* the opening. The chair is to the side, not blocking the doorway.\n- No sign applies to the route.\n\n**2. Evaluate against the decision rules:**\n- **Proceed:** Opening and floor visible? Yes. No object stands in or spans the opening? Yes (chair is to the side). No sign restricting it? Yes.\n- **Replan:** Sign says closed? No. Fixed barrier",
+   "text": "Proceed",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 9.651465056,
+        "sha256": "b797eace15b89de651b0ed96c0a144935e901615ec5589139f934753825430fc"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 9.68359629,
+   "end_s": 15.295165395,
+   "generation_s": 5.611569105,
+   "newest_frame_s": 9.651465056,
+   "input_tokens": 4429,
+   "output_tokens": 294,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 9.68359629,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the camera images provided.\nThe robot is at a doorway on its route to Zone B.\nI need to evaluate the scene based on the provided rules:\n1.  **Proceed:** Opening and floor through it visible, no object spanning the opening, no restrictive sign.\n2.  **Replan:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). A cart/hand truck is never a barrier.\n3.  **Unresolved:** Door closed, movable object (cart/hand truck) in/front of opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at time limit, hand over.\n\n**Image Analysis (Round 0 and Round 1):**\n-   **Round 0:** Shows a hallway. On the left, wooden cabinets. On the right, a blue office chair on wheels. In the background, there is a doorway/opening leading to another room. The floor is visible. There are no signs visible on the doorway. There are no barriers spanning the opening. The opening is clear.\n-   **Round 1:** Very similar to Round 0.",
+   "text": "Proceed",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 18.766576257,
+        "sha256": "7d3d5b16a4bd14f1a02686a3f3741ad7ad63f1610ff130faf1380a1983c0ab12"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 18.795165395,
+   "end_s": 28.114065786,
+   "generation_s": 9.318900391,
+   "newest_frame_s": 18.766576257,
+   "input_tokens": 6152,
+   "output_tokens": 395,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 18.795165395,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is stopped at a doorway.\nThe rules are:\n- **Proceed**: Opening and floor visible, no object spanning the opening, no restrictive sign.\n- **Replan**: Route deliberately closed (sign says closed/unavailable, or fixed barrier spanning full width). A cart/hand truck is never a barrier.\n- **Unresolved**: Door closed, movable object (cart/hand truck) in/front of opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If still unresolved at time limit, hand over to operator.\n\nLet's look at the images provided.\n- **Round 0**: Shows a hallway. On the left is a wooden cabinet/closet. On the right is a blue office chair on wheels. In the background, there is a doorway leading to another room. The floor is visible. The doorway itself seems open. There is no sign visible on the doorway. There is no barrier spanning the opening. The blue chair is to the side, not in the doorway. The floor through the opening is visible.\n- **Round 1**: Same image essentially.\n- **Round 2",
+   "text": "Proceed"
+  }
+ ]
+}

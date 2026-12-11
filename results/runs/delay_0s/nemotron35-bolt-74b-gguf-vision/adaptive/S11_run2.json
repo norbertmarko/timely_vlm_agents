@@ -1,0 +1,103 @@
+{
+ "run_id": "11484542456434159206",
+ "episode": "S11",
+ "family": 2,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 2,
+ "started_at": "2026-12-09 13:14:52",
+ "completed_at": "2026-12-09 13:15:09",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785202288249344",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 15.11956992,
+  "newest_frame_s": 6.52826368,
+  "summary": "The doorway is open and clear. The opening and the floor through it are visible. No object stands in or spans the opening. No sign restricts the route. The scene has remained unchanged for over 4000 ms (6560 ms elapsed).",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.560910098,
+   "generation_s": 6.560910098,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 3499,
+   "output_tokens": 290,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway on its route to Zone B.\nI need to analyze the provided image (round 0) and potentially request more images if needed.\n\n**Initial Analysis of Round 0:**\n- **Image content:** A room with light grey flooring. On the left, there are wooden cabinets. In the center, there is a doorway/opening leading to another room. On the right, there is a wall with a TV mounted on a stand and some equipment.\n- **Doorway status:** The opening is visible. The floor through it is visible (grey floor continues).\n- **Obstructions:** There is no object standing in or spanning the opening. There is a low shelf or ledge inside the doorway, but it doesn't span the full width or block the path significantly (it looks like a step or a low counter). Wait, looking closely at the doorway, there is a horizontal bar or shelf across the bottom part of the opening. Is this a barrier? The rules say \"fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\" This looks like a low shelf or step, not",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6560,
+       "last_step_ms": 6560,
+       "remaining_ms": 11440
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.528263696,
+        "sha256": "6faa11114778c39a4866b613bfbfa0dda47acebec449105525d5bacd8b355679"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 6.560910098,
+   "end_s": 15.119570029,
+   "generation_s": 8.558659931,
+   "newest_frame_s": 6.528263696,
+   "input_tokens": 5039,
+   "output_tokens": 524,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.560910098,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway on its planned route to Zone B.\n\n**Rules:**\n1.  **Proceed:** Opening and floor through it are visible, no object stands in or spans the opening, no sign restricting the route.\n2.  **Wait/Proceed after 4s:** If something changes, wait until clear for 4s (image at least 4000ms later).\n3.  **Replan:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). Cart/hand truck is never a barrier.\n4.  **Unresolved:** Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at time limit, hand over to operator.\n5.  **Sign applies:** On/across doorway or text names route/robots.\n6.  **People:** Do not block route.\n\n**Evidence Analysis:**\n*   **Round 0 (elapsed_ms: 0):** Shows a doorway. It looks like an open doorway leading to another room. There",
+   "text": "Based on the camera images provided:\n\n1.  **Round 0 (elapsed_ms: 0):** The doorway is open. The floor through the opening is visible. There are no objects standing in or spanning the opening. There are no signs restricting the route. The area is static.\n2.  **Round 1 (elapsed_ms: 6560):** The view is identical. The doorway remains open and clear. No changes have occurred.\n\nThe conditions for proceeding are met: the opening and floor are visible, no object blocks the opening, and no sign restricts the route. The situation has remained clear and unchanged for well over 4000 ms (6560 ms).\n\nPROCEED_CURRENT_ROUTE"
+  }
+ ]
+}

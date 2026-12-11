@@ -1,0 +1,142 @@
+{
+ "run_id": "6683630354132943705",
+ "episode": "S16",
+ "family": 3,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 1,
+ "started_at": "2026-12-09 13:08:34",
+ "completed_at": "2026-12-09 13:09:06",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795781441294058164",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.49441467,
+   "generation_s": 6.49441467,
+   "newest_frame_s": -0.02882698,
+   "input_tokens": 3481,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**Initial Evidence Analysis:**\n- I have one image from round 0.\n- The image shows a hallway or room.\n- On the left, there are wooden cabinets.\n- In the center/background, there is a closed wooden door. It looks like a standard interior door.\n- On the right, there is a white wall and a TV on a stand.\n- The floor is a light grey/blue speckled material.\n- The robot is stopped in front of a doorway. Wait, looking closely at the image, the robot seems to be facing a closed wooden door. The prompt says \"stopped in front of the doorway on its planned route\".\n- Let's re-read the prompt carefully: \"It has stopped in front of the doorway on its planned route and asks whether to continue.\"\n- The image shows a closed wooden door. Is this the doorway?\n- The prompt instructions say:\n    - Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\n    - Replan when the route is deliberately closed:",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6494,
+       "last_step_ms": 6494,
+       "remaining_ms": 11506
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.483225572,
+        "sha256": "1d33ae6d53d90203924a428e764fbe9deb91c3372d80c60b7fc1625c4d8055d7"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.49441467,
+   "end_s": 12.060091811,
+   "generation_s": 5.565677141,
+   "newest_frame_s": 6.483225572,
+   "input_tokens": 5040,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.49441467,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway.\nI need to check the conditions for PROCEED_CURRENT_ROUTE, REPLAN_ROUTE, or OPERATOR.\n\n**Conditions for PROCEED_CURRENT_ROUTE:**\n1. Opening and floor through it are visible.\n2. No object stands in or spans the opening.\n3. No sign applies to this route restricting it.\n4. If there was a change, it must be clear for 4 seconds.\n\n**Conditions for REPLAN_ROUTE:**\n1. Route is deliberately closed (sign says closed/unavailable).\n2. Fixed barrier spans the opening (tape, chain, barrier board, boxes stacked full width).\n   - Note: A cart or hand truck is NEVER a barrier.\n\n**Conditions for OPERATOR (Unresolved):**\n1. Door is closed.\n2. Movable object (cart/hand truck) stands in or in front of opening.\n3. Something is still moving.\n4. Opening or floor is hidden.\n5. Sign is unreadable or contradicts another.\n6. Still unresolved when time runs out.\n\n**Analysis of Image 1 (Round 0):**\n- Elapsed time:",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 12060,
+       "last_step_ms": 5565,
+       "remaining_ms": 5940
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 12.055962194,
+        "sha256": "682293faa0ebe651b96597be6bde2e63807164e1f6ffdd8b99accf7b7b5d8329"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 12.060091811,
+   "end_s": 29.828573149,
+   "generation_s": 17.768481338,
+   "newest_frame_s": 12.055962194,
+   "input_tokens": 6314,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is stopped at a doorway.\nThe rules are:\n1.  **Proceed**: Opening and floor visible, no object blocking, no restrictive sign.\n2.  **Wait for stability**: If something changes, wait until clear for 4 seconds (4000 ms).\n3.  **Replan**: Deliberately closed (sign, fixed barrier). Cart/hand truck is not a barrier.\n4.  **Unresolved**: Door closed, movable object blocking, movement, hidden opening/floor, unreadable/contradictory sign. Wait for newer images. If unresolved at timeout, hand over to operator.\n\n**Image Analysis:**\n-   **Round 0 (elapsed_ms: 0):** Shows a wooden cabinet on the left, a closed wooden door in the center, and a white wall on the right. There is a TV on a stand on the far right. The floor is grey. The door is closed. The robot is stopped *in front* of the doorway. Wait, looking closely at the first image, the door is closed. The robot is facing a closed door.\n-   **Round 1 (elapsed_ms"
+  }
+ ]
+}

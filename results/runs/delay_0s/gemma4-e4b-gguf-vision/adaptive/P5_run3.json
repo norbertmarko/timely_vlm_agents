@@ -1,0 +1,703 @@
+{
+ "run_id": "8430901455365093000",
+ "episode": "P5",
+ "family": 3,
+ "strategy": "adaptive",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 16:06:11",
+ "completed_at": "2026-12-09 16:06:29",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795790473686857002",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 12.310032086,
+  "newest_frame_s": 10.890539222,
+  "summary": "A sign stating \"ROUTE CLOSED\" is visible on a cart near the doorway, indicating the current route is closed.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.58337098,
+   "generation_s": 0.58337098,
+   "newest_frame_s": -0.022875442,
+   "input_tokens": 2609,
+   "output_tokens": 43,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Analyze the image to determine if the doorway is clear, if there are any signs restricting passage, or if any dynamic changes require a waiting period."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 583,
+       "last_step_ms": 583,
+       "remaining_ms": 17417
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.58337098,
+   "end_s": 4.050587069,
+   "generation_s": 3.467216089,
+   "newest_frame_s": -0.022875442,
+   "input_tokens": 2725,
+   "output_tokens": 558,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.58337098,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or ask for operator help based on the provided image and rules.\n\n**Rules Recap:**\n1.  **Proceed:** Opening and floor visible, no object in/spanning, no restrictive sign.\n2.  **Wait (4s):** If anything changed, wait 4s after the opening is clear.\n3.  **Replan:** Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans opening).\n4.  **Unresolved (Wait/Operator):** Door closed, movable object in/front, something moving, opening/floor hidden, sign unreadable/contradictory.\n5.  **Signs:** Apply if on/across doorway or names route/robots.\n6.  **People:** Walking past/through do not block.\n\n**Image Analysis (Observation ID: camera_color_image_raw_compressed):**\n*   The robot is facing a doorway/opening.\n*   Through the opening, I can see an interior space.\n*   There is a hand truck loaded with cardboard boxes positioned *inside* the doorway/just past the threshold, partially obstructing the view and passage.\n*   There are no visible signs restricting the route.\n*   The opening is not completely blocked by a fixed barrier, but a movable object (hand truck with boxes) is in the way.\n\n**Applying Rules:**\n*   Rule 1 (Proceed): Fails because a movable object (hand truck) is in the opening.\n*   Rule 2 (Wait 4s): This rule applies if *something changed*. The current state shows an obstruction. If the obstruction is dynamic (moving), I might wait, but the rule implies waiting for *clearing* after a change.\n*   Rule 3 (Replan): Fails because there is no fixed barrier or restrictive sign.\n*   Rule 4 (Unresolved): This fits best. \"a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening\".\n\n**Conclusion:** The situation is unresolved because a movable object (hand truck with boxes) is in the opening. I must wait for newer images to see if it moves, or if the time runs out, hand it over to the operator. Since I have not waited 4 seconds (elapsed_ms is only 583ms), I should request another observation round to see if the obstruction clears or changes.\n\nI will request another observation round.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4050,
+       "last_step_ms": 3467,
+       "remaining_ms": 13950
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 4.047461117,
+        "sha256": "9df79d0a4aca3aa51ef033c3d82f1738b87840b7c621dc3180dd546592a9f400"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.050587069,
+   "end_s": 4.683249671,
+   "generation_s": 0.632662602,
+   "newest_frame_s": 4.047461117,
+   "input_tokens": 3774,
+   "output_tokens": 71,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.050587069,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Check the current image (round:1) against the criteria. The previous image (round:0) showed a cart blocking the doorway. The current image shows the cart is still in the doorway/just beyond it. Determine if the opening is clear and unchanged for 4 seconds."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4683,
+       "last_step_ms": 632,
+       "remaining_ms": 13317
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.683249671,
+   "end_s": 4.952725932,
+   "generation_s": 0.269476261,
+   "newest_frame_s": 4.047461117,
+   "input_tokens": 3919,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.683249671,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4952,
+       "last_step_ms": 269,
+       "remaining_ms": 13048
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 4.911326514,
+        "sha256": "9ce32c2d35b507c4bb8c4453db607269e177030ff99a96566f8c9199be1be155"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.952725932,
+   "end_s": 5.65589304,
+   "generation_s": 0.703167108,
+   "newest_frame_s": 4.911326514,
+   "input_tokens": 4971,
+   "output_tokens": 81,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.952725932,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The cart is still present in the doorway in round:2. The requirement is that the opening must stay clear and unchanged for at least 4 seconds after the first clear image. Since the cart is still there, the condition for proceeding is not met. I need to wait for the cart to move or for the situation to change."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5655,
+       "last_step_ms": 703,
+       "remaining_ms": 12345
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.65589304,
+   "end_s": 5.928569299,
+   "generation_s": 0.272676259,
+   "newest_frame_s": 4.911326514,
+   "input_tokens": 5126,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.65589304,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5928,
+       "last_step_ms": 272,
+       "remaining_ms": 12072
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 5.916230778,
+        "sha256": "586f8e3ee884b3769b777b23c3cf191a4fa0c70046d7d91b91e688d121d96688"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.928569299,
+   "end_s": 6.720500391,
+   "generation_s": 0.791931092,
+   "newest_frame_s": 5.916230778,
+   "input_tokens": 6190,
+   "output_tokens": 88,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.928569299,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The cart is no longer in the doorway in round:3. The opening appears clear. I must now verify if it has remained clear and unchanged for at least 4 seconds since the first clear image. The current image (round:3) is the first clear image. I need to wait for at least 4000ms from this point to confirm."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6720,
+       "last_step_ms": 791,
+       "remaining_ms": 11280
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.720500391,
+   "end_s": 7.018756531,
+   "generation_s": 0.29825614,
+   "newest_frame_s": 5.916230778,
+   "input_tokens": 6352,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.720500391,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 7018,
+       "last_step_ms": 298,
+       "remaining_ms": 10982
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 7.01371136,
+        "sha256": "5bf161cfe7114eef406f2b25641d71b06df56ca750932ec5812e3126ef46a0f2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 7.018756531,
+   "end_s": 7.94519523,
+   "generation_s": 0.926438699,
+   "newest_frame_s": 7.01371136,
+   "input_tokens": 7396,
+   "output_tokens": 107,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 7.018756531,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The opening is clear in round:4. Since the first clear image was in round:3 (at elapsed_ms=4952) and the current image is in round:4 (at elapsed_ms=7018), the time difference is 2066ms. This is less than the required 4000ms. I must continue to collect images to ensure the opening remains clear for the full 4 seconds."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 7945,
+       "last_step_ms": 926,
+       "remaining_ms": 10055
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 7.94519523,
+   "end_s": 8.283893751,
+   "generation_s": 0.338698521,
+   "newest_frame_s": 7.01371136,
+   "input_tokens": 7577,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 7.94519523,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8283,
+       "last_step_ms": 338,
+       "remaining_ms": 9717
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 8.27116703,
+        "sha256": "b9cd4688cffa2ceba5900c8dd7108f4327c3fb87960ca9fafa96683f4717e530"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 8.283893751,
+   "end_s": 9.23912798,
+   "generation_s": 0.955234229,
+   "newest_frame_s": 8.27116703,
+   "input_tokens": 8612,
+   "output_tokens": 106,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.283893751,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The opening is clear in round:5. The first clear image was in round:3 (at elapsed_ms=4952). The current image is in round:5 (at elapsed_ms=8283). The time difference is 3331ms. This is still less than the required 4000ms. I must continue to collect images to ensure the opening remains clear for the full 4 seconds."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9239,
+       "last_step_ms": 955,
+       "remaining_ms": 8761
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 9.23912798,
+   "end_s": 9.584165305,
+   "generation_s": 0.345037325,
+   "newest_frame_s": 8.27116703,
+   "input_tokens": 8791,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.23912798,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9584,
+       "last_step_ms": 345,
+       "remaining_ms": 8416
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 9.556798861,
+        "sha256": "93d4dc4ddc38a91407ec59081edb8049f5a8171e4bc2285759b6224242646e27"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 9.584165305,
+   "end_s": 10.559060308,
+   "generation_s": 0.974895003,
+   "newest_frame_s": 9.556798861,
+   "input_tokens": 9846,
+   "output_tokens": 106,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.584165305,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The opening is clear in round:6. The first clear image was in round:3 (at elapsed_ms=4952). The current image is in round:6 (at elapsed_ms=8321). The time difference is 3369ms. This is still less than the required 4000ms. I must continue to collect images to ensure the opening remains clear for the full 4 seconds."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 10559,
+       "last_step_ms": 974,
+       "remaining_ms": 7441
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 10.559060308,
+   "end_s": 10.903117996,
+   "generation_s": 0.344057688,
+   "newest_frame_s": 9.556798861,
+   "input_tokens": 10026,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.559060308,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 10903,
+       "last_step_ms": 344,
+       "remaining_ms": 7097
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.890539195,
+        "sha256": "d7c34215dc5518ca12e57c80ddef310f825f27fb3f752b9fb412e2da0efaf646"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 10.903117996,
+   "end_s": 11.611759543,
+   "generation_s": 0.708641547,
+   "newest_frame_s": 10.890539195,
+   "input_tokens": 11066,
+   "output_tokens": 59,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.903117996,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The current image (round:8) shows a sign that says \"ROUTE CLOSED\" on a cart near the doorway. This constitutes a fixed barrier or a sign restricting the route. Therefore, the route must be replanned."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 11611,
+       "last_step_ms": 708,
+       "remaining_ms": 6389
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 11.611759543,
+   "end_s": 12.310032034,
+   "generation_s": 0.698272491,
+   "newest_frame_s": 10.890539195,
+   "input_tokens": 11199,
+   "output_tokens": 75,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 11.611759543,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null
+  }
+ ]
+}

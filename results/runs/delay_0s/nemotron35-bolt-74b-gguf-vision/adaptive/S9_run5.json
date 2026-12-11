@@ -1,0 +1,136 @@
+{
+ "run_id": "1315344507384795916",
+ "episode": "S9",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 5,
+ "started_at": "2026-12-09 13:44:54",
+ "completed_at": "2026-12-09 13:45:26",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795780648794770352",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.700039365,
+   "generation_s": 6.700039365,
+   "newest_frame_s": -0.021504112,
+   "input_tokens": 3485,
+   "output_tokens": 308,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Evidence Analysis:**\n- I have one image from round 0.\n- The image shows a hallway/room.\n- On the left, there are wooden cabinets.\n- In the center/background, there is a doorway leading to another room.\n- The doorway appears open. I can see through it into another room with a wooden door further back.\n- The floor through the opening is visible (grey flooring).\n- There are no objects standing in or spanning the opening.\n- There are no signs visible on or across the doorway.\n- There is a TV on a stand on the right, but it's not blocking the doorway.\n- There are no people moving.\n- The door is open, not closed.\n- No cart or hand truck is blocking the opening.\n\n**Decision Criteria Check:**\n- **Proceed:** Opening and floor through it are visible? Yes. No object stands in or spans the opening? Yes. No sign restricts it? Yes.\n- **Replan:** Is there a sign saying closed? No. Is there a fixed barrier spanning the opening? No.\n- **Unresolved:** Is the door closed",
+   "text": "I will inspect the current doorway image to verify visibility, obstructions, and signs before deciding.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6700,
+       "last_step_ms": 6700,
+       "remaining_ms": 11300
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.674888336,
+        "sha256": "e4e4d86fe32f7d5c3fe778c60abae4fcfad05c2ec48e3d72d66f27a528eafc0d"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.700039365,
+   "end_s": 12.57341801,
+   "generation_s": 5.873378645,
+   "newest_frame_s": 6.674888336,
+   "input_tokens": 5049,
+   "output_tokens": 317,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.700039365,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway on its route to Zone B.\n\n**Rules:**\n1.  **Proceed:** Opening and floor through it are visible, no object stands in or spans the opening, no sign restricting the route.\n2.  **Wait for stability:** If anything changes in/near doorway, proceed only if clear and unchanged for at least 4 seconds (4000 ms). I need to note the elapsed_ms of the first clear image and wait for an image at least 4000 ms later showing it clear.\n3.  **Replan:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). Cart/hand truck is never a barrier.\n4.  **Unresolved:** Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at timeout, hand over to operator.\n5.  **Sign applies:** On/across doorway or text names route/robots.\n6.  **People:** Walking past/through do not block route.\n\n**Current State:**",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Review the latest image to confirm the doorway status, check for any signs, barriers, or moving objects, and determine if the 4-second stability condition is met based on elapsed time."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 12573,
+       "last_step_ms": 5873,
+       "remaining_ms": 5427
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 12.57341801,
+   "end_s": 29.715631657,
+   "generation_s": 17.142213647,
+   "newest_frame_s": 6.674888336,
+   "input_tokens": 4918,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on camera images.\n\n**Initial Analysis:**\n- The robot is stopped at a doorway on its route to Zone B.\n- I need to check the camera images for:\n    - Visibility of the opening and floor through it.\n    - Objects standing in or spanning the opening.\n    - Signs restricting the route.\n    - Movement in or near the doorway.\n    - Closed doors or barriers.\n\n**Image 1 (Round 0):**\n- Shows a hallway.\n- Left side: Wooden cabinets.\n- Right side: White wall, a TV on a stand.\n- Center/Background: A doorway leading to another room.\n- The doorway is open. I can see through it into another room with a wooden door and a table.\n- The floor through the opening is visible (grey flooring).\n- No objects stand in or span the opening.\n- No signs are visible on or across the doorway.\n- No people moving past.\n- The doorway is clearly open and clear.\n\n**Image 2 (Round 1):**\n- Elapsed time: 6700 ms (from the tool output `elapsed_ms: 6700`).\n- Shows the same scene.\n- A person"
+  }
+ ]
+}

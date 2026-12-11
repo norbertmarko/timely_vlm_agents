@@ -1,0 +1,130 @@
+{
+ "run_id": "17580472736113776847",
+ "episode": "S22",
+ "family": 4,
+ "strategy": "fixed_reobserve",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 14:38:37",
+ "completed_at": "2026-12-10 14:38:45",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791462123051715",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 18.198898493,
+  "newest_frame_s": 15.018061885,
+  "summary": "A sign on a cart in the doorway clearly indicates \"ROUTE CLOSED\", which means the current route is deliberately closed.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.814645141,
+   "generation_s": 0.814645141,
+   "newest_frame_s": -0.013364384,
+   "input_tokens": 2191,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.303967821,
+        "sha256": "1387e827145ea8ad2bb56bcc9cc7528f0eacc520ce12742a2d6b3c8a6ce8076e"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.314645141,
+   "end_s": 11.521424046,
+   "generation_s": 3.206778905,
+   "newest_frame_s": 6.303967821,
+   "input_tokens": 3187,
+   "output_tokens": 467,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 6.314645141,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the provided image and rules.\n\n**Rules Recap:**\n1.  **Proceed:** Opening and floor visible, no object in/spanning opening, no restrictive sign.\n2.  **Replan:** Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans opening).\n3.  **Unresolved (Wait/Hand over):** Door closed, movable object in/front, something moving, opening/floor hidden, sign unreadable/contradictory.\n4.  **Sign Applies:** On or across doorway, or text names route/robots.\n5.  **People:** Walking past/through do not block.\n\n**Analysis of the current image (Round 1):**\n1.  **Doorway:** There is a doorway visible in the center background.\n2.  **Obstacles:** There is a cart/hand truck to the right of the doorway.\n3.  **Signs:** The cart has signs on it. One sign says \"ROUTE OPEN\" and another says \"ROUTE CLOSED\".\n4.  **Route Restriction Check:**\n    *   The sign \"ROUTE CLOSED\" is on the cart, which is near the doorway.\n    *   The rule states: \"A sign applies when it is on or across the doorway, or its text names the robot route or robots.\"\n    *   The cart is near the doorway, and it has a sign that says \"ROUTE CLOSED\". This sign applies to the route.\n    *   The rule for Replan states: \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\"\n    *   The sign \"ROUTE CLOSED\" applies to the route.\n\n**Conclusion:** Since a sign that applies to the route says \"ROUTE CLOSED\", the robot should replan.\n\nI will choose the `replan` action.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 15.018061824,
+        "sha256": "a27f6b608eee522674de89a85570c2d9125b8f171c10e21c9b8465f5d6b6e3d7"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 15.021424046,
+   "end_s": 18.198898545,
+   "generation_s": 1.177474499,
+   "newest_frame_s": 15.018061824,
+   "input_tokens": 4349,
+   "output_tokens": 73,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 15.021424046,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,100 @@
+{
+ "run_id": "5910175319606778816",
+ "episode": "P1",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 12:43:49",
+ "completed_at": "2026-12-10 12:44:07",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780271118605678",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 19.400604306,
+  "newest_frame_s": 8.584638354,
+  "summary": "The doorway is open and clear. The opening and the floor through it are visible. No object stands in or spans the opening. No signs restrict the route. The opening has remained clear and unchanged across the observed images (elapsed 0ms and 8618ms).",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.618350131,
+   "generation_s": 6.618350131,
+   "newest_frame_s": -0.024303599,
+   "input_tokens": 3505,
+   "output_tokens": 290,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Analysis:**\n- The robot is stopped at a doorway.\n- I need to check the camera images provided.\n- The initial round (round 0) shows one image.\n- Let's look at the image description and the image itself.\n- The image shows a hallway/room.\n- On the left: wooden cabinets.\n- In the center/background: an open doorway leading to another room.\n- Through the doorway: I can see a wooden door further back, a white wall, and some equipment (maybe a table or cart).\n- On the right: a white wall and a TV on a stand.\n- Floor: grey speckled flooring.\n- Is the opening visible? Yes.\n- Is the floor through it visible? Yes.\n- Is there an object standing in or spanning the opening? No. The doorway is open.\n- Is there a sign restricting it? I don't see any signs on the doorway itself.\n- Is anything moving? It's a static image, but I need to check if there are changes over time.\n- The prompt says: \"If you have seen anything change in or near the",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8618,
+       "last_step_ms": 8618,
+       "remaining_ms": 9382
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 8.58463848,
+        "sha256": "3e22f53ae0690cb4ad7a282412f7deb9b50fa3c3d2467381802b705214a6f72e"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 8.618350131,
+   "end_s": 19.4006044,
+   "generation_s": 8.782254269,
+   "newest_frame_s": 8.58463848,
+   "input_tokens": 4794,
+   "output_tokens": 376,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.618350131,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway.\nI need to check the conditions for PROCEED_CURRENT_ROUTE, REPLAN_ROUTE, or OPERATOR.\n\n**Conditions for PROCEED_CURRENT_ROUTE:**\n- Opening and floor through it are visible.\n- No object stands in or spans the opening.\n- No sign that applies to this route restricts it.\n- If there was a change, it must stay clear for 4 seconds.\n\n**Conditions for REPLAN_ROUTE:**\n- Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans opening).\n- Note: A cart or hand truck is never a barrier.\n\n**Conditions for OPERATOR (Unresolved):**\n- Door is closed.\n- Movable object (cart/hand truck) stands in or in front.\n- Something is moving.\n- Opening or floor is hidden.\n- Sign is unreadable or contradicts.\n\n**Analysis of Image 1 (Round 0, elapsed_ms=0):**\n- Shows a doorway.\n- To the left: wooden cabinets.\n- To the right: a wall with a TV on a stand.\n- Through the doorway: I see a hallway/"
+  }
+ ]
+}

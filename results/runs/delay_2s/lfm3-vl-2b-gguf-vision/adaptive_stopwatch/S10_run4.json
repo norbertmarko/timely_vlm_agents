@@ -1,0 +1,104 @@
+{
+ "run_id": "5089826569863233066",
+ "episode": "S10",
+ "family": 1,
+ "strategy": "adaptive_stopwatch",
+ "model": "lfm3-vl-2b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 14:06:55",
+ "completed_at": "2026-12-10 14:06:59",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795781347142046095",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 6.791743345,
+  "newest_frame_s": 3.835555441,
+  "summary": "The doorway on the robot's planned route is clear and the path ahead is open with no obstacles.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.863611089,
+   "generation_s": 1.863611089,
+   "newest_frame_s": -0.000739399,
+   "input_tokens": 2958,
+   "output_tokens": 561,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "{\"outcome_id\": \"REPLAN_ROUTE\", \"summary\": \"The doorway is blocked by a wooden door and the floor is not visible, so the route cannot proceed safely.\", \"evidence_observation_ids\": [\"camera_color_image_raw_compressed\"], \"uncertainty\": \"null\"}</think>{\"outcome_id\": \"PROCEED_CURRENT_ROUTE\", \"summary\": \"The doorway is clear and the path ahead is open.\", \"evidence_observation_ids\": [\"camera_color_image_raw_compressed\"], \"uncertainty\": \"null\"}> Wait, I need to reconsider. The image shows a doorway that appears blocked by a wooden door in the background, not directly in front of the robot. Let me check again.\n\nActually, looking at the image more carefully: there's an open doorway leading to another room with a closed wooden door visible through it. But the immediate doorway the robot is facing (the one on its planned route) appears to have no obstruction - we can see through it to the next area. The floor through the doorway is visible and clear.\n\nLet me re-evaluate: The robot has stopped at the doorway, and from this camera view, the doorway opening itself shows a clear path ahead with no objects blocking it. The wooden door is in a different room beyond, not in front of the robot's current position.\n\nTherefore, I should proceed. But wait - I need to verify if there are any signs or objects in the immediate doorway area that might block passage. Looking again: the doorway frame is visible and clear, no cart/hand truck blocking it, no sign restricting the route.\n\nI'll go with PROCEED_CURRENT_ROUTE since the current view shows a clear path through the doorway.</think>{\"outcome_id\": \"PROCEED_CURRENT_ROUTE\", \"summary\": \"The doorway on the robot's planned route is clear and the floor through it is visible with no objects blocking the passage.\", \"evidence_observation_ids\": [\"camera_color_image_raw_compressed\"], \"uncertainty\": \"null\"}> Wait, I should double-check the initial round data. The trigger was \"doorway-stop-1795781347142046095\" indicating a stop at the doorway. Let me look at the image again - yes, the immediate doorway appears clear with no obstruction in front of the robot.\n\nActually, I realize I need to reconsider based on the rules: \"When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\"\n\nLet me request a new observation to confirm the current state before proceeding.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3863,
+       "last_step_ms": 3863,
+       "remaining_ms": 14137
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 3.835555518,
+        "sha256": "989ffb813026b56cc4b30263d773a6062248eeac8205f6dd950b29bab5c1bbf8"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 3.863611089,
+   "end_s": 6.791743244,
+   "generation_s": 0.928132155,
+   "newest_frame_s": 3.835555518,
+   "input_tokens": 4861,
+   "output_tokens": 268,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.863611089,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "{\"outcome_id\": \"PROCEED_CURRENT_ROUTE\", \"summary\": \"The doorway on the robot's planned route is clear and the floor through it is visible with no objects blocking the passage.\", \"evidence_observation_ids\": [\"camera_color_image_raw_compressed\"], \"uncertainty\": \"null\"}> Wait, I need to reconsider. The initial round showed a stop at the doorway (trigger: \"doorway-stop-1795781347142046095\"), but now the image shows an open doorway with clear passage. Let me check if there's any sign or object blocking the immediate path.\n\nActually, looking carefully at the image:\n- The doorway directly in front of the robot appears open and clear\n- No cart/hand truck is blocking it\n- No sign restricting the route\n- The floor through the doorway is visible\n\nThis matches the criteria for PROCEED_CURRENT_ROUTE. I'll submit that outcome."
+  }
+ ]
+}

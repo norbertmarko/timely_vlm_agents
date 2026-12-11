@@ -1,0 +1,228 @@
+{
+ "run_id": "887744911974076942",
+ "episode": "S22",
+ "family": 4,
+ "strategy": "adaptive",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 15:12:01",
+ "completed_at": "2026-12-10 15:12:08",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791462123051715",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 14.170909757,
+  "newest_frame_s": 9.098254397,
+  "summary": "A cart is positioned in front of the doorway with a sign that explicitly states \"ROUTE CLOSED\", which constitutes a fixed barrier/restriction on the route.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.456181694,
+   "generation_s": 0.456181694,
+   "newest_frame_s": -0.013364384,
+   "input_tokens": 2620,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 2456,
+       "last_step_ms": 2456,
+       "remaining_ms": 15544
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 2.455336852,
+        "sha256": "a0b056cdbc8d72c81a815d1a1f181d512c465e05abac55bff186d89b925d38e4"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 2.456181694,
+   "end_s": 4.843333348,
+   "generation_s": 0.387151654,
+   "newest_frame_s": 2.455336852,
+   "input_tokens": 3671,
+   "output_tokens": 26,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 2.456181694,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Check the signs on the cart in relation to the doorway."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4843,
+       "last_step_ms": 2387,
+       "remaining_ms": 13157
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.843333348,
+   "end_s": 9.1020532,
+   "generation_s": 2.258719852,
+   "newest_frame_s": 2.455336852,
+   "input_tokens": 3772,
+   "output_tokens": 351,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.843333348,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether to proceed, replan, or hand over based on the camera images.\nThe current image (from round:1) shows a doorway. To the right of the doorway, there is a cart with signs that say \"ROUTE OPEN\" and \"ROUTE CLOSED\".\n\nThe rules are:\n1.  **Proceed**: When the opening and the floor through it are visible, no object stands in or spans the opening, and no sign restricts it.\n2.  **Wait/Proceed after change**: If anything changed, wait 4 seconds after it's clear and unchanged.\n3.  **Replan**: If the route is deliberately closed by a sign saying it is closed or a fixed barrier spans the opening.\n4.  **Unresolved**: Otherwise (door closed, movable object in front, moving object, hidden opening, unreadable sign).\n\nIn the current image:\n*   The doorway is visible.\n*   There is a cart near the doorway.\n*   The cart has signs: \"ROUTE OPEN\" and \"ROUTE CLOSED\".\n\nThe presence of both \"ROUTE OPEN\" and \"ROUTE CLOSED\" on the same cart, which is positioned near the doorway, constitutes a sign that applies to the route. Since there is a contradictory sign, the situation is unresolved according to the rule: \"Otherwise the situation is unresolved: ... or a sign is unreadable or contradicts another.\"\n\nTherefore, I must wait for newer images to see if the sign changes or if the situation resolves itself. I should request another observation round.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9102,
+       "last_step_ms": 4258,
+       "remaining_ms": 8898
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 9.098254398,
+        "sha256": "8c5a7938d0f52825f5304906aaddc1c5d7e39130c9575c165356ee8fd97f0dc7"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 9.1020532,
+   "end_s": 11.54119687,
+   "generation_s": 0.43914367,
+   "newest_frame_s": 9.098254398,
+   "input_tokens": 4827,
+   "output_tokens": 33,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.1020532,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The cart has a sign that says \"ROUTE CLOSED\". This constitutes a fixed barrier/restriction."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 11541,
+       "last_step_ms": 2439,
+       "remaining_ms": 6459
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 11.54119687,
+   "end_s": 14.170909684,
+   "generation_s": 0.629712814,
+   "newest_frame_s": 9.098254398,
+   "input_tokens": 4935,
+   "output_tokens": 82,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 11.54119687,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null
+  }
+ ]
+}

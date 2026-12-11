@@ -1,0 +1,102 @@
+{
+ "run_id": "7454933118806530549",
+ "episode": "S16",
+ "family": 3,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 12:39:52",
+ "completed_at": "2026-12-10 12:40:11",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795781441294058164",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 20.769253452,
+  "newest_frame_s": 9.389470284,
+  "summary": "The robot is stopped in front of a closed wooden door. The door is a fixed barrier spanning the full width of the opening, which means the route is deliberately closed. There are no signs visible on the door, but the physical barrier itself prevents passage. Therefore, the robot should replan its route.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 9.409585467,
+   "generation_s": 7.409585467,
+   "newest_frame_s": -0.02882698,
+   "input_tokens": 3491,
+   "output_tokens": 348,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed through a doorway, replan, or hand over to an operator based on camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a hallway or room.\n- **Left side:** Wooden cabinets with handles.\n- **Center/Right:** A closed wooden door. It looks like a standard interior door.\n- **Floor:** Grey, speckled flooring.\n- **Right side:** A white wall and what looks like a TV stand or cart with wheels.\n- **Doorway:** The robot is stopped \"in front of the doorway on its planned route\". Looking at the image, there is a closed wooden door. The prompt says \"stopped in front of the doorway\". The door is closed.\n- **Rules:**\n    - **Proceed:** Opening and floor through it visible, no object stands in or spans the opening, no sign restricting it.\n    - **Replan:** Route deliberately closed (sign says closed, or fixed barrier spans opening). Cart/hand truck is never a barrier.\n    - **Unresolved:** Door is closed, movable object stands in/front, something moving, opening/floor hidden, sign unreadable/contradicts",
+   "text": "I need to inspect the doorway area more closely to determine if the door is closed, if there are any signs, or if there are any obstructions. The initial image shows a closed wooden door, but I need to verify the details and check for any changes over time as per the rules.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9409,
+       "last_step_ms": 9409,
+       "remaining_ms": 8591
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 9.3894703,
+        "sha256": "6b4e26fcab5d83f1215211a6f349f9d8ffc7470d9a38e4cdc9bef52af5a54d32"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 9.409585467,
+   "end_s": 20.769253361,
+   "generation_s": 9.359667894,
+   "newest_frame_s": 9.3894703,
+   "input_tokens": 4834,
+   "output_tokens": 437,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.409585467,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway.\nI need to check the rules:\n1.  **Proceed**: Opening and floor visible, no object blocking, no restricting sign.\n2.  **Wait/Proceed after 4s**: If something changed, wait until clear for 4s.\n3.  **Replan**: Deliberately closed (sign saying closed, fixed barrier spanning full width). Cart/hand truck is NOT a barrier.\n4.  **Unresolved**: Door closed, movable object blocking, something moving, opening/floor hidden, sign unreadable/contradictory. If unresolved at timeout, hand over to operator.\n\n**Image 1 (Round 0, elapsed_ms=0):**\n- Shows a hallway.\n- Left side: Wooden cabinets.\n- Center/Right: A closed wooden door. It looks like a standard interior door.\n- Right side: A white wall and a TV on a stand.\n- The door is clearly closed. There is no opening visible through the door.\n- The floor is visible.\n- No signs are visible on the door itself.\n- The door is a fixed barrier. It spans the full width",
+   "text": "I need to inspect the doorway area more closely to determine if the door is closed, if there are any signs, or if there are any obstructions. The initial image shows a closed wooden door, but I need to verify the details and check for any changes over time as per the rules."
+  }
+ ]
+}

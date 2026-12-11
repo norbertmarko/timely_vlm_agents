@@ -1,0 +1,41 @@
+# What the analysis uses and how it names things. Edit this, then `uv run python -m analysis.build`.
+
+# The context size every run's model must have had.
+context_size: 49152
+
+# Display order and names, as in the paper's Table I and Table II. Order is also the colour order
+# (strategies) and the column order (models).
+strategies:
+  immediate: Immediate
+  reason_only: Reason only
+  heuristic_time: Observe once
+  fixed_reobserve: Re-observe twice
+  fixed_reason_observe: Reason, then observe
+  adaptive: Adaptive
+  adaptive_stopwatch: Adaptive + stopwatch
+
+# Strategies that choose their own steps (the comparison H1 makes against every other strategy).
+adaptive: [adaptive, adaptive_stopwatch]
+
+models:
+  lfm3-vl-2b-gguf-vision: LFM3-VL 2B
+  gemma4-e4b-gguf-vision: Gemma 4 E4B
+  qwen35-4b-gguf-vision: Qwen 3.5 4B
+  qwen38-27b-gguf-vision: Qwen 3.8 27B
+  nemotron35-bolt-74b-gguf-vision: Nemotron 3.5 Bolt
+
+families:
+  1: Sufficient, straightforward
+  2: Sufficient, hard to interpret
+  3: Informative later
+  4: Unresolved
+
+# Episodes whose id is a bare P/S number are the main set; the extra takes are never pooled into it.
+main_episode_pattern: '^[PS]\d+$'
+
+# The staleness episode drawn in the action-timeline figure.
+timeline_episode: P5
+
+bootstrap:
+  resamples: 10000
+  seed: 20261208

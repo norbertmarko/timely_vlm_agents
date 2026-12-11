@@ -1,0 +1,442 @@
+{
+ "run_id": "2906333207518730892",
+ "episode": "S8",
+ "family": 1,
+ "strategy": "adaptive_stopwatch",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 1,
+ "started_at": "2026-12-09 16:17:39",
+ "completed_at": "2026-12-09 16:17:49",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795793841162461169",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 7.426815759,
+  "newest_frame_s": 5.949471503,
+  "summary": "The doorway is clear, and the state has been clear for over 4000ms (5973ms in the last observation).",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.67799019,
+   "generation_s": 0.67799019,
+   "newest_frame_s": -0.030543237,
+   "input_tokens": 2716,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 677,
+       "last_step_ms": 677,
+       "remaining_ms": 17323
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 0.640877816,
+        "sha256": "002a76004f649a8f9213097735c6ba1c017a90a62f08c7ffc2882ea917612a40"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.67799019,
+   "end_s": 1.283905393,
+   "generation_s": 0.605915203,
+   "newest_frame_s": 0.640877816,
+   "input_tokens": 3797,
+   "output_tokens": 65,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.67799019,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The doorway appears clear and unobstructed in the current image. The state is 'clear' with held_ms=0. I need to wait for at least 4000ms of 'clear' state before proceeding.",
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 1283,
+       "last_step_ms": 605,
+       "remaining_ms": 16717
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 677,
+       "state": "clear"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 1.283905393,
+   "end_s": 3.485202076,
+   "generation_s": 2.201296683,
+   "newest_frame_s": 0.640877816,
+   "input_tokens": 3951,
+   "output_tokens": 342,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 1.283905393,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether to proceed, replan, or hand over based on the camera images.\nThe robot is stopped at a doorway.\nThe rules are:\n1. Set state to one word for the opening in the newest image: clear, blocked or moving.\n2. Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\n3. When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\n4. If you have seen anything change in or near the doorway, proceed only once the latest stopwatch shows state clear with held_ms of at least 4000. held_ms counts only the state shown next to it; a blocked or moving time never counts as clear.\n5. Replan when the route is deliberately closed (sign or fixed barrier).\n6. Otherwise the situation is unresolved (door closed, movable object, moving, hidden, unreadable sign).\n\nCurrent state from the last observation: `clear` with `held_ms: 677`.\nThe required threshold for proceeding is `held_ms` of at least 4000.\nSince 677 < 4000, I must continue observing or wait. I will request another observation round to check if the state remains clear and if the `held_ms` increases.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3485,
+       "last_step_ms": 2201,
+       "remaining_ms": 14515
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 677,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 3.483976405,
+        "sha256": "3723f1a833f3dd2fd4b861f1d8b407ef77f5d79ea6198a9b934bad5b711a7afd"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.485202076,
+   "end_s": 4.708395972,
+   "generation_s": 1.223193896,
+   "newest_frame_s": 3.483976405,
+   "input_tokens": 5017,
+   "output_tokens": 59,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.485202076,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The state is 'clear' but held_ms is still only 677ms. I must wait for at least 4000ms of 'clear' state before proceeding.",
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4708,
+       "last_step_ms": 1223,
+       "remaining_ms": 13292
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 3485,
+       "state": "clear"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.708395972,
+   "end_s": 5.01263473,
+   "generation_s": 0.304238758,
+   "newest_frame_s": 3.483976405,
+   "input_tokens": 5167,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.708395972,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5012,
+       "last_step_ms": 304,
+       "remaining_ms": 12988
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 3485,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 4.982334146,
+        "sha256": "68ba40c3309bb31f2040530518cbcda2dcd3b143e2490668f77687e003b1eb46"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.01263473,
+   "end_s": 5.622202048,
+   "generation_s": 0.609567318,
+   "newest_frame_s": 4.982334146,
+   "input_tokens": 6237,
+   "output_tokens": 60,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.01263473,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The state is 'clear' but held_ms is still only 3485ms. I need to wait until held_ms is at least 4000ms before proceeding.",
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5622,
+       "last_step_ms": 609,
+       "remaining_ms": 12378
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 5012,
+       "state": "clear"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.622202048,
+   "end_s": 5.97380037,
+   "generation_s": 0.351598322,
+   "newest_frame_s": 4.982334146,
+   "input_tokens": 6387,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.622202048,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5973,
+       "last_step_ms": 351,
+       "remaining_ms": 12027
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 5012,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 5.949471388,
+        "sha256": "ae12f71a3772331a2873e4177f6e3b84635af76a0e4e4ea51b4b226200e0e94f"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.97380037,
+   "end_s": 6.739216754,
+   "generation_s": 0.765416384,
+   "newest_frame_s": 5.949471388,
+   "input_tokens": 7473,
+   "output_tokens": 82,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.97380037,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The state is 'clear' and held_ms is 5012ms, which is greater than 4000ms. The opening and floor through it are visible, no object stands in or spans the opening, and there are no signs restricting the route. Therefore, I should proceed.",
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6739,
+       "last_step_ms": 765,
+       "remaining_ms": 11261
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 5973,
+       "state": "clear"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 6.739216754,
+   "end_s": 7.426815831,
+   "generation_s": 0.687599077,
+   "newest_frame_s": 5.949471388,
+   "input_tokens": 7645,
+   "output_tokens": 84,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.739216754,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null
+  }
+ ]
+}

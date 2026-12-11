@@ -1,0 +1,262 @@
+{
+ "run_id": "3372418419024791199",
+ "episode": "S11",
+ "family": 2,
+ "strategy": "adaptive_stopwatch",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 15:20:35",
+ "completed_at": "2026-12-10 15:20:43",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785202288249344",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 14.63467904,
+  "newest_frame_s": 11.802477056,
+  "summary": "The doorway is clearly visible, unobstructed, and no signs restrict passage. The state has been clear for over 4000ms in the latest observation.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.528402726,
+   "generation_s": 0.528402726,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 2726,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 2528,
+       "last_step_ms": 2528,
+       "remaining_ms": 15472
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 2.517615116,
+        "sha256": "5117041aa2e21750ecf5c5d178649265ec8b8357016e14a9940671ae606fcfa9"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 2.528402726,
+   "end_s": 6.974804863,
+   "generation_s": 2.446402137,
+   "newest_frame_s": 2.517615116,
+   "input_tokens": 3795,
+   "output_tokens": 363,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 2.528402726,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether to proceed, replan, or hand over based on the current camera image.\nThe previous state was \"clear\" for 0ms in round 1.\nThe current image (from round 1) shows the doorway is clear. The floor through it is visible, and no object stands in or spans the opening. There are no visible signs restricting the route.\n\nThe rule states: \"When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\"\nSince the previous state was \"clear\" (from round 0, though the stopwatch in round 1 shows 0ms held, implying the state was just observed/confirmed), and the current image confirms it is clear, I need to check the holding time requirement if there was a change.\n\nThe rule also states: \"If you have seen anything change in or near the doorway, proceed only once the latest stopwatch shows state clear with held_ms of at least 4000.\"\n\nIn round 0, the state was not explicitly given in the observation payload, but the trigger was `robot_stopped_at_doorway`.\nIn round 1, the state is \"clear\" and `held_ms` is 0. This suggests the state just became clear or was confirmed in the current frame.\n\nSince the state is clear and the holding time is 0ms, I must continue observing to meet the 4000ms requirement before proceeding.\n\nI will request another observation round to check the holding time.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6974,
+       "last_step_ms": 4446,
+       "remaining_ms": 11026
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 2528,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 6.972473558,
+        "sha256": "27bdc6953abd59f0363fdbd34f8af8c632921babe76c60abf4ef3b79cb06e077"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.974804863,
+   "end_s": 9.400503203,
+   "generation_s": 0.42569834,
+   "newest_frame_s": 6.972473558,
+   "input_tokens": 4852,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.974804863,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9400,
+       "last_step_ms": 2425,
+       "remaining_ms": 8600
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 6974,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 9.397504496,
+        "sha256": "0ba88bd3c1d459cbdaecd050c062f705541e9400834db330596766c163fba574"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 9.400503203,
+   "end_s": 11.835697584,
+   "generation_s": 0.435194381,
+   "newest_frame_s": 9.397504496,
+   "input_tokens": 5916,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.400503203,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 11835,
+       "last_step_ms": 2435,
+       "remaining_ms": 6165
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 9400,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 11.802477144,
+        "sha256": "8c92430907716d25e4ac9520fa915b875335a5e2579802c31f30d516a17462c2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 11.835697584,
+   "end_s": 14.634678976,
+   "generation_s": 0.798981392,
+   "newest_frame_s": 11.802477144,
+   "input_tokens": 7005,
+   "output_tokens": 86,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 11.835697584,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null
+  }
+ ]
+}

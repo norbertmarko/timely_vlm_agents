@@ -1,0 +1,489 @@
+{
+ "run_id": "13228059487607260066",
+ "episode": "S20",
+ "family": 4,
+ "strategy": "adaptive",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 5,
+ "started_at": "2026-12-09 16:13:13",
+ "completed_at": "2026-12-09 16:13:24",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795786232018016566",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 7.610215626,
+  "newest_frame_s": 6.745563338,
+  "summary": "The route is blocked by a movable object (a grey cart) that has remained in place across all observed time steps. Since the object has not moved to clear the path, the situation is unresolved and requires operator intervention.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.563641029,
+   "generation_s": 0.563641029,
+   "newest_frame_s": -0.03011274,
+   "input_tokens": 2603,
+   "output_tokens": 43,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Analyze the image to determine if the doorway is clear, if there are any signs restricting passage, or if any dynamic changes need to be monitored."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 563,
+       "last_step_ms": 563,
+       "remaining_ms": 17437
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.563641029,
+   "end_s": 3.041371062,
+   "generation_s": 2.477730033,
+   "newest_frame_s": -0.03011274,
+   "input_tokens": 2719,
+   "output_tokens": 396,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.563641029,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or ask for operator help at a doorway.\nI have one image (`camera_color_image_raw_compressed`) from round 0.\nThe image shows a doorway, and in front of it, there is a large, grey, wheeled cart/trolley.\n\nDecision criteria:\n1.  **Proceed:** Opening and floor visible, no object in/spanning, no restricting sign.\n2.  **Wait/Monitor:** If anything changed, wait 4 seconds (4000ms) after the opening is first clear.\n3.  **Replan:** Route is deliberately closed by a sign or fixed barrier (tape, chain, barrier board, boxes across full width).\n4.  **Unresolved/Wait:** Door closed, movable object (cart/hand truck) in/front, moving object, hidden opening/floor, unreadable sign.\n\nAnalysis of the image:\n*   There is a movable object (a grey cart/trolley) standing in front of the doorway.\n*   The criteria state: \"a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening\" leads to the \"Otherwise the situation is unresolved\" category.\n*   Therefore, I cannot proceed.\n*   It is not a fixed barrier or a sign explicitly saying \"closed\" (Replan condition).\n*   Since there is a movable object blocking the path, the situation is unresolved, and I should wait for newer images to see if the object moves.\n\nSince the initial assessment shows an unresolved situation due to a movable object, I must request another observation round to see if the object moves or if the situation changes.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3041,
+       "last_step_ms": 2477,
+       "remaining_ms": 14959
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 3.001398551,
+        "sha256": "239ccf0b8d9155209a10f9ae7546d55154e488a4827643e8501b083c275fcf90"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.041371062,
+   "end_s": 3.650486343,
+   "generation_s": 0.609115281,
+   "newest_frame_s": 3.001398551,
+   "input_tokens": 3787,
+   "output_tokens": 64,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.041371062,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Check the current image (round:1) to see if the object (grey cart) is still blocking the doorway and if the situation has changed since the first image (round:0). The cart is a movable object and thus an unresolved situation."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3650,
+       "last_step_ms": 609,
+       "remaining_ms": 14350
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.650486343,
+   "end_s": 3.914651558,
+   "generation_s": 0.264165215,
+   "newest_frame_s": 3.001398551,
+   "input_tokens": 3925,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.650486343,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3914,
+       "last_step_ms": 264,
+       "remaining_ms": 14086
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 3.883693355,
+        "sha256": "1830d580e45e5dca20c3923c735b8ec4c931624ac606a28a6c9d3165a043f143"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.914651558,
+   "end_s": 4.53310526,
+   "generation_s": 0.618453702,
+   "newest_frame_s": 3.883693355,
+   "input_tokens": 4992,
+   "output_tokens": 66,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.914651558,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The grey cart is still blocking the doorway in the latest image (round:2). Since it is a movable object, the situation remains unresolved according to the rules. I need to wait for further images to see if the cart moves or if the situation changes."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4533,
+       "last_step_ms": 618,
+       "remaining_ms": 13467
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.53310526,
+   "end_s": 4.789463181,
+   "generation_s": 0.256357921,
+   "newest_frame_s": 3.883693355,
+   "input_tokens": 5132,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.53310526,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4789,
+       "last_step_ms": 256,
+       "remaining_ms": 13211
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 4.780523256,
+        "sha256": "2f48343b30c7951b063a9ce0dd56c2a5fee18ce92e63d7c484628fcdf0bdea6e"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.789463181,
+   "end_s": 5.395157278,
+   "generation_s": 0.605694097,
+   "newest_frame_s": 4.780523256,
+   "input_tokens": 6175,
+   "output_tokens": 60,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.789463181,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The grey cart is still blocking the doorway in the latest image (round:3). Since it is a movable object, the situation remains unresolved according to the rules. I will request one more observation round to check for any change."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5395,
+       "last_step_ms": 605,
+       "remaining_ms": 12605
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.395157278,
+   "end_s": 5.683413712,
+   "generation_s": 0.288256434,
+   "newest_frame_s": 4.780523256,
+   "input_tokens": 6309,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.395157278,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5683,
+       "last_step_ms": 288,
+       "remaining_ms": 12317
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 5.65931739,
+        "sha256": "c568f09f78ff9483e9da712a58a023a56e70cafcd4099805a4f14076e8d88838"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.683413712,
+   "end_s": 6.445955882,
+   "generation_s": 0.76254217,
+   "newest_frame_s": 5.65931739,
+   "input_tokens": 7368,
+   "output_tokens": 80,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.683413712,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The grey cart is still blocking the doorway in the latest image (round:4). Since it is a movable object, the situation remains unresolved according to the rules. I have collected 5 observations and the time is advancing, but the obstacle persists. I will request one final observation round before deciding to hand over to the operator."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6445,
+       "last_step_ms": 762,
+       "remaining_ms": 11555
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.445955882,
+   "end_s": 6.751356365,
+   "generation_s": 0.305400483,
+   "newest_frame_s": 5.65931739,
+   "input_tokens": 7522,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.445955882,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6751,
+       "last_step_ms": 305,
+       "remaining_ms": 11249
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.745563294,
+        "sha256": "70a8683cbf98c08cdda38b0f696bf9a128d6cf61060c9a620443ddc682710124"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 6.751356365,
+   "end_s": 7.610215545,
+   "generation_s": 0.85885918,
+   "newest_frame_s": 6.745563294,
+   "input_tokens": 8577,
+   "output_tokens": 94,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.751356365,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null
+  }
+ ]
+}

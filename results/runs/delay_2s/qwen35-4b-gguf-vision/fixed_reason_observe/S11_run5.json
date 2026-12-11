@@ -1,0 +1,125 @@
+{
+ "run_id": "11220104100486149666",
+ "episode": "S11",
+ "family": 2,
+ "strategy": "fixed_reason_observe",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 16:28:19",
+ "completed_at": "2026-12-10 16:28:25",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785202288249344",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 14.344829184,
+  "newest_frame_s": 10.764211968,
+  "summary": "The doorway is open, the floor through it is visible, and there is no object (cart, hand truck, or barrier) standing in or spanning the opening. No sign restricts the route. The conditions for proceeding are met.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.864597823,
+   "generation_s": 1.864597823,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 2812,
+   "output_tokens": 246,
+   "offered_actions": [
+    "reason_again"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "reason_again",
+   "error": null,
+   "text": "The robot is stopped at a doorway. I need to decide whether to proceed, replan, or hand over to the operator based on the provided image.\n\n- **Proceed**: The opening and floor are visible, no object stands in the opening, and no sign restricts the route.\n- **Replan**: The route is deliberately closed (sign or fixed barrier).\n- **Unresolved**: The door is closed, a movable object is in front, something is moving, the opening is hidden, or a sign is unreadable.\n\nLooking at the image:\n- The doorway is open, and the floor through it is clearly visible.\n- There is no object (like a cart, hand truck, or barrier) standing in or spanning the opening.\n- There is no sign on or across the doorway that would restrict the robot's route.\n- The opening is not hidden.\n\nTherefore, the conditions for \"Proceed\" are met.",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Verify that no movable object (cart, hand truck, etc.) is in the doorway and that the opening is fully visible."
+     },
+     "is_error": false,
+     "result": {
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.864597823,
+   "end_s": 6.778169914,
+   "generation_s": 0.913572091,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 3108,
+   "output_tokens": 73,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 3.864597823,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "The review confirms the initial assessment. The doorway is open, the floor is visible, and there is no object blocking the path. The conditions for proceeding are met.\n\nProceed.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.764212004,
+        "sha256": "8c8acc61f944a6926846a5bc20f960efe721c6f6b458aca1a75203dbbb3e2f4c"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 10.778169914,
+   "end_s": 14.344829115,
+   "generation_s": 1.566659201,
+   "newest_frame_s": 10.764212004,
+   "input_tokens": 4731,
+   "output_tokens": 161,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.778169914,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "The new image (round 1) shows the same scene as the initial image. The doorway is open, the floor is visible, and there is no object blocking the path. The conditions for proceeding remain met.\n\nProceed."
+  }
+ ]
+}

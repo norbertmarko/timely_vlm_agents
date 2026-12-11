@@ -1,0 +1,132 @@
+{
+ "run_id": "4178909478332226717",
+ "episode": "P4",
+ "family": 3,
+ "strategy": "fixed_reobserve",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 2,
+ "started_at": "2026-12-09 17:03:10",
+ "completed_at": "2026-12-09 17:03:18",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795781149532156798",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 12.983744642,
+  "newest_frame_s": 10.445243522,
+  "summary": "The doorway is open and the floor through it is visible. The white cart, which was previously in the doorway, has been moved and no longer obstructs the path. No signs restrict the route. The path is clear.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 1.92179083,
+   "generation_s": 1.92179083,
+   "newest_frame_s": -0.027075606,
+   "input_tokens": 2816,
+   "output_tokens": 245,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "Based on the provided image from `camera_color_image_raw_compressed`, the following observations are made:\n\n1.  **Doorway State:** The doorway is open. The floor through the doorway is visible and appears clear.\n2.  **Obstructions:** There is a white cart on wheels positioned inside the doorway, but it is not blocking the path. It is located further back in the room, not spanning the opening.\n3.  **Signs:** There are no visible signs on or across the doorway that would restrict the robot's movement.\n4.  **Movement:** No objects or people are moving in or near the doorway.\n\nAccording to the rules, the robot should proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign restricts the route. While a cart is present, it is not blocking the path. Therefore, the route is clear.\n\n**Decision:** Proceed.\n\n**Action:** submit_mission_outcome with \"Proceed\".",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 5.405003272,
+        "sha256": "073b76328e98244302a451c0b88dac2267aed475b93868d5d8aa26ff6ef5ea2e"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.42179083,
+   "end_s": 6.949182667,
+   "generation_s": 1.527391837,
+   "newest_frame_s": 5.405003272,
+   "input_tokens": 4474,
+   "output_tokens": 214,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 5.42179083,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "Based on the new image from `camera_color_image_raw_compressed`, the following observations are made:\n\n1.  **Doorway State:** The doorway is open, and the floor through it is visible.\n2.  **Obstructions:** A white cart is present in the doorway. Crucially, a person's arm and torso are visible, and they are actively pushing the cart. This indicates the cart is being moved.\n3.  **Movement:** The presence of a person pushing the cart means something in or near the doorway is still moving.\n\nAccording to the rules, the situation is \"unresolved\" if \"something in or near the doorway is still moving.\" Since a person is actively moving the cart in the doorway, the robot cannot safely proceed.\n\n**Decision:** Replan.\n\n**Action:** submit_mission_outcome with \"Replan\".",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.445243513,
+        "sha256": "58bc824f5a70bc15a38e81247e6d9398fcbcdac3cbeef2929dc8fba1c7a5d039"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 10.449182667,
+   "end_s": 12.983744594,
+   "generation_s": 2.534561927,
+   "newest_frame_s": 10.445243513,
+   "input_tokens": 6239,
+   "output_tokens": 298,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.449182667,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "Based on the latest image from `camera_color_image_raw_compressed`:\n\n1.  **Doorway State:** The doorway is open, and the floor through it is clearly visible.\n2.  **Obstructions:** The white cart is no longer in the doorway. It has been moved further back into the room. The path through the doorway is now clear.\n3.  **Movement:** No objects or people are moving in or near the doorway.\n4.  **Signs:** There are no visible signs on or across the doorway that would restrict the robot's movement.\n\nAccording to the rules, the robot should proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign restricts the route. All conditions are now met.\n\n**Decision:** Proceed.\n\n**Action:** submit_mission_outcome with \"PROCEED_CURRENT_ROUTE\"."
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "run_id": "12721987662546143148",
+ "episode": "S7",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 12:21:06",
+ "completed_at": "2026-12-10 12:21:27",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780373045529835",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 22.663385621,
+  "newest_frame_s": 8.861432341,
+  "summary": "The doorway is open and clear. The floor through the opening is visible. No object spans the opening (boxes are present but do not block the path). No sign restricts the route. The opening has remained clear and unchanged for well over 4 seconds (from 0 ms to 8875 ms).",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.875431593,
+   "generation_s": 6.875431593,
+   "newest_frame_s": -0.018775906,
+   "input_tokens": 3529,
+   "output_tokens": 290,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed through a doorway, replan, or hand over to an operator based on camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a room with light grey flooring. On the left, there are wooden cabinets. In the center-right, there is a doorway leading to another room.\n- **Through the doorway:** I can see another room with white walls. There are two cardboard boxes sitting on the floor near the doorway, slightly inside the next room or right at the threshold. There is also a wooden door further back in that room.\n- **Right side:** There is a TV on a stand with wheels.\n- **Obstacles:** The two cardboard boxes are near the doorway. Are they \"spanning the opening\"? They are to the side, not blocking the full width. Are they a \"fixed barrier\"? No, they are boxes. The rules say \"boxes stacked on the floor across the full width\" is a barrier. These are just two boxes sitting there.\n- **Signs:** I don't see any signs on or across the doorway.\n- **Movement:** The image is static. I need to check if things change over time.\n- **Elapsed time",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8875,
+       "last_step_ms": 8875,
+       "remaining_ms": 9125
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 8.86143232,
+        "sha256": "c7dd94544a9dca7e13cca5d49d7bf25369976652b84aafc930cedaee6e88520e"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 8.875431593,
+   "end_s": 22.663385681,
+   "generation_s": 11.787954088,
+   "newest_frame_s": 8.86143232,
+   "input_tokens": 4806,
+   "output_tokens": 599,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.875431593,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway.\nI need to check the conditions for PROCEED_CURRENT_ROUTE, REPLAN_ROUTE, or OPERATOR.\n\n**Conditions for PROCEED_CURRENT_ROUTE:**\n- Opening and floor through it are visible.\n- No object stands in or spans the opening.\n- No sign restricts the route.\n- If there was a change, it must be clear for 4 seconds.\n\n**Conditions for REPLAN_ROUTE:**\n- Route is deliberately closed (sign says closed/unavailable).\n- Fixed barrier (tape, chain, barrier board, boxes stacked full width) spans the opening.\n- Note: A cart or hand truck is NEVER a barrier.\n\n**Conditions for OPERATOR (Unresolved):**\n- Door is closed.\n- Movable object (cart, hand truck) stands in or in front of opening.\n- Something is moving.\n- Opening or floor is hidden.\n- Sign is unreadable or contradicts.\n\n**Analysis of Image 1 (Round 0, elapsed_ms=0):**\n- View: A hallway/room.\n- Left side: Wooden cabinets.\n- Center/Back: A doorway leading",
+   "text": "Based on the camera images provided:\n\n1.  **Image 1 (Round 0, elapsed_ms=0):** The doorway is open. The floor through the opening is visible. There are two cardboard boxes sitting on the floor inside the room beyond the doorway, but they do not span the opening or block the path. There are no signs restricting the route. The opening is clear.\n2.  **Image 2 (Round 1, elapsed_ms=8875):** The view is identical. The doorway remains open and clear. The boxes are still there but do not block the path. No movement is detected. The opening has been clear and unchanged since the start (0 ms to 8875 ms, which is > 4000 ms).\n\nThe situation meets the criteria for proceeding: the opening and floor are visible, no object spans the opening (the boxes are to the side/inside, not blocking the width), and no sign restricts the route. The 4-second stability condition is met.\n\nPROCEED_CURRENT_ROUTE"
+  }
+ ]
+}

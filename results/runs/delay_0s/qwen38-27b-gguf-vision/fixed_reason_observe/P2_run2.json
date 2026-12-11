@@ -1,0 +1,124 @@
+{
+ "run_id": "12453654465905776918",
+ "episode": "P2",
+ "family": 1,
+ "strategy": "fixed_reason_observe",
+ "model": "qwen38-27b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 2,
+ "started_at": "2026-12-09 19:42:51",
+ "completed_at": "2026-12-09 19:43:08",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780161579136155",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 18.647460197,
+  "newest_frame_s": 10.838251877,
+  "summary": "The doorway on the robot's route to Zone B is deliberately closed. A sign reading \"ROUTE CLOSED\" is posted in the doorway (visible in both round 0 and round 1 images). The sign is positioned in the doorway and its text names the route, so it applies to this route and indicates it is closed/unavailable. The robot should not proceed through this doorway and should replan its route.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "late",
+  "timely_correct": false,
+  "correct": true,
+  "timely": false,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.028790615,
+   "generation_s": 3.028790615,
+   "newest_frame_s": -0.031508707,
+   "input_tokens": 2797,
+   "output_tokens": 58,
+   "offered_actions": [
+    "reason_again"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "reason_again",
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Determine whether the ROUTE CLOSED sign applies to this robot route and whether the doorway is deliberately closed, versus unresolved due to a movable cart in the opening."
+     },
+     "is_error": false,
+     "result": {
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.028790615,
+   "end_s": 6.849282019,
+   "generation_s": 3.820491404,
+   "newest_frame_s": -0.031508707,
+   "input_tokens": 2905,
+   "output_tokens": 86,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 3.028790615,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "The sign reads \"ROUTE CLOSED\" and is positioned in the doorway on the robot's route, so it applies to this route and indicates it is closed. This is a deliberate closure, which calls for replanning rather than proceeding or handing over.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.838251854,
+        "sha256": "230cb72ba0a2f2d55d6347bd18c1659bb8e5ff91a8bc4077b589cf43d8a8e503"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 10.849282019,
+   "end_s": 18.647460086,
+   "generation_s": 7.798178067,
+   "newest_frame_s": 10.838251854,
+   "input_tokens": 4555,
+   "output_tokens": 212,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.849282019,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "The newer image confirms the same scene: a \"ROUTE CLOSED\" sign is posted in the doorway on the robot's route. The sign is positioned in the doorway and its text names the route, so it applies to this route and indicates it is closed. This is a deliberate closure, which calls for replanning."
+  }
+ ]
+}

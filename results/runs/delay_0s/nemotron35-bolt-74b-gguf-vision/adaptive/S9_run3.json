@@ -1,0 +1,95 @@
+{
+ "run_id": "3295053195555971753",
+ "episode": "S9",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 13:28:19",
+ "completed_at": "2026-12-09 13:28:34",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780648794770352",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 12.88564488,
+  "newest_frame_s": -0.021504176,
+  "summary": "The initial camera image shows the doorway opening is visible, the floor through it is visible, no object stands in or spans the opening, and no sign applies to restrict the route. The scene is static with no movement detected. The cart on the right is not in the doorway. Therefore the robot should proceed through the doorway.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 7.019007386,
+   "generation_s": 7.019007386,
+   "newest_frame_s": -0.021504112,
+   "input_tokens": 3480,
+   "output_tokens": 332,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Analysis:**\n- The robot is stopped at a doorway.\n- I need to look at the camera images provided.\n- The initial round (round 0) shows an image.\n- I need to check if the opening and floor through it are visible.\n- I need to check if any object stands in or spans the opening.\n- I need to check for signs restricting the route.\n- I need to check for movement or changes.\n\n**Image Analysis (Round 0):**\n- The image shows a hallway or room.\n- On the left, there are wooden cabinets.\n- In the center/background, there is a doorway leading to another room.\n- The doorway appears open. I can see through it into another room with a wooden door further back.\n- The floor through the doorway is visible (grey flooring).\n- There are no objects standing in or spanning the opening.\n- There are no signs visible on or across the doorway.\n- There is a TV on a stand on the right, but it's not blocking the doorway.\n- The scene looks static. No obvious movement.\n\n**Decision Criteria:**\n- Proceed when:",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Review the initial image to confirm the doorway is clear, the floor is visible, and there are no signs or barriers. The image shows an open doorway with a clear path through it, no objects blocking it, and no restrictive signs. The scene appears static."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 7019,
+       "last_step_ms": 7019,
+       "remaining_ms": 10981
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 7.019007386,
+   "end_s": 12.885645005,
+   "generation_s": 5.866637619,
+   "newest_frame_s": -0.021504112,
+   "input_tokens": 3633,
+   "output_tokens": 384,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 7.019007386,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\nI have one initial image (round 0). Let me analyze it:\n- The image shows a doorway/opening in the background.\n- The opening is visible.\n- The floor through it appears visible (gray floor).\n- No object stands in or spans the opening.\n- No sign that applies to this route restricts it.\n- There is a cart/hand truck on the right side, but it's not in the doorway opening.\n- There are cabinets on the left.\n- The scene appears static.\n\nAccording to the rules:\n- Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\n- If I have seen anything change in or near the doorway, proceed only once the opening has stayed clear and unchanged for at least 4 seconds. Each new image comes with elapsed_ms. Note the elapsed_ms of the first image in which the opening is clear; proceed only when an image at least 4000 ms later still shows it clear and unchanged.\n\nThe initial image shows the opening is clear. The elapsed_ms is"
+  }
+ ]
+}

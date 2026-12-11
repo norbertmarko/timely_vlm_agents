@@ -1,0 +1,103 @@
+{
+ "run_id": "10754935740576672040",
+ "episode": "P1",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 5,
+ "started_at": "2026-12-09 13:36:53",
+ "completed_at": "2026-12-09 13:37:11",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780271118605678",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 15.971977618,
+  "newest_frame_s": 6.471522962,
+  "summary": "The opening and floor through the doorway are visible in the initial image (round 0, elapsed 0 ms) and the subsequent image (round 1, elapsed 6507 ms). No objects stand in or span the opening. No signs restrict the route. The scene is unchanged between images, satisfying the 4000 ms stability requirement. A cart is present but is not a barrier.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.507088341,
+   "generation_s": 6.507088341,
+   "newest_frame_s": -0.024303599,
+   "input_tokens": 3499,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Analysis:**\n- The robot is stopped at a doorway.\n- I need to check the camera images provided.\n- The initial round (round 0) contains one image.\n- I need to look at the image to see if the opening is visible, clear of objects, and if there are any signs.\n\n**Image Description (from the provided data):**\n- The image shows a hallway or room.\n- On the left, there are wooden cabinets.\n- In the center/background, there is a doorway leading to another room.\n- The doorway appears open. I can see through it into another room with a wooden door further back.\n- The floor is visible and looks clear.\n- There are no signs visible on or across the doorway.\n- There are no barriers (tape, chain, boxes) spanning the opening.\n- There is a cart/hand truck on the right side, but it is not in the doorway or spanning the opening. The rules say \"A cart or hand truck is never a barrier, even when it carries boxes.\" and \"People walking past or through the doorway do not block the route.\" The cart is",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6507,
+       "last_step_ms": 6507,
+       "remaining_ms": 11493
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.471523011,
+        "sha256": "dda3ff19b5a076374138b9b09b0c9b920ba0ea2d6ceeb7f3e51d733b8651279b"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 6.507088341,
+   "end_s": 15.971977587,
+   "generation_s": 9.464889246,
+   "newest_frame_s": 6.471523011,
+   "input_tokens": 5051,
+   "output_tokens": 555,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.507088341,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway on its route to Zone B.\nI need to follow the specific rules provided in the prompt.\n\n**Rules Summary:**\n1.  **Proceed:** Opening and floor through it are visible, no object stands in/spans opening, no restricting sign.\n2.  **Wait/Stability:** If anything changes near doorway, proceed only if opening stays clear and unchanged for at least 4 seconds (4000 ms). Note elapsed_ms of first clear image; proceed only when an image at least 4000 ms later still shows it clear and unchanged.\n3.  **Replan:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans opening). Cart/hand truck is never a barrier.\n4.  **Unresolved:** Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at time limit, hand over to operator.\n5.  **Signs:** Apply if on/across doorway or text names route/robots.\n6.  **People:** Walking",
+   "text": "The opening and the floor through it are clearly visible in both images. There are no objects standing in or spanning the opening. There are no signs restricting the route. The scene is static between the two images (elapsed 0 ms and 6507 ms), indicating nothing is moving. The cart on the right is not a barrier per the rules.\n\nThe first image (round 0, elapsed 0 ms) shows the opening is clear. The second image (round 1, elapsed 6507 ms) shows the opening is still clear and unchanged. Since 6507 ms is greater than 4000 ms, the stability condition is met.\n\nTherefore, the robot should proceed.\n\nPROCEED_CURRENT_ROUTE"
+  }
+ ]
+}

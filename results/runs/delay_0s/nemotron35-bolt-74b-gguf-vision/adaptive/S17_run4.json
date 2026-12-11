@@ -1,0 +1,96 @@
+{
+ "run_id": "10664812147572372381",
+ "episode": "S17",
+ "family": 3,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 4,
+ "started_at": "2026-12-09 13:32:47",
+ "completed_at": "2026-12-09 13:33:11",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795792404423270031",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.423205909,
+   "generation_s": 6.423205909,
+   "newest_frame_s": -0.01970454,
+   "input_tokens": 3489,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** Shows a cart loaded with cardboard boxes.\n- **Location:** The cart is positioned in front of a doorway/opening between wooden cabinets on the left and a wall/doorway on the right.\n- **Obstruction:** The cart is clearly standing *in* or *in front of* the opening. It spans a significant portion of the width of the passage.\n- **Rules:**\n    - \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening...\" -> The cart is an object standing in/spanning the opening.\n    - \"Replan when the route is deliberately closed: ... or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\" -> The cart is a movable object (cart/hand truck), not a fixed barrier. The rule explicitly says: \"A cart or hand truck is never a barrier, even when it carries boxes.\"\n    - \"Otherwise the situation is unresolved: ... a movable object such as a cart or hand",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6423,
+       "last_step_ms": 6423,
+       "remaining_ms": 11577
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.411364455,
+        "sha256": "99ee9ef07f0ddb95fe6c1587f77a7562d477ea6d4f1ac38a9801263a6bb24566"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 6.423205909,
+   "end_s": 21.790715341,
+   "generation_s": 15.367509432,
+   "newest_frame_s": 6.411364455,
+   "input_tokens": 5041,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\n\n**Initial Analysis:**\n- The robot is stopped at a doorway.\n- I need to check if the opening is clear, if there are signs, and if anything is moving.\n- **Round 0 (elapsed_ms=0):** Shows a cart loaded with cardboard boxes. The cart is positioned in front of what looks like a doorway or opening, but the view is partially obstructed by the cart itself. Wait, looking closely at Round 0, the cart is in the foreground, blocking the view of the doorway behind it. The doorway seems to be further back or to the side. Actually, looking at the layout, there are cabinets on the left. The cart is in the middle. In the background, there's a doorway leading to another room.\n- **Round 1 (elapsed_ms=6423):** This image shows a wider view of the hallway. On the right, there is a cart with a sign \"ROUTE CLOSED\". The cart is loaded with boxes. The sign is attached to the cart. The cart is positioned near the right wall, not necessarily blocking the doorway directly in the center, but the sign says \"ROUTE CLOSE"
+  }
+ ]
+}

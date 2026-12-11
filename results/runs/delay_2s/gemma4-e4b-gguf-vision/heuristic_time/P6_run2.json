@@ -1,0 +1,91 @@
+{
+ "run_id": "16224732809305536156",
+ "episode": "P6",
+ "family": 4,
+ "strategy": "heuristic_time",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 14:12:27",
+ "completed_at": "2026-12-10 14:12:32",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791992716221406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 9.579384098,
+  "newest_frame_s": 6.650749986,
+  "summary": "A cart loaded with boxes is standing in front of the doorway, which constitutes a fixed barrier spanning the opening. Therefore, the route is deliberately closed.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 4.681920933,
+   "generation_s": 2.681920933,
+   "newest_frame_s": -0.02088104,
+   "input_tokens": 2181,
+   "output_tokens": 389,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or wait, based on the provided image and rules.\nThe robot is stopped at a doorway.\n\nRules for decision making:\n1.  **Proceed:** When the opening and the floor through it are visible, no object stands in or spans the opening, and no sign restricts it.\n2.  **Replan:** When the route is deliberately closed (sign says closed/unavailable, or a fixed barrier spans the opening).\n3.  **Unresolved (Wait):** Otherwise (door closed, movable object stands in/in front, something moving, opening/floor hidden, sign unreadable/contradictory).\n\nAnalyzing the image (`camera_color_image_raw_compressed`):\n1.  **Doorway/Opening:** There is a doorway visible between the cabinets on the left and the area beyond.\n2.  **Obstruction:** A cart loaded with several cardboard boxes is positioned directly in front of and spanning the doorway/opening.\n3.  **Signs:** No signs are visible that restrict the route.\n4.  **Movable Object:** The cart is a movable object.\n\nApplying the rules:\n*   Is the opening visible and clear? No, a cart is in front of it.\n*   Is the route deliberately closed by a fixed barrier or sign? No.\n*   Does the situation fall into \"Otherwise the situation is unresolved\"? Yes, \"a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening\".\n\nTherefore, the situation is unresolved, and I should wait for newer images.\n\nAction: `request_observation_round` to get newer evidence.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.65074996,
+        "sha256": "b2319a894056d8c7978a1069d8464d83c5c4c4ec894798f02ba811af098250e4"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 6.681920933,
+   "end_s": 9.579384125,
+   "generation_s": 0.897463192,
+   "newest_frame_s": 6.65074996,
+   "input_tokens": 3343,
+   "output_tokens": 80,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.681920933,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null
+  }
+ ]
+}

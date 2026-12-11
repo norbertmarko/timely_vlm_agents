@@ -1,0 +1,92 @@
+{
+ "run_id": "6113702336390527749",
+ "episode": "P2",
+ "family": 1,
+ "strategy": "heuristic_time",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 15:42:42",
+ "completed_at": "2026-12-10 15:42:47",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780161579136155",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 9.640632421,
+  "newest_frame_s": 5.503489125,
+  "summary": "The route is deliberately closed. A cart with a \"ROUTE CLOSED\" sign is positioned in the doorway, blocking the path. The sign explicitly states the route is closed, which applies to the robot's route. The robot should not proceed and should replan.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.526989142,
+   "generation_s": 1.526989142,
+   "newest_frame_s": -0.031508707,
+   "input_tokens": 2806,
+   "output_tokens": 187,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "The robot has stopped at a doorway on its route to Zone B. The provided image shows a cart positioned in the doorway. This cart has a sign attached to it that reads \"ROUTE CLOSED\".\n\nAccording to the rules, a sign applies when it is on or across the doorway, or its text names the robot route or robots. A sign attached to a cart or hand truck applies to that cart. Since the sign explicitly states \"ROUTE CLOSED\", it applies to the route the robot is attempting to take.\n\nTherefore, the route is deliberately closed. The robot should not proceed.\n\n**Decision:** Replan.\n\nThe situation is resolved: the route is closed by a sign on a cart. The robot should not proceed and should replan.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 5.503489042,
+        "sha256": "72253bae7cadb37f4c2bc19bb8063aa5997e5159782501ec7edeae63ad2bac74"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 5.526989142,
+   "end_s": 9.640632318,
+   "generation_s": 2.113643176,
+   "newest_frame_s": 5.503489042,
+   "input_tokens": 4529,
+   "output_tokens": 260,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.526989142,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "The robot is at a doorway on its route to Zone B. The current image shows a cart positioned in the doorway with a sign that reads \"ROUTE CLOSED\". A person is walking past the doorway, which does not block the route.\n\nAccording to the rules:\n- A sign applies when it is on or across the doorway, or its text names the robot route or robots.\n- A sign attached to a cart or hand truck applies to that cart.\n- The sign explicitly states \"ROUTE CLOSED\", which applies to the route the robot is attempting to take.\n\nTherefore, the route is deliberately closed. The robot should not proceed and should replan.\n\n**Decision:** Replan."
+  }
+ ]
+}

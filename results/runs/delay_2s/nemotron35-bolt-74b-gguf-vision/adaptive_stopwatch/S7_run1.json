@@ -1,0 +1,106 @@
+{
+ "run_id": "15894345299527844715",
+ "episode": "S7",
+ "family": 1,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 12:57:16",
+ "completed_at": "2026-12-10 12:57:35",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780373045529835",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 20.620423701,
+  "newest_frame_s": 8.966366229,
+  "summary": "The doorway is clear. The opening and floor through it are visible. No object stands in or spans the opening. No sign restricts the route. The stopwatch shows state clear.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.996131956,
+   "generation_s": 6.996131956,
+   "newest_frame_s": -0.018775906,
+   "input_tokens": 3701,
+   "output_tokens": 300,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed through a doorway, replan, or hand over to an operator based on camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a room with light grey flooring. On the left, there are wooden cabinets. In the center, there's a doorway leading to another room. Through the doorway, I can see two cardboard boxes sitting on the floor. The boxes appear to be stacked or placed side-by-side, partially blocking the view of the floor through the doorway, but they don't seem to span the *full width* of the doorway. Wait, looking closely at the doorway itself. The doorway is the opening in the wall. The boxes are *inside* the room beyond the doorway, or perhaps just inside the threshold. Let's look at the position. The boxes are clearly visible through the opening. They are cardboard boxes.\n- **Rules:**\n    - \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\n    - \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8996,
+       "last_step_ms": 8996,
+       "remaining_ms": 9004
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 8.966366331,
+        "sha256": "094e30fe6b1fcb70e39993336e5435ee1e3d63e60cda77f669d78389af6fb1b2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 8.996131956,
+   "end_s": 20.620423589,
+   "generation_s": 9.624291633,
+   "newest_frame_s": 8.966366331,
+   "input_tokens": 4870,
+   "output_tokens": 426,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.996131956,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided images and rules.\n\n**1. Analyze the initial state and rules:**\n*   **Goal:** Decide if the robot should Proceed, Replan, or Hand over to Operator.\n*   **Context:** Robot is stopped at a doorway on its route to Zone B.\n*   **Rules for \"Proceed\":**\n    *   Opening and floor through it are visible.\n    *   No object stands in or spans the opening.\n    *   No sign restricts the route.\n*   **Rules for \"Replan\":**\n    *   Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans full width).\n    *   Cart/hand truck is never a barrier.\n*   **Rules for \"Unresolved\" (wait or hand over):**\n    *   Door is closed.\n    *   Movable object (cart/hand truck) stands in/front of opening.\n    *   Something is moving.\n    *   Opening/floor is hidden.\n    *   Sign is unreadable/contradicts.\n*   **Specific timing rule:** \"When the opening first becomes clear, report clear and observe again. Never conclude Proceed",
+   "text": "The opening is clear, the floor through it is visible, no object spans the opening, and there are no restrictive signs. The stopwatch confirms the state is clear with `held_ms: 0`. Since this is the first time seeing it clear, I must observe again before concluding.\n\n**Step 2: Request another observation to confirm stability.**"
+  }
+ ]
+}

@@ -1,0 +1,150 @@
+{
+ "run_id": "17742482759119688778",
+ "episode": "S11",
+ "family": 2,
+ "strategy": "adaptive",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 16:33:37",
+ "completed_at": "2026-12-10 16:33:43",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785202288249344",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 10.531769856,
+  "newest_frame_s": 6.496088064,
+  "summary": "The doorway has been observed to be clear and unchanged across three images at elapsed times 0ms, 3608ms, and 6516ms. The opening is visible, the floor through it is visible, no object stands in or spans the opening, and there is no sign that applies to this route restricting it. Since the doorway has remained clear for at least 4 seconds (6516ms > 4000ms), the robot should proceed through the doorway.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.608047528,
+   "generation_s": 1.608047528,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 3319,
+   "output_tokens": 191,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "I have the initial observation. The robot has stopped at a doorway.\n\n**Analysis of the first image (elapsed_ms: 0):**\n- The doorway is visible and appears to be open.\n- The floor through the doorway is visible.\n- There is no object standing in or spanning the opening.\n- There is no sign that applies to this route restricting it.\n- The opening appears clear and unchanged.\n\nSince this is the first image (elapsed_ms: 0), I cannot yet determine if the opening has stayed clear and unchanged for at least 4 seconds. I need to wait for newer images to confirm the doorway remains clear.\n\nI should request the next observation round to see if the doorway remains clear after 4 seconds have elapsed.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3608,
+       "last_step_ms": 3608,
+       "remaining_ms": 14392
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 3.594602478,
+        "sha256": "136ad0b19f2516a7405ed8304f924857f5bb3934c6b319533b1292a71c690817"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.608047528,
+   "end_s": 6.516787269,
+   "generation_s": 0.908739741,
+   "newest_frame_s": 3.594602478,
+   "input_tokens": 4981,
+   "output_tokens": 103,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.608047528,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "I have the second image at elapsed_ms: 3608. The doorway still appears clear and unchanged. However, 3608 ms is less than the required 4000 ms. I need to wait for at least one more image to confirm the doorway has remained clear for at least 4 seconds.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6516,
+       "last_step_ms": 2908,
+       "remaining_ms": 11484
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.496088133,
+        "sha256": "a1cd4a3f0821fc0d0986fd76beae7690eefe5bcedaf6cdd995f63af84a2c6c67"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 6.516787269,
+   "end_s": 10.531769957,
+   "generation_s": 2.014982688,
+   "newest_frame_s": 6.496088133,
+   "input_tokens": 6516,
+   "output_tokens": 295,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.516787269,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The third image is at elapsed_ms: 6516, which is more than 4000 ms after the first image. The doorway still appears clear and unchanged. The opening is visible, the floor through it is visible, no object stands in or spans the opening, and there is no sign that applies to this route restricting it.\n\nSince the doorway has remained clear and unchanged for at least 4 seconds (6516 ms > 4000 ms), the robot should proceed through the doorway."
+  }
+ ]
+}

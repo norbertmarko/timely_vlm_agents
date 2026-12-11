@@ -1,0 +1,151 @@
+{
+ "run_id": "2542393547450631914",
+ "episode": "S21",
+ "family": 4,
+ "strategy": "adaptive_stopwatch",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 15:34:00",
+ "completed_at": "2026-12-10 15:34:05",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785578984721528",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 8.63225204,
+  "newest_frame_s": 2.470242952,
+  "summary": "The route is deliberately closed as indicated by a sign on a cart near the doorway stating \"ROUTE CLOSED\".",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.496693048,
+   "generation_s": 0.496693048,
+   "newest_frame_s": -0.015354885,
+   "input_tokens": 2731,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 2496,
+       "last_step_ms": 2496,
+       "remaining_ms": 15504
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 2.470242843,
+        "sha256": "f4ff5800f406de8930470e0a35d6ffff4f821b060020ca8a290c5b5301ac8ca5"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 2.496693048,
+   "end_s": 4.967769337,
+   "generation_s": 0.471076289,
+   "newest_frame_s": 2.470242843,
+   "input_tokens": 3796,
+   "output_tokens": 44,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 2.496693048,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Check for signs restricting the route. There is a cart with a sign that says \"ROUTE CLOSED\" near the doorway.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4967,
+       "last_step_ms": 2471,
+       "remaining_ms": 13033
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 2496,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 4.967769337,
+   "end_s": 8.632252024,
+   "generation_s": 1.664482687,
+   "newest_frame_s": 2.470242843,
+   "input_tokens": 3931,
+   "output_tokens": 254,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.967769337,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the camera images.\nThe current state is \"blocked\" based on the last observation.\nThe reasoning step focused on the sign on the cart which says \"ROUTE CLOSED\".\nThe instructions state: \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\"\nThe cart with the \"ROUTE CLOSED\" sign is near the doorway, and the sign applies to the route as it is on or across the doorway area. This constitutes a deliberate closure.\n\nTherefore, the robot should replan the route. I will use the observation ID from the last round to support this."
+  }
+ ]
+}

@@ -1,0 +1,247 @@
+{
+ "run_id": "2146272100739594309",
+ "episode": "P4",
+ "family": 3,
+ "strategy": "adaptive_stopwatch",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 17:59:18",
+ "completed_at": "2026-12-09 17:59:33",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795781149532156798",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 1.765304524,
+   "generation_s": 1.765304524,
+   "newest_frame_s": -0.027075606,
+   "input_tokens": 3452,
+   "output_tokens": 233,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "I have the initial observation. The robot is stopped at a doorway.\n\nFrom the first image (camera_color_image_raw_compressed), I see:\n- A doorway with an opening\n- A cart or hand truck is visible inside the room, but it is not in the doorway itself\n- The doorway appears to be clear of any blocking objects\n- The floor through the doorway is visible\n\nAccording to the rules:\n- A cart or hand truck is never a barrier, even when it carries boxes\n- The opening and floor through it are visible\n- No object stands in or spans the opening\n\nHowever, the rule states: \"When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\"\n\nSince this is the first observation and the opening appears clear, I should not conclude \"Proceed\" yet. I need to observe again to confirm the state.\n\nLet me request a new observation round to see if the state remains clear.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 1765,
+       "last_step_ms": 1765,
+       "remaining_ms": 16235
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 1.747558101,
+        "sha256": "c3cc16c257c54e12d131f969aee19acee7304c4b6a8a7af9352ea73dd3b4af08"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 1.765304524,
+   "end_s": 2.981003003,
+   "generation_s": 1.215698479,
+   "newest_frame_s": 1.747558101,
+   "input_tokens": 5143,
+   "output_tokens": 160,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 1.765304524,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The second observation shows the same scene - the doorway is still clear, and the cart is still in the same position inside the room, not blocking the doorway. The state is still \"clear\" with held_ms of 0.\n\nAccording to the rules: \"If you have seen anything change in or near the doorway, proceed only once the latest stopwatch shows state clear with held_ms of at least 4000.\"\n\nSince the state has been \"clear\" for 0 ms (just now), I need to continue observing until the state has been held for at least 4000 ms. Let me request another observation round.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 2981,
+       "last_step_ms": 1215,
+       "remaining_ms": 15019
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 1765,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 2.969072229,
+        "sha256": "c55d08b4f96b76b9d13c6d068fbf9dc9e8b10090e60bb0e79752cdfc856d27fb"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 2.981003003,
+   "end_s": 4.32603694,
+   "generation_s": 1.345033937,
+   "newest_frame_s": 2.969072229,
+   "input_tokens": 6773,
+   "output_tokens": 176,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 2.981003003,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The third observation shows the same scene - the doorway is still clear, and the cart is still in the same position inside the room, not blocking the doorway. The state is still \"clear\" with held_ms of 1765.\n\nAccording to the rules: \"If you have seen anything change in or near the doorway, proceed only once the latest stopwatch shows state clear with held_ms of at least 4000.\"\n\nThe state has been \"clear\" for 1765 ms, which is still less than the required 4000 ms. I need to continue observing until the state has been held for at least 4000 ms. Let me request another observation round.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4326,
+       "last_step_ms": 1345,
+       "remaining_ms": 13674
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 2981,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 4.299530861,
+        "sha256": "3f5989337fe5f7dcc4b64a6695b33c7811a2bc07229dd8e607698bbbf16839f1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.32603694,
+   "end_s": 5.689697303,
+   "generation_s": 1.363660363,
+   "newest_frame_s": 4.299530861,
+   "input_tokens": 8418,
+   "output_tokens": 176,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.32603694,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The fourth observation shows the same scene - the doorway is still clear, and the cart is still in the same position inside the room, not blocking the doorway. The state is still \"clear\" with held_ms of 2981.\n\nAccording to the rules: \"If you have seen anything change in or near the doorway, proceed only once the latest stopwatch shows state clear with held_ms of at least 4000.\"\n\nThe state has been \"clear\" for 2981 ms, which is still less than the required 4000 ms. I need to continue observing until the state has been held for at least 4000 ms. Let me request another observation round.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5689,
+       "last_step_ms": 1363,
+       "remaining_ms": 12311
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 4326,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 5.67061373,
+        "sha256": "a6c50435103993953607502767dfdf35d60739b16f079afb15f91508a8a5e790"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 5.689697303,
+   "end_s": 11.961606418,
+   "generation_s": 6.271909115,
+   "newest_frame_s": 5.67061373,
+   "input_tokens": 10072,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action."
+  }
+ ]
+}

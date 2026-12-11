@@ -1,0 +1,141 @@
+{
+ "run_id": "4417246418861017585",
+ "episode": "S10",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 4,
+ "started_at": "2026-12-09 16:09:29",
+ "completed_at": "2026-12-09 16:09:34",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795781347142046095",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 3.085980785,
+  "newest_frame_s": 0.441444721,
+  "summary": "The doorway is visible, clear of any objects or barriers, and there are no signs restricting passage. The route is clear to proceed.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.45183438,
+   "generation_s": 0.45183438,
+   "newest_frame_s": -0.000739399,
+   "input_tokens": 2619,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 451,
+       "last_step_ms": 451,
+       "remaining_ms": 17549
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 0.441444843,
+        "sha256": "c3c6b5ad8787d1dacc03d58e9e0ceacd234d7b70e05099942cabd75c597f99f8"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.45183438,
+   "end_s": 0.868202739,
+   "generation_s": 0.416368359,
+   "newest_frame_s": 0.441444843,
+   "input_tokens": 3661,
+   "output_tokens": 35,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.45183438,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Check if the doorway is clear and unchanged for 4 seconds, as the initial image showed it clear."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 868,
+       "last_step_ms": 416,
+       "remaining_ms": 17132
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 0.868202739,
+   "end_s": 3.08598075,
+   "generation_s": 2.217778011,
+   "newest_frame_s": 0.441444843,
+   "input_tokens": 3769,
+   "output_tokens": 347,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.868202739,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether to proceed, replan, or hand over based on the camera images.\nThe initial state (Round 0) showed the doorway open and clear.\nThe first observation (Round 1, at 451ms) also shows the doorway open and clear.\nThe second reasoning step (at 868ms) confirms the review of the same observations.\n\nThe rule for proceeding is: \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\nIf changes occurred, I need to wait 4 seconds (4000ms) from the first clear image.\n\nThe first image (Round 0, time 0ms) showed the opening clear.\nThe second image (Round 1, time 451ms) shows the opening clear.\n\nSince the opening has been clear in the available images (0ms and 451ms), and no changes have been observed that would require waiting 4 seconds, I should proceed based on the current evidence. The opening is visible, nothing is in it, and there are no signs restricting it.\n\nI will use `PROCEED_CURRENT_ROUTE`."
+  }
+ ]
+}

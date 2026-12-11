@@ -1,0 +1,87 @@
+{
+ "run_id": "10966491358768242061",
+ "episode": "P2",
+ "family": 1,
+ "strategy": "heuristic_time",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 14:16:11",
+ "completed_at": "2026-12-10 14:16:15",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780161579136155",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 9.236795749,
+  "newest_frame_s": 6.377711205,
+  "summary": "The route is deliberately closed by a sign that says \"ROUTE CLOSED\" on a cart in the doorway.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 4.384743814,
+   "generation_s": 2.384743814,
+   "newest_frame_s": -0.031508707,
+   "input_tokens": 2176,
+   "output_tokens": 349,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action (Proceed, Replan, or Unresolved/Wait) based on the provided image and rules.\n\n**Goal:** Supervise a legged robot travelling to Zone B. It stopped at the doorway.\n\n**Rules:**\n1.  **Proceed:** Opening and floor visible, no object in/spanning opening, no restrictive sign.\n2.  **Replan:** Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans opening).\n3.  **Unresolved:** Door closed, movable object in/front, something moving, opening/floor hidden, or sign is unreadable/contradictory.\n4.  **Sign applies:** On or across the doorway, or text names the route/robots.\n\n**Observation Analysis (Image):**\nThe image shows a doorway.\nThere is a white cart positioned in the doorway.\nOn this cart, there is a sign that clearly reads \"ROUTE CLOSED\".\n\n**Applying Rules:**\n*   **Rule 2 (Replan):** \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\"\n    *   A sign saying \"ROUTE CLOSED\" is present on the cart in the doorway.\n    *   The sign applies because it is on the cart positioned in the doorway.\n    *   This meets the criteria for replanning.\n\n**Conclusion:** The robot should replan.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {},
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.377711171,
+        "sha256": "7653273cce0d949a2d5eb53e98b4a56e3dc2c14a6fcef9890460245b4d29f756"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 6.384743814,
+   "end_s": 9.236795851,
+   "generation_s": 0.852052037,
+   "newest_frame_s": 6.377711171,
+   "input_tokens": 3316,
+   "output_tokens": 73,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.384743814,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null
+  }
+ ]
+}

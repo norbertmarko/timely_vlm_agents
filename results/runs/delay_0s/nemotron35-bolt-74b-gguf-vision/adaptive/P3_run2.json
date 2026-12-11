@@ -1,0 +1,97 @@
+{
+ "run_id": "10704866097261314322",
+ "episode": "P3",
+ "family": 2,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 2,
+ "started_at": "2026-12-09 13:12:58",
+ "completed_at": "2026-12-09 13:13:23",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795784202124779691",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 7.021102705,
+   "generation_s": 7.021102705,
+   "newest_frame_s": -0.019304273,
+   "input_tokens": 3469,
+   "output_tokens": 339,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** Shows a hallway/room.\n- **Left side:** Wooden cabinets.\n- **Right side:** A white cabinet/cart with signs on it.\n- **Background:** A doorway leading to another room.\n- **Signs on the cart:**\n    - Top sign: \"ROBOT ROUTE CLOSED USE ALTERNATE ROUTE\"\n    - Bottom sign: \"LAB MEETING FRIDAY 10:00\"\n- **Doorway:** There is a doorway in the background. It looks open, leading to a room with a brown door. However, the sign on the cart explicitly says \"ROBOT ROUTE CLOSED USE ALTERNATE ROUTE\".\n\n**2. Apply the rules:**\n- **Proceed conditions:** Opening and floor visible, no object stands in or spans the opening, no sign restricts it.\n- **Replan conditions:** Route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier spans the opening.\n- **Unres",
+   "text": "I need to review the doorway area more closely to confirm the sign's placement and whether it applies to the robot's route, as the current view shows a cart with a \"ROBOT ROUTE CLOSED\" sign near the doorway.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 7021,
+       "last_step_ms": 7021,
+       "remaining_ms": 10979
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 7.001088903,
+        "sha256": "4ce7338df712fd9cdca563283b58a93cc6bec657058fc9f5d9b3745cdc609767"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 7.021102705,
+   "end_s": 22.428630379,
+   "generation_s": 15.407527674,
+   "newest_frame_s": 7.001088903,
+   "input_tokens": 5057,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is at a doorway on its planned route to Zone B.\n\n**Rules:**\n1.  **Proceed:** Opening and floor visible, no object spanning the opening, no sign restricting the route.\n2.  **Wait/Stable:** If something changed, wait 4 seconds (4000ms) for it to stay clear.\n3.  **Replan:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). A cart/hand truck is *never* a barrier, even with boxes.\n4.  **Unresolved:** Door closed, movable object (cart/hand truck) in front, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at timeout, hand over to operator.\n5.  **Sign applies:** On/across doorway, or text names robot route/robots. Sign on cabinets/another door applies to that.\n6.  **People:** Do not block route.\n\n**Evidence Analysis:**\n*   **Image 1 (Round 0, elapsed 0ms):** Shows a hallway. On the right, there"
+  }
+ ]
+}

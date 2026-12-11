@@ -1,0 +1,104 @@
+{
+ "run_id": "16002177591134533604",
+ "episode": "S8",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 2,
+ "started_at": "2026-12-09 13:20:01",
+ "completed_at": "2026-12-09 13:20:17",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795793841162461169",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 14.483735567,
+  "newest_frame_s": 6.688441615,
+  "summary": "The doorway is open and clear. The opening and the floor through it are visible. No objects stand in or span the opening. No signs restrict the route. The scene remained unchanged between round 0 and round 1 (elapsed 6719 ms), satisfying the stability requirement.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.719217451,
+   "generation_s": 6.719217451,
+   "newest_frame_s": -0.030543237,
+   "input_tokens": 3475,
+   "output_tokens": 308,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Evidence Analysis:**\n- I have one image from round 0.\n- The image shows a room with light wood cabinets on the left.\n- There is a doorway on the right side of the image, leading to another room.\n- The doorway appears open. I can see through it into a brighter room with white walls.\n- The floor through the doorway is visible (greyish floor).\n- There are no objects standing in or spanning the opening.\n- There are no signs visible on or across the doorway.\n- The door itself (wooden) is open to the right.\n- The robot has stopped in front of the doorway.\n\n**Decision Criteria Check:**\n- **Proceed:** Opening and floor through it visible? Yes. No object stands in or spans the opening? Yes. No sign restricting it? Yes.\n- **Change/Unchanged:** I only have one image so far. I need to check if anything changes. The rule says: \"If you have seen anything change in or near the doorway, proceed only once the opening has stayed clear and unchanged for at least 4 seconds.\" Since I haven't seen a change",
+   "text": "I will request the next observation round to check for any changes in the doorway area over time.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6719,
+       "last_step_ms": 6719,
+       "remaining_ms": 11281
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.68844164,
+        "sha256": "4bfb76fd923afb4f7dc3d3d8bda15cc67138ec6827200655f47a48c3a39a9323"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 6.719217451,
+   "end_s": 14.483735683,
+   "generation_s": 7.764518232,
+   "newest_frame_s": 6.68844164,
+   "input_tokens": 5045,
+   "output_tokens": 454,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.719217451,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway.\nI need to check the images provided.\n\n**Image 1 (Round 0):**\n- Shows a room with light wood cabinets on the left.\n- There is a doorway on the right side of the image, leading to another room.\n- The doorway is open. I can see through it into a white-walled room.\n- There are no signs visible on or across the doorway.\n- There are no objects blocking the opening.\n- The floor through the opening is visible (grey carpet).\n- No moving objects are visible.\n- This looks like a clear path.\n\n**Image 2 (Round 1):**\n- Elapsed time is 6719 ms (approx 6.7 seconds).\n- The image looks identical to the first one.\n- The doorway is still open.\n- No objects have appeared.\n- No signs have appeared.\n- The floor is still visible.\n\n**Decision Logic:**\n1.  **Proceed conditions:** Opening and floor visible? Yes. No object stands in or spans opening? Yes. No sign restricting route? Yes.\n2.  **Wait/Stability condition:** \"If you have seen anything",
+   "text": "The opening is clear and unchanged. I have observed it clearly in the first image (round 0) and confirmed it remains clear and unchanged in the second image (round 1) at 6719 ms, which is well over the 4000 ms requirement. There are no signs, barriers, or moving objects.\n\nI will submit the outcome to proceed."
+  }
+ ]
+}

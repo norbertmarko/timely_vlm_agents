@@ -1,0 +1,55 @@
+{
+ "run_id": "630103018550666979",
+ "episode": "P2",
+ "family": 1,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 13:22:52",
+ "completed_at": "2026-12-10 13:23:03",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780161579136155",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 12.486550373,
+  "newest_frame_s": -0.031508635,
+  "summary": "The route is blocked by a sign stating \"ROUTE CLOSED\" placed on a cart within the doorway. According to the rules, a sign that applies to the route and says it is closed requires replanning. The cart itself is not a barrier, but the sign it carries declares the route closed.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 0.0,
+   "end_s": 12.486550479,
+   "generation_s": 10.486550479,
+   "newest_frame_s": -0.031508707,
+   "input_tokens": 3668,
+   "output_tokens": 560,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a doorway. Inside the doorway, there is a cart/hand truck with a sign on it.\n- **Sign:** The sign says \"ROUTE CLOSED\".\n- **Context:** The robot is stopped at the doorway on its planned route to Zone B.\n- **Rules:**\n    - \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot...\"\n    - \"A sign applies when it is on or across the doorway, or its text names the robot route or robots.\"\n    - The sign is on a cart standing in the doorway. The text says \"ROUTE CLOSED\". This applies to the route.\n    - \"A cart or hand truck is never a barrier, even when it carries boxes.\" -> This is important. The cart itself isn't a fixed barrier. However, the sign on it says \"ROUTE CLOSED\".\n    - The rule says: \"Replan when the route is deliberately closed: a sign that applies to this route says it is",
+   "text": "I need to examine the doorway and the sign present in the image to determine the correct action.\n\nThe image shows a doorway with a cart standing in it. On the cart is a sign that reads \"ROUTE CLOSED\".\n\nAccording to the rules:\n- A sign applies when it is on or across the doorway, or its text names the robot route or robots.\n- Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot.\n\nThe sign \"ROUTE CLOSED\" is placed on a cart within the doorway and explicitly names the route as closed. This constitutes a deliberate closure of the route. Although a cart is never a barrier by itself, the sign attached to it declares the route closed.\n\nTherefore, the robot should not proceed. It must replan.\n\nI will submit the mission outcome as REPLAN_ROUTE."
+  }
+ ]
+}

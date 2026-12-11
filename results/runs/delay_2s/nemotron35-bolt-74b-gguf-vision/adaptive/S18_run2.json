@@ -1,0 +1,102 @@
+{
+ "run_id": "7744007931852220755",
+ "episode": "S18",
+ "family": 3,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 12:25:30",
+ "completed_at": "2026-12-10 12:25:52",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795781934395051526",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 24.04847513,
+  "newest_frame_s": 10.432261882,
+  "summary": "The doorway is clear. A cart/hand truck is present to the side of the opening but does not block it, and per instructions, a cart is never a barrier. The floor through the opening is visible, and there are no restricting signs. The scene remained unchanged between the initial image and the image at 10464 ms.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 10.464485374,
+   "generation_s": 8.464485374,
+   "newest_frame_s": -0.019763225,
+   "input_tokens": 3504,
+   "output_tokens": 402,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Analysis:**\n- The robot is stopped at a doorway.\n- I need to check the camera images provided in the initial round.\n- The initial round contains one image (observation_id: camera_color_image_raw_compressed).\n- The image shows a doorway area.\n- To the left is a wooden cabinet.\n- To the right is a grey cart/hand truck with holes in it. It has wheels.\n- The floor is visible.\n- There is no sign visible in the image.\n- The opening (doorway) seems to be between the cabinet and the cart? Or is the cart blocking it?\n- Let's look closer. The image shows a cabinet on the left and a cart on the right. The space between them looks like a doorway or passage.\n- The cart is a \"hand truck\" or cart. The rules say: \"A cart or hand truck is never a barrier, even when it carries boxes.\" However, the rule also says: \"a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening\" makes the situation unresolved.\n- Wait, let",
+   "text": "I need to examine the camera images to assess the doorway status. Let me start by reviewing the initial evidence and then request additional rounds if needed to check for changes over time.\n\nBased on the initial image, I can see a doorway area with a wooden cabinet on the left and a grey cart/hand truck on the right. The cart appears to be positioned near the doorway but not blocking it completely. I need to check if there are any signs, barriers, or if the opening is clear. Let me request more observation rounds to monitor for changes over time.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 10464,
+       "last_step_ms": 10464,
+       "remaining_ms": 7536
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.432261956,
+        "sha256": "8a852cf7d643ce33f26cac6b5aec27bbb1632f2f8d6c4a0b5cbdd934aefc3c03"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 10.464485374,
+   "end_s": 24.048475123,
+   "generation_s": 11.583989749,
+   "newest_frame_s": 10.432261956,
+   "input_tokens": 4898,
+   "output_tokens": 575,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.464485374,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on camera images.\nThe robot is stopped at a doorway.\nI need to check the rules:\n1.  **Proceed**: Opening and floor visible, no object in/spanning opening, no restricting sign.\n2.  **Wait/Proceed after 4s**: If something changed, wait until clear for 4s.\n3.  **Replan**: Deliberately closed (sign or fixed barrier spanning full width). Cart/hand truck is never a barrier.\n4.  **Unresolved**: Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. If unresolved at timeout, hand over to operator.\n\n**Image Analysis (Round 0):**\n-   Shows a grey cart/hand truck on wheels.\n-   It is positioned to the right of the doorway.\n-   The doorway itself (the opening) is visible.\n-   The floor through the doorway is visible.\n-   There is no object *in* or *spanning* the opening. The cart is to the side.\n-   There are no signs visible on the doorway.\n-   The cart is a \"cart",
+   "text": "Based on the camera images provided:\n\n1.  **Round 0 (elapsed_ms: 0):** The image shows a doorway with a grey cart/hand truck positioned to the right side of the opening. The opening itself is clear, the floor through it is visible, and there are no signs restricting the route. A cart or hand truck is explicitly defined as *not* being a barrier, even if it carries boxes.\n2.  **Round 1 (elapsed_ms: 10464):** The image shows the same scene. The cart remains to the side, the doorway opening is clear, and the floor is visible. No changes have occurred in or near the doorway.\n\nThe situation meets the criteria for **PROCEED_CURRENT_ROUTE**: the opening and floor are visible, no object stands in or spans the opening (the cart is to the side), and no sign restricts the route."
+  }
+ ]
+}

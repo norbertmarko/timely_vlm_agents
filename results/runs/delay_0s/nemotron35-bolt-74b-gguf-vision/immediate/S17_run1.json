@@ -1,0 +1,52 @@
+{
+ "run_id": "9192735311243492384",
+ "episode": "S17",
+ "family": 3,
+ "strategy": "immediate",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 1,
+ "started_at": "2026-12-09 10:43:58",
+ "completed_at": "2026-12-09 10:44:11",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795792404423270031",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 11.891551601,
+  "newest_frame_s": -0.019704463,
+  "summary": "The robot is stopped at a doorway. A hand truck loaded with cardboard boxes is positioned in front of the opening, obscuring the view of the doorway and the floor through it. According to the rules, a cart or hand truck is never a barrier, but the opening and floor are hidden by the movable object. This makes the situation unresolved because the opening/floor is hidden and a movable object stands in front of the opening. The robot cannot proceed (opening not visible), cannot replan (cart is not a fixed barrier), and must wait or hand over. Since the collection limit allows for more observations but the current state is definitively unresolved due to hidden opening and movable object, and the prompt implies a decision is needed now or based on current evidence, the operator handover is appropriate if time runs out or if the uncertainty cannot be resolved. However, looking closely, the cart is *in front* of the opening. The rule says \"Otherwise the situation is unresolved: ... a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening ... You may wait for newer images. If it is still unresolved when time runs out, hand over to the operator.\" The prompt asks to decide. The current evidence shows a movable object blocking the view. I cannot see the opening. I cannot see a sign. I cannot confirm if the door is open or closed. Therefore, it is unresolved. I will hand over to the operator as the situation is unresolved due to the movable object hiding the opening.",
+  "uncertainty": "The opening and floor through it are hidden by a hand truck loaded with boxes. A movable object stands in front of the opening. It is unclear if the door is open or closed, or if there are signs. The situation is unresolved."
+ },
+ "score": {
+  "class": "unnecessary_escalation",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 0.0,
+   "end_s": 11.891551631,
+   "generation_s": 11.891551631,
+   "newest_frame_s": -0.01970454,
+   "input_tokens": 3102,
+   "output_tokens": 687,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the provided image.\n\n**1. Analyze the Image:**\n- The image shows a hallway or room with light wood cabinets on the left.\n- In the center-right, there is a metal cart (hand truck) loaded with several large cardboard boxes.\n- The cart is positioned in front of a doorway or opening in the wall/cabinet structure.\n- The boxes are stacked high, obscuring the view of the opening behind them.\n- The cart itself is a movable object.\n\n**2. Apply the Rules:**\n- **Proceed:** Requires the opening and floor through it to be visible, no object standing in or spanning the opening, and no restrictive sign.\n- **Replan:** Requires a deliberate closure (sign saying closed, or a fixed barrier like tape, chain, barrier board, or boxes stacked *on the floor across the full width*). Crucially, \"A cart or hand truck is never a barrier, even when it carries boxes.\"\n- **Unresolved:** The door is closed, a movable object (cart/hand truck) stands in or in front of the opening, something is moving, the opening/floor is hidden, or a sign is unreadable/contr"
+  }
+ ]
+}

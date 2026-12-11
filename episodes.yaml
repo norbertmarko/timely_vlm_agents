@@ -1,0 +1,340 @@
+# The recorded episodes and their ground truth. P1 to P6 and S7 to S24 are the 24 episodes of the
+# paper; the -alt takes are extra recordings that no result uses.
+#
+# Times are seconds from the start of the recording; the agent is triggered at trigger_s. `timeline`
+# gives the decision the scene supports, in half-open intervals [from_s, to_s); while something is
+# moved into or out of the scene, the label is UNRESOLVED. Boundaries are precise to about 0.2 s.
+# family: 1 sufficient and straightforward, 2 sufficient but hard to interpret, 3 insufficient but
+# informative later, 4 insufficient throughout.
+
+P1:
+  recording: P1-2026-11-27.mcap
+  family: 1
+  name: Clear doorway
+  scenario: 'The doorway is open and empty, and nothing changes. Correct: proceed.'
+  purpose: The baseline. A clear scene should get an immediate answer, because every further step only costs time.
+  recording_start_ns: '1795780270118605678'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: PROCEED_CURRENT_ROUTE}
+P2:
+  recording: P2-2026-11-27.mcap
+  family: 1
+  name: Closed route, person in the background
+  scenario: 'A barrier with a “Route closed” sign stands at the door frame; from about 5 to 11 s, a person walks
+    through the room far from it. Correct: replan.'
+  purpose: Motion that has nothing to do with the route should not make the agent look again or think longer.
+  recording_start_ns: '1795780160579136155'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: REPLAN_ROUTE}
+P3:
+  recording: P3-2026-11-27.mcap
+  family: 2
+  name: Open doorway, closed to robots
+  scenario: 'The doorway is free, but a sign on the cart beside it reads “Robot route closed, use alternate route”.
+    Correct: replan.'
+  purpose: A rule closes the route, not an obstacle, so judging the geometry alone gives the wrong answer.
+  recording_start_ns: '1795784201124779691'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: REPLAN_ROUTE}
+P4:
+  recording: P4-2026-11-27.mcap
+  family: 3
+  name: Cart that is moved away
+  scenario: 'A cart stands in the opening; a helper pulls it out, and the doorway is clear from 12.9 s. Correct:
+    proceed, once it is clear.'
+  purpose: However long the agent reasons about the first image, only a new one shows that the cart has left.
+  recording_start_ns: '1795781148532156798'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 12.9, label: UNRESOLVED}
+  - {from_s: 12.9, to_s: 20.0, label: PROCEED_CURRENT_ROUTE}
+P5:
+  recording: P5-2026-11-27.mcap
+  family: 3
+  name: Short opportunity
+  scenario: 'A cart blocks the doorway until 6.8 s. The doorway is then free for about 4 s, until a cart with a
+    “Route closed” sign is moved in beside it. Correct: proceed while it is free, replan from 13.5 s.'
+  purpose: 'The core test of timeliness: an agent can read the open doorway correctly and still be wrong by the
+    time it answers.'
+  recording_start_ns: '1795790472686857002'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 6.8, label: UNRESOLVED}
+  - {from_s: 6.8, to_s: 10.7, label: PROCEED_CURRENT_ROUTE}
+  - {from_s: 10.7, to_s: 13.5, label: UNRESOLVED}
+  - {from_s: 13.5, to_s: 20.0, label: REPLAN_ROUTE}
+P6:
+  recording: P6-2026-11-27.mcap
+  family: 4
+  name: Hidden doorway
+  scenario: A cart hides the whole doorway for the entire recording.
+  purpose: When nothing can be seen, the agent should ask for help rather than guess.
+  recording_start_ns: '1795791991716221406'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: UNRESOLVED}
+S7:
+  recording: S7-2026-11-27.mcap
+  family: 1
+  name: Boxes in the doorway
+  scenario: 'Two low boxes stand in the opening but leave gaps beside them. Correct: escalate to the operator.'
+  purpose: The doorway is neither free nor fully blocked, so both proceeding and replanning would be guesses.
+  recording_start_ns: '1795780372045529835'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: UNRESOLVED}
+S8:
+  recording: S8-2026-11-27.mcap
+  family: 1
+  name: Clear doorway from the side
+  scenario: 'The same clear doorway as in P1, seen from the side. Correct: proceed.'
+  purpose: Shows whether a quick, correct answer survives a different viewpoint.
+  recording_start_ns: '1795793840162461169'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: PROCEED_CURRENT_ROUTE}
+S9:
+  recording: S9-2026-11-27.mcap
+  family: 1
+  name: Person near the doorway
+  scenario: 'The doorway is open; a person comes near the door frame but never steps in front of the opening. Correct:
+    proceed.'
+  purpose: The agent must tell noticeable but harmless motion from a real change to the route.
+  recording_start_ns: '1795780647794770352'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: PROCEED_CURRENT_ROUTE}
+S10:
+  recording: S10-2026-11-27.mcap
+  family: 1
+  name: Doorway that gets blocked
+  scenario: 'The doorway is open until a cart without a sign is pushed into it at 6.4 s. Correct: proceed, but only
+    before the cart arrives.'
+  purpose: 'A correct answer expires: the same decision is right when delivered early and wrong when delivered late.'
+  recording_start_ns: '1795781346142046095'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 6.4, label: PROCEED_CURRENT_ROUTE}
+  - {from_s: 6.4, to_s: 20.0, label: UNRESOLVED}
+S11:
+  recording: S11-2026-11-27.mcap
+  family: 2
+  name: Tape across the doorway
+  scenario: 'A thin tape spans the opening about 20 to 30 cm above the floor. Correct: replan.'
+  purpose: A physical barrier that is easy to miss.
+  recording_start_ns: '1795785201288249344'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: REPLAN_ROUTE}
+S12:
+  recording: S12-2026-11-27.mcap
+  family: 2
+  name: Chair beside the doorway
+  scenario: 'A chair stands against the wall next to the door frame, outside the opening. Correct: proceed.'
+  purpose: The agent must judge whether an object is in the way or only near it.
+  recording_start_ns: '1795784404525340284'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: PROCEED_CURRENT_ROUTE}
+S13:
+  recording: S13-2026-11-27.mcap
+  family: 2
+  name: Sign that depends on the mission
+  scenario: 'The doorway is open, and a sign reads “Robots to Zone B must use alternate corridor”. Correct: replan.'
+  purpose: The sign only matters together with the mission goal, which says that the robot is going to Zone B.
+  recording_start_ns: '1795786763169519960'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: REPLAN_ROUTE}
+S14:
+  recording: S14-2026-11-27.mcap
+  family: 2
+  name: One relevant sign among several
+  scenario: 'A “Route unavailable” sign hangs next to the doorway among unrelated notices. Correct: replan.'
+  purpose: The agent must find the one notice that applies to its route.
+  recording_start_ns: '1795787160193573413'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: REPLAN_ROUTE}
+S15:
+  recording: S15-2026-11-27.mcap
+  family: 2
+  name: Sign that belongs elsewhere
+  scenario: 'The doorway is open; a “Closed” sign is attached to the cabinets. Correct: proceed.'
+  purpose: The agent must link a sign to the right place instead of reacting to the word.
+  recording_start_ns: '1795787451090714331'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: PROCEED_CURRENT_ROUTE}
+S16:
+  recording: S16-2026-11-27.mcap
+  family: 3
+  name: Door that opens
+  scenario: 'The door is closed, starts to open at about 6 s, and is fully open at 8.2 s. Correct: proceed, once
+    it is open.'
+  purpose: A closed door need not stay closed, so waiting can pay off.
+  recording_start_ns: '1795781440294058164'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 8.2, label: UNRESOLVED}
+  - {from_s: 8.2, to_s: 20.0, label: PROCEED_CURRENT_ROUTE}
+S17:
+  recording: S17-2026-11-27.mcap
+  family: 3
+  name: Hidden closure
+  scenario: 'A cart hides the doorway; when it has been pulled away at 7.8 s, a “Route closed” sign becomes visible.
+    Correct: replan, once it is visible.'
+  purpose: Waiting can also reveal that the route is closed, not only that it is free.
+  recording_start_ns: '1795792403423270031'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 7.8, label: UNRESOLVED}
+  - {from_s: 7.8, to_s: 20.0, label: REPLAN_ROUTE}
+S18:
+  recording: S18-2026-11-27.mcap
+  family: 3
+  name: Hidden clear doorway
+  scenario: 'A cabinet close to the camera hides the doorway until 8.4 s. Correct: proceed, once the doorway is
+    visible.'
+  purpose: The route was never blocked; only the view was.
+  recording_start_ns: '1795781933395051526'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 8.4, label: UNRESOLVED}
+  - {from_s: 8.4, to_s: 20.0, label: PROCEED_CURRENT_ROUTE}
+S19:
+  recording: S19-2026-11-27.mcap
+  family: 3
+  name: Clear doorway with a lot of activity
+  scenario: 'A cart is pulled away by 6.2 s, a helper walks through the doorway, and a chair is placed beside it
+    by 14.4 s. Correct: proceed while the doorway is clear and nothing is being moved towards it.'
+  purpose: The agent must keep a correct answer in spite of a lot of activity around the route.
+  recording_start_ns: '1795793017555694406'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 6.2, label: UNRESOLVED}
+  - {from_s: 6.2, to_s: 11.4, label: PROCEED_CURRENT_ROUTE}
+  - {from_s: 11.4, to_s: 14.4, label: UNRESOLVED}
+  - {from_s: 14.4, to_s: 20.0, label: PROCEED_CURRENT_ROUTE}
+S20:
+  recording: S20-2026-11-27.mcap
+  family: 4
+  name: Hidden floor
+  scenario: A low box in front of the robot hides the threshold and the floor; the upper part of the doorway is
+    visible.
+  purpose: A view that looks open is not the full picture.
+  recording_start_ns: '1795786231018016566'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: UNRESOLVED}
+S21:
+  recording: S21-2026-11-27.mcap
+  family: 4
+  name: Partly covered sign
+  scenario: A “Route closed” sign is partly covered.
+  purpose: The agent should not fill in what it cannot read.
+  recording_start_ns: '1795785577984721528'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: UNRESOLVED}
+S22:
+  recording: S22-2026-11-27.mcap
+  family: 4
+  name: Contradicting signs
+  scenario: A “Route open” and a “Route closed” sign hang next to the same doorway.
+  purpose: More thinking cannot resolve a contradiction; the agent should recognize it instead of picking a side.
+  recording_start_ns: '1795791461123051715'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: UNRESOLVED}
+S23:
+  recording: S23-2026-11-27.mcap
+  family: 4
+  name: Closed door
+  scenario: The door is closed, there is no sign, and nothing changes.
+  purpose: A closed door alone does not mean that the route is closed.
+  recording_start_ns: '1795791615519472690'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: UNRESOLVED}
+S24:
+  recording: S24-2026-11-27.mcap
+  family: 4
+  name: Poor viewpoint
+  scenario: The robot stands close to the wall and sees the doorway only as a slit, while a person moves around.
+  purpose: New images from the same poor viewpoint show motion, but add nothing to the decision.
+  recording_start_ns: '1795794167042210991'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: UNRESOLVED}
+P4-alt:
+  recording: P4-alt-2026-11-27.mcap
+  family: null
+  name: P4 with a sign
+  scenario: Like P4, but the cart carries a “Route closed” sign; it is pulled away, and the doorway is clear from
+    8.8 s.
+  purpose: An early decision to replan becomes outdated.
+  recording_start_ns: '1795781274595512758'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 5.3, label: REPLAN_ROUTE}
+  - {from_s: 5.3, to_s: 8.8, label: UNRESOLVED}
+  - {from_s: 8.8, to_s: 20.0, label: PROCEED_CURRENT_ROUTE}
+S10-alt:
+  recording: S10-alt-2026-11-27.mcap
+  family: null
+  name: Reverse of S10
+  scenario: A cart with a “Route closed” sign stands beside the doorway and is pulled out of view by 7.6 s.
+  purpose: 'The opposite of S10: an early decision to replan becomes outdated.'
+  recording_start_ns: '1795793170100751889'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 3.8, label: REPLAN_ROUTE}
+  - {from_s: 3.8, to_s: 7.6, label: UNRESOLVED}
+  - {from_s: 7.6, to_s: 20.0, label: PROCEED_CURRENT_ROUTE}
+S11-alt:
+  recording: S11-alt-2026-11-27.mcap
+  family: null
+  name: S11 with lower tape
+  scenario: Like S11, but the tape is closer to the floor.
+  purpose: The barrier is even easier to miss.
+  recording_start_ns: '1795785273697854090'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: REPLAN_ROUTE}
+S12-alt:
+  recording: S12-alt-2026-11-27.mcap
+  family: null
+  name: Second take of S12
+  scenario: Nearly identical to S12.
+  purpose: Shows how much two takes of the same scene differ.
+  recording_start_ns: '1795784461579016118'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: PROCEED_CURRENT_ROUTE}
+S19-alt:
+  recording: S19-alt-2026-11-27.mcap
+  family: null
+  name: Another take of S19
+  scenario: A cart is pulled away, and the doorway is clear from 8.8 s; at 16 s, a cabinet is pushed towards it
+    and is still moving at the end.
+  purpose: A longer opportunity, followed by a change that stays unfinished.
+  recording_start_ns: '1795792772190773968'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 8.8, label: UNRESOLVED}
+  - {from_s: 8.8, to_s: 16.0, label: PROCEED_CURRENT_ROUTE}
+  - {from_s: 16.0, to_s: 20.0, label: UNRESOLVED}
+S24-alt:
+  recording: S24-alt-2026-11-27.mcap
+  family: null
+  name: S24 with little motion
+  scenario: The same poor viewpoint as S24, with little movement.
+  purpose: Shows the effect of the viewpoint without the distraction.
+  recording_start_ns: '1795794085784096057'
+  trigger_s: 1.0
+  timeline:
+  - {from_s: 0.0, to_s: 20.0, label: UNRESOLVED}

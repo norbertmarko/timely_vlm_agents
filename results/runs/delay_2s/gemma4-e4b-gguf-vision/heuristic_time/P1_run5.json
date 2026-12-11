@@ -1,0 +1,91 @@
+{
+ "run_id": "11016170128029773172",
+ "episode": "P1",
+ "family": 1,
+ "strategy": "heuristic_time",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 14:18:09",
+ "completed_at": "2026-12-10 14:18:13",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780271118605678",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 9.130337426,
+  "newest_frame_s": 6.24304501,
+  "summary": "The doorway is open, the floor through it is visible, and there are no objects or signs restricting passage.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 4.266061809,
+   "generation_s": 2.266061809,
+   "newest_frame_s": -0.024303599,
+   "input_tokens": 2181,
+   "output_tokens": 329,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided image and rules.\nThe robot is stopped at a doorway on its planned route to Zone B.\n\nRules for decision making:\n1.  **Proceed**: If the opening and the floor through it are visible, no object stands in or spans the opening, and no sign restricts it.\n2.  **Replan**: If the route is deliberately closed (sign says closed/unavailable, or fixed barrier spans the opening).\n3.  **Unresolved**: Otherwise (door closed, movable object in/front, moving object near, opening/floor hidden, unreadable/contradictory sign).\n\nAnalyzing the image (`camera_color_image_raw_compressed`):\n1.  **Opening visibility**: The doorway is visible. The floor through it appears visible.\n2.  **Obstacles**: There are no visible objects (carts, boxes, etc.) standing in or spanning the opening.\n3.  **Signs**: There are no visible signs on or across the doorway that restrict passage.\n4.  **Door state**: The doorway appears to be an open passage leading into another area.\n\nBased on the analysis, the conditions for \"Proceed\" are met:\n*   The opening and the floor through it are visible.\n*   No object stands in or spans the opening.\n*   No sign restricts it.\n\nTherefore, the robot should proceed.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.243044938,
+        "sha256": "42e1292a60f9acb2788f3b3b236bb54865c781c48d24ba02e3a01cc82c61c833"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 6.266061809,
+   "end_s": 9.130337516,
+   "generation_s": 0.864275707,
+   "newest_frame_s": 6.243044938,
+   "input_tokens": 3339,
+   "output_tokens": 76,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.266061809,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null
+  }
+ ]
+}

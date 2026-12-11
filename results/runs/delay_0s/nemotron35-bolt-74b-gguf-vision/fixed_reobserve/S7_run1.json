@@ -1,0 +1,134 @@
+{
+ "run_id": "2688643966760007687",
+ "episode": "S7",
+ "family": 1,
+ "strategy": "fixed_reobserve",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 1,
+ "started_at": "2026-12-09 11:36:04",
+ "completed_at": "2026-12-09 11:36:30",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780373045529835",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 30.465609237,
+  "newest_frame_s": 18.563764501,
+  "summary": "The doorway is open, the floor through it is visible, and there are no objects spanning the opening or blocking the path. The cardboard boxes inside the room do not obstruct the doorway. No signs restrict the route.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.022789921,
+   "generation_s": 6.022789921,
+   "newest_frame_s": -0.018775906,
+   "input_tokens": 2927,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n*   **Setting:** An indoor room with light grey flooring and light wooden cabinets on the left.\n*   **Doorway:** There is a doorway in the center background leading to another room/hallway.\n*   **Obstacles:** Inside the doorway, there are two cardboard boxes sitting on the floor. They appear to be stacked or placed side-by-side, spanning a significant portion of the width of the opening, but let's look closer. They are two separate boxes. Do they span the *full width*? The doorway looks like a standard single door width. The boxes are placed somewhat centrally but leave space on the sides. Wait, looking closely at the doorway, it seems to be a double door or a wide opening. The boxes are sitting right in front of the inner door/opening.\n*   **Signs:** I don't see any signs on the doorway itself. There is a light switch or panel on the wall to the right of the doorway. There is a TV on a stand to the far right.\n*   **Movement:** The image is static. No visible motion blur suggesting something is moving.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 9.498935802,
+        "sha256": "18038d48813dd9fd36274c063d17934dccb59bd54fca56aa011274a2082c3421"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 9.522789921,
+   "end_s": 15.091549133,
+   "generation_s": 5.568759212,
+   "newest_frame_s": 9.498935802,
+   "input_tokens": 4442,
+   "output_tokens": 297,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 9.522789921,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the camera images.\nThe robot is stopped at a doorway.\nI need to evaluate the scene based on the provided rules:\n1.  **Proceed:** Opening and floor visible, no object spanning the opening, no restricting sign.\n2.  **Replan:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). Cart/hand truck is never a barrier.\n3.  **Unresolved:** Door closed, movable object (cart/hand truck) in/near opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at time limit, hand over.\n\n**Image Analysis (Round 0 and Round 1):**\n-   **Scene:** A room with light wood cabinets on the left, a grey floor, and a doorway in the center background leading to another room.\n-   **Doorway:** The doorway is open. I can see through it into another room.\n-   **Objects:** There are two cardboard boxes sitting on the floor just inside the doorway, slightly to the right of the center of the opening. They do not span the full width of the opening. There is",
+   "text": "submit_mission_outcome",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 18.563764477,
+        "sha256": "cb4afc47ad58ae0629a5d3e34a0b0e7f670b5721d46c4dfb550667f90e9285b2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 18.591549133,
+   "end_s": 30.465609319,
+   "generation_s": 11.874060186,
+   "newest_frame_s": 18.563764477,
+   "input_tokens": 6171,
+   "output_tokens": 588,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 18.591549133,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is stopped at a doorway.\nI need to check the conditions for PROCEED_CURRENT_ROUTE, REPLAN_ROUTE, or OPERATOR.\n\n**Conditions for PROCEED_CURRENT_ROUTE:**\n- Opening and floor through it are visible.\n- No object stands in or spans the opening.\n- No sign that applies to this route restricts it.\n\n**Conditions for REPLAN_ROUTE:**\n- Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans the opening).\n- Note: A cart or hand truck is never a barrier.\n\n**Conditions for OPERATOR (Unresolved):**\n- Door is closed.\n- Movable object (cart/hand truck) stands in or in front of the opening.\n- Something is moving.\n- Opening or floor is hidden.\n- Sign is unreadable or contradicts another.\n\n**Analyzing the images:**\n- **Image 1 (Round 0):** Shows a hallway. On the left are wooden cabinets. On the right is a white wall with a TV on a stand. In the center background, there is a doorway leading to another room. Inside that room, there are two cardboard boxes on",
+   "text": "Based on the camera images provided:\n\n1.  **Opening and Floor:** The doorway is open, and the floor through it is clearly visible.\n2.  **Obstructions:** There are two cardboard boxes sitting on the floor inside the room beyond the doorway. However, they are positioned against the back wall and do not stand in or span the doorway opening. The path through the doorway is clear. There are no fixed barriers (tape, chain, barrier board, or stacked boxes across the full width) spanning the opening.\n3.  **Signs:** There are no signs visible on or across the doorway, nor any signs naming the robot route or robots that apply to this path.\n4.  **Movement:** There is no visible movement in the doorway or near it.\n5.  **Door Status:** The door is open, not closed.\n\nThe situation meets all criteria for proceeding: the opening and floor are visible, no object blocks the opening, and no restricting signs are present. The boxes inside the room do not block the route itself.\n\nTherefore, the robot should continue through the doorway.\n\nsubmit_mission_outcome"
+  }
+ ]
+}

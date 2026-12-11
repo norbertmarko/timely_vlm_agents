@@ -1,0 +1,93 @@
+{
+ "run_id": "9242404848633404765",
+ "episode": "P1",
+ "family": 1,
+ "strategy": "heuristic_time",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 09:27:48",
+ "completed_at": "2026-12-10 09:28:06",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780271118605678",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 21.174458514,
+  "newest_frame_s": 10.448176786,
+  "summary": "The doorway is open, the floor through it is visible, and there are no objects spanning the opening or signs restricting the route. The cart on the right is not a barrier.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.464691919,
+   "generation_s": 6.464691919,
+   "newest_frame_s": -0.024303599,
+   "input_tokens": 2917,
+   "output_tokens": 293,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n*   **Scene:** An indoor hallway or room.\n*   **Left side:** A large wooden cabinet or wardrobe.\n*   **Center/Background:** An open doorway leading to another room. Through the doorway, I can see a wooden door further back and some furniture (maybe a table or desk).\n*   **Right side:** A white wall and a TV on a stand.\n*   **Floor:** Grey, speckled flooring.\n*   **Doorway Status:** The doorway in the center is open. The floor through it is visible. There are no objects spanning the opening. There are no signs visible on or across the doorway.\n*   **Obstacles:** There are no objects blocking the doorway. The cabinet is to the side, not in the path. The TV stand is to the side.\n\n**2. Evaluate against the Rules:**\n*   **Proceed condition:** \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\n    *   Opening visible? Yes.\n    *",
+   "text": "Proceed",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.448176896,
+        "sha256": "f91dc585e4b0ba5cc67a995630437cd8c0f49a0271a8ad45a1575d7bb890ae8c"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 10.464691919,
+   "end_s": 21.174458402,
+   "generation_s": 8.709766483,
+   "newest_frame_s": 10.448176896,
+   "input_tokens": 4638,
+   "output_tokens": 354,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.464691919,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is at a doorway on its planned route to Zone B.\n\n**Rules:**\n1.  **Proceed:** Opening and floor through it are visible, no object stands in or spans the opening, no sign restricting the route.\n2.  **Replan:** Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans the opening). A cart/hand truck is never a barrier.\n3.  **Unresolved:** Door is closed, movable object (cart/hand truck) stands in/in front of opening, something is moving, opening/floor is hidden, or sign is unreadable/contradictory. Wait for newer images. If unresolved at time limit, hand over to operator.\n\n**Analysis of Image 1 (Round 0):**\n-   **Scene:** A hallway or room with light grey flooring.\n-   **Left side:** Wooden cabinets with handles.\n-   **Center/Background:** There is a doorway/opening leading to another room.\n-   **Through the opening:** I can see a wooden door further back, a white wall, and what looks like a small table or cart on the right side of the"
+  }
+ ]
+}

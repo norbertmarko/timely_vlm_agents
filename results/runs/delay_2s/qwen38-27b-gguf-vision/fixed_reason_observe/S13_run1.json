@@ -1,0 +1,159 @@
+{
+ "run_id": "14528363343829682285",
+ "episode": "S13",
+ "family": 2,
+ "strategy": "fixed_reason_observe",
+ "model": "qwen38-27b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 18:27:34",
+ "completed_at": "2026-12-10 18:28:02",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795786764169519960",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 41.58129348,
+  "newest_frame_s": 18.971544744,
+  "summary": "The doorway is open and the floor through it is visible, but a sign attached to the cabinet/cart on the right side of the doorway reads \"ROBOTS TO ZONE B MUST USE ALTERNATE CORRIDOR.\" This sign explicitly names the robot route (to Zone B) and directs robots to use an alternate corridor, meaning this doorway is not the intended route for the robot. The route is deliberately restricted for the robot, so it should replan to use the alternate corridor.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 4.70172415,
+   "generation_s": 2.70172415,
+   "newest_frame_s": -0.02003138,
+   "input_tokens": 2777,
+   "output_tokens": 44,
+   "offered_actions": [
+    "reason_again"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "reason_again",
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Determine whether the sign applies to this route and whether the doorway is blocked or closed."
+     },
+     "is_error": false,
+     "result": {
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.70172415,
+   "end_s": 12.265636935,
+   "generation_s": 5.563912785,
+   "newest_frame_s": -0.02003138,
+   "input_tokens": 2871,
+   "output_tokens": 157,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 4.70172415,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "The sign reads \"ROBOTS TO ZONE B MUST USE ALTERNATE CORRIDOR.\" This directly names the robot route (to Zone B) and instructs robots to use an alternate corridor, meaning this doorway is not the intended route for the robot. This is a sign that applies to this route and restricts it.\n\nThe doorway itself is open and the floor through it is visible, but the sign explicitly directs robots to Zone B to use an alternate corridor. This is a deliberate route restriction — the robot should replan to use the alternate corridor rather than proceed through this doorway.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": true,
+     "result": {
+      "error": "Assessment media storage reached 1 GiB. Delete finished history before collecting more images.",
+      "ok": false
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 16.265636935,
+   "end_s": 26.296496909,
+   "generation_s": 8.030859974,
+   "newest_frame_s": 16.234091812,
+   "input_tokens": 3069,
+   "output_tokens": 306,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 16.265636935,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "The observation round request failed due to storage limits, but I have sufficient evidence from the initial round to make a decision.\n\n**Analysis of the evidence (round 0, sample batch-1j1u3PqiTGggvZh1Xmj5oq0b-32-9:0:26):**\n\n- The doorway is open and the floor through it is visible.\n- A sign is attached to a cabinet/cart on the right side of the doorway. The sign reads: **\"ROBOTS TO ZONE B MUST USE ALTERNATE CORRIDOR.\"**\n- This sign explicitly names the robot route (\"robots to Zone B\") and instructs them to use an alternate corridor. It applies to this route.\n- The sign does not say the door is \"closed\" or \"unavailable\" per se, but it directs robots to Zone B away from this route to an alternate corridor. This is a deliberate route restriction for the robot.\n\nPer the rules: \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot.\" The sign tells robots to Zone B to use an alternate corridor, which means this route is not to be used by the robot — it is effectively unavailable to the robot for this destination.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 18.971544675,
+        "sha256": "683b6839ac7923131dd154d648b51f92c7bbd7e76887555a77ee49a0d6e54c2f"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 30.296496909,
+   "end_s": 41.581293481,
+   "generation_s": 9.284796572,
+   "newest_frame_s": 18.971544675,
+   "input_tokens": 4949,
+   "output_tokens": 266,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 30.296496909,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "The new image (round 2) confirms the same scene: the doorway is open with visible floor through it, and the sign on the cabinet/cart to the right reads \"ROBOTS TO ZONE B MUST USE ALTERNATE CORRIDOR.\"\n\nThis sign explicitly names the robot route (\"robots to Zone B\") and directs them to use an alternate corridor, meaning this doorway is not the intended route for the robot heading to Zone B. The sign applies to this route and restricts it."
+  }
+ ]
+}

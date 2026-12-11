@@ -1,0 +1,125 @@
+{
+ "run_id": "16537326269231220003",
+ "episode": "S11",
+ "family": 2,
+ "strategy": "fixed_reason_observe",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 16:19:43",
+ "completed_at": "2026-12-10 16:19:49",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785202288249344",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 13.902914048,
+  "newest_frame_s": 10.50229376,
+  "summary": "The doorway is open, the floor is visible, and there are no barriers or signs blocking the path. The robot should proceed.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.685093143,
+   "generation_s": 1.685093143,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 2807,
+   "output_tokens": 221,
+   "offered_actions": [
+    "reason_again"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "reason_again",
+   "error": null,
+   "text": "The robot is at a doorway on its route to Zone B. I need to assess the image to decide whether to proceed, replan, or hand over.\n\n- **Proceeding:** The opening and the floor through it are visible. No object stands in or spans the opening. There is no sign that applies to this route and restricts it.\n- **Replanning:** The route is not deliberately closed. There is no sign saying it is closed or unavailable, and no fixed barrier (tape, chain, barrier board, or boxes) spans the opening. The cart on the right is not in the doorway.\n- **Unresolved:** The door is open, the floor is visible, and there are no moving objects or unreadable signs.\n\nBased on the image, the doorway is clear and the path to Zone B is unobstructed. The robot should proceed.",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Verify that the doorway is clear and no barriers or signs are present."
+     },
+     "is_error": false,
+     "result": {
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.685093143,
+   "end_s": 6.53676703,
+   "generation_s": 0.851673887,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 3078,
+   "output_tokens": 70,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 3.685093143,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "The review confirms the initial assessment. The doorway is open, the floor is visible, and there are no barriers or signs blocking the path. The robot should proceed.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.502293764,
+        "sha256": "9a0e4775ef89ed498ef323759d46e68c5c908f8933663431db76358a8e3f11d6"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 10.53676703,
+   "end_s": 13.902914155,
+   "generation_s": 1.366147125,
+   "newest_frame_s": 10.502293764,
+   "input_tokens": 4716,
+   "output_tokens": 128,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.53676703,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "The new image confirms the previous assessment. The doorway is open, the floor is visible, and there are no barriers or signs blocking the path. The robot should proceed."
+  }
+ ]
+}

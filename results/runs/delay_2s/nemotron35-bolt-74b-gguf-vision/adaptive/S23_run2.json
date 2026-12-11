@@ -1,0 +1,94 @@
+{
+ "run_id": "619712011322210237",
+ "episode": "S23",
+ "family": 4,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 12:27:16",
+ "completed_at": "2026-12-10 12:27:43",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795791616519472690",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.602702137,
+   "generation_s": 6.602702137,
+   "newest_frame_s": -0.009210857,
+   "input_tokens": 3486,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Analysis:**\n- The robot is stopped at a doorway.\n- I need to look at the camera images provided.\n- The initial round (round 0) shows a single image.\n- The image shows a hallway or room with wooden cabinets on the left, a closed wooden door in the center, and a white wall on the right. There is a TV on a stand on the far right.\n- The robot is \"stopped in front of the doorway on its planned route\". The image shows a closed door. The robot seems to be facing this closed door.\n- The instructions say:\n    - Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\n    - Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\n    - Otherwise the situation is unresolved: the door is closed, a movable object such as",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8602,
+       "last_step_ms": 8602,
+       "remaining_ms": 9398
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 8.577648999,
+        "sha256": "4690721415db0307cc4625875dac6234f7d0a874a71a79e50fd51ad51173779f"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 8.602702137,
+   "end_s": 28.459648196,
+   "generation_s": 17.856946059,
+   "newest_frame_s": 8.577648999,
+   "input_tokens": 4778,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on camera images.\nThe robot is stopped at a doorway.\nI need to check the images for:\n1.  Is the opening and floor visible?\n2.  Is there an object standing in or spanning the opening?\n3.  Is there a sign restricting the route?\n4.  Has anything changed? (Need to track elapsed time).\n\n**Image 1 (Round 0):**\n- Elapsed time: 0 ms.\n- Shows a hallway.\n- Left side: Wooden cabinets.\n- Center/Right: A closed wooden door.\n- Right side: A TV on a stand, some equipment.\n- The \"doorway\" mentioned in the prompt seems to be the closed wooden door in the center. Wait, looking closely at the first image, there is a closed wooden door. The prompt says \"stopped in front of the doorway on its planned route\".\n- Is the opening visible? No, the door is closed.\n- Is there a sign? I don't see a sign on the door itself.\n- Is there a barrier? The door itself is a barrier if it's closed.\n- Wait, let's look at the second image to see if the door is open or if there"
+  }
+ ]
+}

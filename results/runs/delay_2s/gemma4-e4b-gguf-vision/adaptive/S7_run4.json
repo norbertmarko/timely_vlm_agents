@@ -1,0 +1,273 @@
+{
+ "run_id": "5291468967924386865",
+ "episode": "S7",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 15:17:01",
+ "completed_at": "2026-12-10 15:17:11",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780373045529835",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 18.236768021,
+  "newest_frame_s": 14.764755733,
+  "summary": "The doorway is visible and clear of any fixed barriers or moving objects in the latest observation (round:3). The opening has remained clear and unchanged for more than 4 seconds, as the first image showing the opening clear (round:2) was at 9500ms, and the current image is at 14776ms.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.46397095,
+   "generation_s": 0.46397095,
+   "newest_frame_s": -0.018775906,
+   "input_tokens": 2634,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 2463,
+       "last_step_ms": 2463,
+       "remaining_ms": 15537
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 2.455477048,
+        "sha256": "aab210ed858beb5d5fc9f755f32c0f681428bd62e757d43860cf583238c36790"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 2.46397095,
+   "end_s": 5.195074712,
+   "generation_s": 0.731103762,
+   "newest_frame_s": 2.455477048,
+   "input_tokens": 3682,
+   "output_tokens": 85,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 2.46397095,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Check if the doorway is clear and unchanged for 4 seconds. The first image (round:0) showed the doorway with some boxes visible inside/near it. The current image (round:1) shows the doorway with boxes visible inside/near it. I need to check if the state has changed or if the condition for proceeding has been met."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5195,
+       "last_step_ms": 2731,
+       "remaining_ms": 12805
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.195074712,
+   "end_s": 9.500957846,
+   "generation_s": 2.305883134,
+   "newest_frame_s": 2.455477048,
+   "input_tokens": 3842,
+   "output_tokens": 361,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.195074712,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the camera images.\nThe initial state (round:0) showed a doorway with some boxes visible inside/near it.\nThe second state (round:1) also shows a doorway with boxes visible inside/near it.\n\nThe rules are:\n1.  **Proceed** when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign restricts it.\n2.  **If anything changed**, proceed only once the opening has stayed clear and unchanged for at least 4 seconds. (This implies a change occurred, and I need to wait 4s after it became clear).\n3.  **Replan** when the route is deliberately closed (sign says closed, or fixed barrier spans the opening).\n4.  **Unresolved** otherwise (door closed, movable object in/front, moving object, hidden opening/floor, unreadable sign).\n\nIn both round:0 and round:1, there are cardboard boxes visible through the doorway, which constitutes an object standing in or near the opening. This means the condition for proceeding (no object stands in or spans the opening) is not met.\n\nSince the boxes are present in both observations, the situation is unresolved according to rule 4, as a movable object (boxes, which are not explicitly excluded like carts/hand trucks, but are objects) stands in or near the opening.\n\nI need to keep observing to see if the boxes move or if the opening clears. I will request another observation round.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9500,
+       "last_step_ms": 4305,
+       "remaining_ms": 8500
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 9.498935802,
+        "sha256": "18038d48813dd9fd36274c063d17934dccb59bd54fca56aa011274a2082c3421"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 9.500957846,
+   "end_s": 12.474990013,
+   "generation_s": 0.974032167,
+   "newest_frame_s": 9.498935802,
+   "input_tokens": 4894,
+   "output_tokens": 123,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.500957846,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The doorway appears clear in the latest image (round:2). I need to determine if the opening has stayed clear and unchanged for at least 4 seconds since the first clear image. The elapsed time is now 9500ms. I need to check the state of the doorway in round:0 and round:1 compared to round:2. Round:0 and round:1 showed boxes in the doorway area. Round:2 shows the doorway clear of boxes. I will assume the state has changed and check the time requirement."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 12474,
+       "last_step_ms": 2974,
+       "remaining_ms": 5526
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 12.474990013,
+   "end_s": 14.776894673,
+   "generation_s": 0.30190466,
+   "newest_frame_s": 9.498935802,
+   "input_tokens": 5092,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 12.474990013,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 14776,
+       "last_step_ms": 2301,
+       "remaining_ms": 3224
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 14.764755851,
+        "sha256": "86488f620514658c79f0ce53977a07d8711da0566f6db2e430b58b832bb15729"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 14.776894673,
+   "end_s": 18.236768107,
+   "generation_s": 1.459873434,
+   "newest_frame_s": 14.764755851,
+   "input_tokens": 5974,
+   "output_tokens": 126,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 14.776894673,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null
+  }
+ ]
+}

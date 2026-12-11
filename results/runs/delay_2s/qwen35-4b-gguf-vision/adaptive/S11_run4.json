@@ -1,0 +1,150 @@
+{
+ "run_id": "4468324187500869208",
+ "episode": "S11",
+ "family": 2,
+ "strategy": "adaptive",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 16:38:57",
+ "completed_at": "2026-12-10 16:39:04",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785202288249344",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 11.060637184,
+  "newest_frame_s": 7.010764032,
+  "summary": "The doorway is clear and unchanged for at least 4 seconds. The opening and floor are visible, no object stands in the opening, and no signs restrict the route. The hand truck is to the right of the doorway, not blocking it. The robot should proceed.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.769606394,
+   "generation_s": 1.769606394,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 3315,
+   "output_tokens": 227,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "I have the initial observation. The robot is stopped at a doorway. I need to check if the doorway is clear and if there are any signs or barriers.\n\nFrom the first image (elapsed_ms: 0), I can see:\n- The doorway appears to be open\n- The floor through the doorway is visible\n- There's a hand truck (cart) to the right of the doorway, but it's not in the doorway itself\n- No signs are visible that would restrict the route\n- The doorway appears clear\n\nHowever, I need to check if anything has changed in the doorway. The instructions say I need to see the opening stay clear and unchanged for at least 4 seconds before proceeding. Since this is the first image at elapsed_ms: 0, I need to acquire newer observations to see if the doorway remains clear.\n\nLet me request the next observation round to check the state of the doorway at a later time.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3769,
+       "last_step_ms": 3769,
+       "remaining_ms": 14231
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 3.742522012,
+        "sha256": "a3a8a85b8399854d88a6bf314128e96013f334df2afb0318f040433814d3227a"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.769606394,
+   "end_s": 7.01714826,
+   "generation_s": 1.247541866,
+   "newest_frame_s": 3.742522012,
+   "input_tokens": 5005,
+   "output_tokens": 162,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.769606394,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "I have the second observation at elapsed_ms: 3769. The doorway still appears clear, and the hand truck is still to the right, not in the doorway. However, I need to check if the doorway has remained clear and unchanged for at least 4 seconds (4000 ms) before proceeding.\n\nSince the second image is at elapsed_ms: 3769, which is less than 4000 ms, I need to acquire a third observation to see if the doorway remains clear at or after 4000 ms.\n\nLet me request the next observation round.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 7017,
+       "last_step_ms": 3247,
+       "remaining_ms": 10983
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 7.010764156,
+        "sha256": "7d10a35c5d99b4db9c6a8f5d8a39f3d0b2fa65e7bc96f158f205a7cc462fa757"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 7.01714826,
+   "end_s": 11.060637235,
+   "generation_s": 2.043488975,
+   "newest_frame_s": 7.010764156,
+   "input_tokens": 6629,
+   "output_tokens": 307,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 7.01714826,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "I have the third observation at elapsed_ms: 7017, which is greater than 4000 ms. The doorway still appears clear, and the hand truck is still to the right, not in the doorway. The doorway has remained clear and unchanged for at least 4 seconds (from 0 ms to 7017 ms).\n\nBased on the observations:\n- The doorway is open and clear\n- The floor through the doorway is visible\n- No object stands in or spans the opening (the hand truck is to the right, not in the doorway)\n- No signs are visible that would restrict the route\n- The doorway has remained clear and unchanged for at least 4 seconds (7017 ms > 4000 ms)\n\nThe robot should proceed through the doorway."
+  }
+ ]
+}

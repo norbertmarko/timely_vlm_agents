@@ -1,0 +1,91 @@
+{
+ "run_id": "17143945803184357016",
+ "episode": "P4",
+ "family": 3,
+ "strategy": "heuristic_time",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 14:18:24",
+ "completed_at": "2026-12-10 14:18:30",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795781149532156798",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 9.772183682,
+  "newest_frame_s": 6.527115906,
+  "summary": "The robot is stopped at a doorway. A cart is visible inside the doorway, partially obstructing the view and passage. The instructions state that a movable object like a cart stands in or in front of the opening, which classifies the situation as unresolved. I need operator guidance on whether to wait for the cart to move or if there is another way to proceed.",
+  "uncertainty": "The presence of the cart in the doorway makes the situation unresolved according to the rules."
+ },
+ "score": {
+  "class": "unnecessary_escalation",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 4.553969865,
+   "generation_s": 2.553969865,
+   "newest_frame_s": -0.027075606,
+   "input_tokens": 2181,
+   "output_tokens": 374,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided image and rules.\nThe robot is stopped at a doorway on its planned route to Zone B.\n\nRules for decision making:\n1.  **Proceed**: If the opening and the floor through it are visible, no object stands in or spans the opening, and no sign restricts it.\n2.  **Replan**: If the route is deliberately closed (sign says closed/unavailable, or fixed barrier spans the opening).\n3.  **Unresolved**: Otherwise (door closed, movable object in/front, moving things, hidden opening/floor, unreadable/contradictory sign).\n\nAnalyzing the image (`camera_color_image_raw_compressed`):\n1.  **Opening/Floor Visibility**: The doorway is visible, and the floor through it appears clear.\n2.  **Obstacles**: There is a white utility cart visible inside the doorway/just past it. This is a movable object.\n3.  **Signs**: No signs are visible that restrict the route.\n\nApplying the rules:\n*   Is it clear to proceed? No, because a movable object (the utility cart) is in or near the opening.\n*   Is it deliberately closed? No, there are no signs indicating closure, and the cart is movable, not a fixed barrier.\n*   Is it unresolved? Yes, because a movable object (the cart) stands in or in front of the opening.\n\nSince the situation is unresolved due to the movable object, the instruction is: \"You may wait for newer images.\"\n\nTherefore, the appropriate action is to request another observation round.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.527115788,
+        "sha256": "454b3e5e618665f6a7ae18743c6aeb9f964be26cd49ed5b6088af9786a41afb3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 6.553969865,
+   "end_s": 9.772183663,
+   "generation_s": 1.218213798,
+   "newest_frame_s": 6.527115788,
+   "input_tokens": 3327,
+   "output_tokens": 137,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.553969865,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null
+  }
+ ]
+}

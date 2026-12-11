@@ -1,0 +1,141 @@
+{
+ "run_id": "12834392999517661636",
+ "episode": "S16",
+ "family": 3,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 13:24:00",
+ "completed_at": "2026-12-09 13:24:34",
+ "status": "failed_safe",
+ "terminal_reason": "unrecoverable_model_error",
+ "trigger_ns": "1795781441294058164",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.888723129,
+   "generation_s": 6.888723129,
+   "newest_frame_s": -0.02882698,
+   "input_tokens": 3485,
+   "output_tokens": 336,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed through a doorway, replan, or hand over to an operator based on camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a room with light wood cabinets on the left, a closed wooden door in the center, and a white wall on the right. There is a TV on a stand on the far right.\n- **Doorway:** The robot is stopped \"in front of the doorway on its planned route\". Looking at the image, there is a closed wooden door. The robot seems to be facing this door or a doorway leading to it. Wait, the prompt says \"stopped in front of the doorway\". The image shows a closed door. Is the doorway open or closed? The door itself is closed. The prompt asks about \"the opening\". If the door is closed, the opening is not visible.\n- **Rules:**\n    - Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign restricts it.\n    - Replan when the route is deliberately closed (sign says closed/unavailable, or fixed barrier spans the opening).\n    - Unresolved: the door is closed, a movable",
+   "text": "I need to inspect the current image to determine the state of the doorway. The initial image shows a closed wooden door. I will request a new observation round to see if there are any changes or if I can see through the doorway.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6888,
+       "last_step_ms": 6888,
+       "remaining_ms": 11112
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.888717967,
+        "sha256": "408dd272ed6e2a7e2e9327f800a2b63c08e29c815fb56a51566c017fdf6fb9ec"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.888723129,
+   "end_s": 13.105516868,
+   "generation_s": 6.216793739,
+   "newest_frame_s": 6.888717967,
+   "input_tokens": 5087,
+   "output_tokens": 337,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.888723129,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway.\nThe rules are:\n1.  **Proceed**: Opening and floor visible, no object blocking, no restrictive sign.\n2.  **Wait/Stability**: If something changed, wait 4 seconds (4000ms) for it to stay clear.\n3.  **Replan**: Deliberately closed (sign saying closed/unavailable, fixed barrier spanning full width). Cart/hand truck is NOT a barrier.\n4.  **Unresolved**: Door closed, movable object blocking, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at timeout, hand over to operator.\n\n**Image Analysis:**\n-   **Round 0 (elapsed_ms: 0)**: Shows a closed wooden door. The floor is visible. No objects blocking the door itself, but the door is closed. Wait, the prompt says \"stopped in front of the doorway\". The image shows a closed door. Is it a doorway or a closed door? The prompt says \"doorway on its planned route\". The image shows a closed wooden door.\n-   **Round ",
+   "text": "I need to inspect the current image to determine the state of the doorway. The initial image shows a closed wooden door. I will request a new observation round to see if there are any changes or if I can see through the doorway.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 13105,
+       "last_step_ms": 6216,
+       "remaining_ms": 4895
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 13.095999406,
+        "sha256": "815aa227a4d68eb5315907861e9c2690be297fea56b28269cab6557487a76faf"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": null,
+   "status": "failed",
+   "outcome": null,
+   "start_s": 13.105516868,
+   "end_s": 31.692797055,
+   "generation_s": 18.587280187,
+   "newest_frame_s": 13.095999406,
+   "input_tokens": null,
+   "output_tokens": null,
+   "offered_actions": null,
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "Provider returned malformed tool arguments."
+  }
+ ]
+}

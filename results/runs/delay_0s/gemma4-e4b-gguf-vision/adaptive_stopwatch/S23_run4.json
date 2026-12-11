@@ -1,0 +1,516 @@
+{
+ "run_id": "16972383368298582425",
+ "episode": "S23",
+ "family": 4,
+ "strategy": "adaptive_stopwatch",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 4,
+ "started_at": "2026-12-09 16:29:17",
+ "completed_at": "2026-12-09 16:29:33",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791616519472690",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 11.87781115,
+  "newest_frame_s": 10.411987918,
+  "summary": "The robot is stopped at a doorway. The door appears to be closed, and there are no visible signs of it being blocked by a fixed barrier or a sign restricting passage. However, the state has consistently been 'blocked' across multiple observations, and the visual evidence alone is insufficient to determine if the door is truly closed, locked, or if it is in a state that requires a decision beyond waiting for a clear state. Operator review is requested to confirm the status of the door.",
+  "uncertainty": "The door's actual state (open/closed/locked) cannot be definitively determined from the static images, only that it appears closed."
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.482162011,
+   "generation_s": 0.482162011,
+   "newest_frame_s": -0.009210857,
+   "input_tokens": 2725,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 482,
+       "last_step_ms": 482,
+       "remaining_ms": 17518
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 0.471413109,
+        "sha256": "244bdce070651db70bc58f7983636dfc5f00f7b1b47bb74eef9283798cb7844c"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.482162011,
+   "end_s": 4.582830428,
+   "generation_s": 4.100668417,
+   "newest_frame_s": 0.471413109,
+   "input_tokens": 3787,
+   "output_tokens": 637,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.482162011,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided image and instructions.\nThe robot is stopped at a doorway.\nThe current state from the last observation is \"blocked\" (from the stopwatch in the previous turn's response).\n\nInstructions:\n1.  Set state to one word for the opening in the newest image: clear, blocked or moving.\n2.  Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\n3.  When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\n4.  If you have seen anything change in or near the doorway, proceed only once the latest stopwatch shows state clear with held_ms of at least 4000. held_ms counts only the state shown next to it; a blocked or moving time never counts as clear.\n5.  Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening. A cart or hand truck is never a barrier, even when it carries boxes.\n6.  Otherwise the situation is unresolved: the door is closed, a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening, something in or near the doorway is still moving, the opening or its floor is hidden, or a sign is unreadable or contradicts another. You may wait for newer images. If it is still unresolved when time runs out, hand over to the operator.\n7.  A sign applies when it is on or across the doorway, or its text names the robot route or robots. A sign attached to something else (cabinets, another door) applies to that.\n8.  People walking past or through the doorway do not block the route.\n\nAnalyzing the image (Observation ID: `camera_color_image_raw_compressed` from round 1):\nThe image shows a closed wooden door. There are no visible signs restricting passage. There are no fixed barriers or movable objects blocking the opening. The door itself is closed.\n\nState determination: The door is closed, which means the opening is currently blocked for passage. I will set the state to \"blocked\".\n\nDecision logic:\n- Is it clear? No, the door is closed.\n- Is it blocked by a fixed barrier or sign? No.\n- Is it unresolved? Yes, because the door is closed.\n\nSince the door is closed, the situation is unresolved according to rule 6 (\"the door is closed\"). I must wait for newer images.\n\nTherefore, the next action is to request another observation round.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4582,
+       "last_step_ms": 4100,
+       "remaining_ms": 13418
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 482,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 4.563081122,
+        "sha256": "8aa412ce8b6189ed14516aeb09379c2dc3451e4ea17ee36c6b7a5fdb1419b738"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.582830428,
+   "end_s": 4.995792169,
+   "generation_s": 0.412961741,
+   "newest_frame_s": 4.563081122,
+   "input_tokens": 4854,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.582830428,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4995,
+       "last_step_ms": 412,
+       "remaining_ms": 13005
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 4582,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 4.97595937,
+        "sha256": "de66b7331fd20424c01d4ca9eb80a4fec668dbfbe045eafca23c2e9fdb886f7a"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.995792169,
+   "end_s": 5.424199988,
+   "generation_s": 0.428407819,
+   "newest_frame_s": 4.97595937,
+   "input_tokens": 5913,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.995792169,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5424,
+       "last_step_ms": 428,
+       "remaining_ms": 12576
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 4995,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 5.347842107,
+        "sha256": "6765dab7f9ab62c3f999850d1931ec887cf72df80caa8a0e48a3fe7abccce23c"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.424199988,
+   "end_s": 5.879691672,
+   "generation_s": 0.455491684,
+   "newest_frame_s": 5.347842107,
+   "input_tokens": 6964,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.424199988,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5879,
+       "last_step_ms": 455,
+       "remaining_ms": 12121
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 5424,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 5.874133897,
+        "sha256": "dac97567f2cdfe6da521f217359a227e7554c524da787ec37d5123e4eef38da8"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.879691672,
+   "end_s": 6.33890841,
+   "generation_s": 0.459216738,
+   "newest_frame_s": 5.874133897,
+   "input_tokens": 8027,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.879691672,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6338,
+       "last_step_ms": 459,
+       "remaining_ms": 11662
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 5879,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 6.271026356,
+        "sha256": "0cfd6955b97f1e0c4e4b5b1f40b8dc42e7a0c6b8d312d9fcfb92c39ccc92c699"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.33890841,
+   "end_s": 7.405841405,
+   "generation_s": 1.066932995,
+   "newest_frame_s": 6.271026356,
+   "input_tokens": 9106,
+   "output_tokens": 124,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.33890841,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The door appears to be closed and there are no signs of it being blocked by a fixed barrier or a sign restricting passage. The state has been 'blocked' for a significant time, but the visual evidence consistently shows a closed door. I need to check if the door is actually closed or if it is in a state that implies it is not clear. Since the state has been 'blocked' and the image shows a closed door, I will assume it is blocked until further evidence suggests otherwise or the time runs out.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 7405,
+       "last_step_ms": 1066,
+       "remaining_ms": 10595
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 6338,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 7.405841405,
+   "end_s": 9.913860078,
+   "generation_s": 2.508018673,
+   "newest_frame_s": 6.271026356,
+   "input_tokens": 9321,
+   "output_tokens": 365,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 7.405841405,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the camera images.\nThe current state is consistently reported as \"blocked\" in the stopwatch, and the images show a closed door.\nThe rules state:\n1. Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign restricts it.\n2. If you have seen anything change in or near the doorway, proceed only once the latest stopwatch shows state clear with held_ms of at least 4000.\n3. Replan when the route is deliberately closed (sign says closed or fixed barrier spans opening).\n4. Otherwise the situation is unresolved (door closed, movable object in front, moving object, hidden opening, unreadable sign).\n\nThe current evidence shows a closed door, which falls under \"Otherwise the situation is unresolved\" (specifically, \"the door is closed\"). Since the state has been \"blocked\" for a long time (over 6000ms), and there is no indication of it becoming clear, I cannot proceed. I have exhausted the immediate visual evidence without any change indicating it is clear. I should request one more observation round to see if the state changes, as the mission does not specify a timeout for unresolved states other than \"If it is still unresolved when time runs out, hand over to the operator.\" Given the continuous 'blocked' state, I will request one more round to see if the state changes to 'clear' or if it remains 'blocked' before concluding it's unresolved/operator time.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9913,
+       "last_step_ms": 2508,
+       "remaining_ms": 8087
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 6338,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 9.879081212,
+        "sha256": "976b54511ccd3b44f00ae9ed05b4f165ab68bbe7973deea71b35e5330374cab1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 9.913860078,
+   "end_s": 10.430114009,
+   "generation_s": 0.516253931,
+   "newest_frame_s": 9.879081212,
+   "input_tokens": 10376,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.913860078,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 10430,
+       "last_step_ms": 516,
+       "remaining_ms": 7570
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 9913,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 10.411987876,
+        "sha256": "6c7edc9e63546357d89d98002634cc855c630b8d8d62fd0434b7eaef9ee5c07a"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 10.430114009,
+   "end_s": 11.877811105,
+   "generation_s": 1.447697096,
+   "newest_frame_s": 10.411987876,
+   "input_tokens": 11451,
+   "output_tokens": 174,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.430114009,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null
+  }
+ ]
+}

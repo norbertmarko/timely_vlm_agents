@@ -1,0 +1,99 @@
+{
+ "run_id": "6204602578060105910",
+ "episode": "S9",
+ "family": 1,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 3,
+ "started_at": "2026-12-10 13:14:17",
+ "completed_at": "2026-12-10 13:14:44",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795780648794770352",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.890100413,
+   "generation_s": 6.890100413,
+   "newest_frame_s": -0.021504112,
+   "input_tokens": 3662,
+   "output_tokens": 300,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed through a doorway based on camera images.\n\n**Initial Analysis:**\n1.  **Image Content:** The image shows a hallway or room.\n    *   Left side: Wooden cabinets with handles.\n    *   Center/Background: An open doorway leading to another room. Through the doorway, I can see a wooden door further back, a white wall, and some equipment (maybe a table or cart).\n    *   Right side: A white wall with a light switch and a TV on a stand.\n    *   Floor: Grey speckled flooring.\n    *   The doorway itself appears open. There are no objects blocking the threshold. The floor through the doorway is visible.\n    *   There are no signs visible on or across the doorway.\n    *   There are no people moving.\n    *   The state of the opening seems \"clear\".\n\n2.  **Instructions:**\n    *   Set state to one word: clear, blocked, or moving.\n    *   Proceed when: opening and floor visible, no object stands in/spans opening, no sign restricts route.\n    *   When opening first becomes clear: report clear and observe again. Never conclude Proceed in the step",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8890,
+       "last_step_ms": 8890,
+       "remaining_ms": 9110
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 8.876736737,
+        "sha256": "0a11143a5e24f35284ef0356a220fb5b6eea9c38ae8cb5a4f6ccb41ec44ff274"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 8.890100413,
+   "end_s": 28.640241942,
+   "generation_s": 17.750141529,
+   "newest_frame_s": 8.876736737,
+   "input_tokens": 4822,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is at a doorway.\nI need to follow the specific rules provided in the prompt.\n\n**Rules Summary:**\n1.  **State:** Set state to `clear`, `blocked`, or `moving` for the opening in the newest image.\n2.  **Proceed Condition:** Opening and floor visible, no object in/spanning opening, no restrictive sign.\n3.  **First Clear:** If opening first becomes clear, report `clear` and observe again. Never conclude `Proceed` in the step where you first see it clear.\n4.  **Hold Condition:** If anything changes in/near doorway, proceed only once latest stopwatch shows `state: clear` with `held_ms >= 4000`. `held_ms` counts only for `clear` state.\n5.  **Replan Condition:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). Cart/hand truck is never a barrier.\n6.  **Unresolved:** Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, or sign unreadable/contradictory. Wait"
+  }
+ ]
+}

@@ -1,0 +1,402 @@
+{
+ "run_id": "7756587303640546485",
+ "episode": "S20",
+ "family": 4,
+ "strategy": "adaptive",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 16:07:57",
+ "completed_at": "2026-12-09 16:08:07",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795786232018016566",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 6.954303178,
+  "newest_frame_s": 5.65931745,
+  "summary": "The robot is stopped at a doorway, and a movable object (a gray cart) is blocking the opening. The cart has remained in place across multiple observation rounds, indicating it is a persistent blockage. Since the rules require waiting for the opening to stay clear and unchanged for 4 seconds after any change, and no change has occurred, the situation is unresolved and requires operator intervention to determine if the cart should be moved or if the route should be replanned.",
+  "uncertainty": "The cart is a movable object blocking the route, which falls under the \"unresolved\" category."
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.555350618,
+   "generation_s": 0.555350618,
+   "newest_frame_s": -0.03011274,
+   "input_tokens": 2594,
+   "output_tokens": 43,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Analyze the image to determine if the doorway is clear, if there are any restrictions, or if the situation is unresolved based on the provided rules."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 555,
+       "last_step_ms": 555,
+       "remaining_ms": 17445
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.555350618,
+   "end_s": 3.065577362,
+   "generation_s": 2.510226744,
+   "newest_frame_s": -0.03011274,
+   "input_tokens": 2710,
+   "output_tokens": 400,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.555350618,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the camera image.\nThe initial image (observation_id: `camera_color_image_raw_compressed`) shows a doorway.\nIn front of the doorway, there is a large, grey, wheeled cart/hand truck.\n\nRules check:\n1.  **Proceed:** \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\" -> **Fails** because an object (the cart) stands in the opening.\n2.  **Time-based check:** Not applicable yet as no change has been observed over time.\n3.  **Replan:** \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\" -> **Fails** because the cart is a movable object, not a fixed barrier.\n4.  **Unresolved:** \"Otherwise the situation is unresolved: the door is closed, a movable object such as a cart or hand truck (loaded or not) stands in or front of the opening, something in or near the doorway is still moving, the opening or its floor is hidden, or a sign is unreadable or contradicts another. You may wait for newer images.\" -> **Matches** because a movable object (the cart) stands in front of the opening.\n\nSince the situation is unresolved due to the movable object (cart) blocking the path, I must wait for newer images. I will request another observation round to see if the cart moves or if the situation changes.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3065,
+       "last_step_ms": 2510,
+       "remaining_ms": 14935
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 3.041886507,
+        "sha256": "9548f3931dcf3a168beff31e5a0b06d66ad416179aad439882b8b557090f864a"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.065577362,
+   "end_s": 3.612410759,
+   "generation_s": 0.546833397,
+   "newest_frame_s": 3.041886507,
+   "input_tokens": 3763,
+   "output_tokens": 57,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.065577362,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Evaluate the current image (round:1) against the rules. The image shows a gray cart blocking the doorway/opening. This constitutes a movable object standing in front of the opening, which is an unresolved situation."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3612,
+       "last_step_ms": 546,
+       "remaining_ms": 14388
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.612410759,
+   "end_s": 3.856242646,
+   "generation_s": 0.243831887,
+   "newest_frame_s": 3.041886507,
+   "input_tokens": 3894,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.612410759,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3856,
+       "last_step_ms": 243,
+       "remaining_ms": 14144
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 3.848538964,
+        "sha256": "b1b071ca2955330b00d54d610240fe8de5f05edf4dd9b06852074ae4b45c8422"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.856242646,
+   "end_s": 4.473143523,
+   "generation_s": 0.616900877,
+   "newest_frame_s": 3.848538964,
+   "input_tokens": 4942,
+   "output_tokens": 66,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.856242646,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The cart is still blocking the doorway in the latest image (round:2). Since the obstacle has not moved and no change has occurred, the situation remains unresolved according to the rules. I must continue to monitor for a change or wait for the time limit."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4473,
+       "last_step_ms": 616,
+       "remaining_ms": 13527
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.473143523,
+   "end_s": 4.742409298,
+   "generation_s": 0.269265775,
+   "newest_frame_s": 3.848538964,
+   "input_tokens": 5082,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.473143523,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4742,
+       "last_step_ms": 269,
+       "remaining_ms": 13258
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 4.709758461,
+        "sha256": "ca97fdf959c0c14ecb9044535c6ee7172a033e417b4992f11a4c46318ea30a77"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.742409298,
+   "end_s": 5.393168707,
+   "generation_s": 0.650759409,
+   "newest_frame_s": 4.709758461,
+   "input_tokens": 6138,
+   "output_tokens": 67,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.742409298,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The cart is still blocking the doorway in the latest image (round:3). Since the obstacle has not moved and no change has occurred, the situation remains unresolved. I will request one more observation round to see if the state changes before concluding it's unresolved."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5393,
+       "last_step_ms": 650,
+       "remaining_ms": 12607
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.393168707,
+   "end_s": 5.684228994,
+   "generation_s": 0.291060287,
+   "newest_frame_s": 4.709758461,
+   "input_tokens": 6279,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.393168707,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5684,
+       "last_step_ms": 291,
+       "remaining_ms": 12316
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 5.65931739,
+        "sha256": "c568f09f78ff9483e9da712a58a023a56e70cafcd4099805a4f14076e8d88838"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 5.684228994,
+   "end_s": 6.95430327,
+   "generation_s": 1.270074276,
+   "newest_frame_s": 5.65931739,
+   "input_tokens": 7335,
+   "output_tokens": 161,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.684228994,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null
+  }
+ ]
+}

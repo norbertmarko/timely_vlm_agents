@@ -1,0 +1,130 @@
+{
+ "run_id": "17425191339892933650",
+ "episode": "S10",
+ "family": 1,
+ "strategy": "fixed_reobserve",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 14:32:47",
+ "completed_at": "2026-12-10 14:32:54",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795781347142046095",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 18.020459889,
+  "newest_frame_s": 14.956818033,
+  "summary": "The doorway is open, the floor through it is visible, and no object is standing in or spanning the opening. There are no signs restricting the route.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.440979727,
+   "generation_s": 0.440979727,
+   "newest_frame_s": -0.000739399,
+   "input_tokens": 2181,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 5.939209995,
+        "sha256": "081f0f73edd49afbd89fc636d51cd61af620f1528308dabd9b65acf57614bb96"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.940979727,
+   "end_s": 11.475648307,
+   "generation_s": 3.53466858,
+   "newest_frame_s": 5.939209995,
+   "input_tokens": 3167,
+   "output_tokens": 548,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 5.940979727,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the camera images.\nThe robot is stopped at a doorway on its planned route to Zone B.\n\nI have two observations:\n1. `assessment-17425191339892933650:round:0` (Initial)\n2. `assessment-17425191339892933650:round:1` (After requesting observation)\n\nBoth images show the same scene: a doorway leading into another area.\n\n**Analysis based on rules:**\n\n1.  **Proceed:** \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\n    *   The opening is visible.\n    *   The floor through it is visible.\n    *   No object stands in or spans the opening (no visible barriers like tape, chain, or stacked boxes). A cart is visible further inside, but it is not spanning the opening.\n    *   No sign restricts the route.\n\n2.  **Replan:** \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\"\n    *   This condition is not met.\n\n3.  **Unresolved:** \"Otherwise the situation is unresolved: the door is closed, a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening, something in or near the doorway is still moving, the opening or its floor is hidden, or a sign is unreadable or contradicts another. You may wait for newer images. If it is still unresolved when time runs out, hand over to the operator.\"\n    *   The door appears to be open, not closed.\n    *   No movable object is standing *in or in front of* the opening blocking passage.\n    *   Nothing appears to be moving in or near the doorway.\n    *   The opening and floor are visible.\n\nSince the opening and the floor through it are visible, no object stands in or spans the opening, and no sign restricts it, the condition for **Proceed** is met.\n\nI will choose to proceed.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 14.956818042,
+        "sha256": "193cf9ee985dcd7ddc57959d00aa387705587b0607f365b7531188c2a23e45e2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 14.975648307,
+   "end_s": 18.020459792,
+   "generation_s": 1.044811485,
+   "newest_frame_s": 14.956818042,
+   "input_tokens": 4319,
+   "output_tokens": 85,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 14.975648307,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null
+  }
+ ]
+}

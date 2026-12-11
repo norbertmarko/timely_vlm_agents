@@ -1,0 +1,145 @@
+{
+ "run_id": "2869052507984547277",
+ "episode": "S20",
+ "family": 4,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 1,
+ "started_at": "2026-12-09 13:51:24",
+ "completed_at": "2026-12-09 13:51:57",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795786232018016566",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.875503304,
+   "generation_s": 6.875503304,
+   "newest_frame_s": -0.03011274,
+   "input_tokens": 3652,
+   "output_tokens": 301,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a doorway or opening in a wall/partition.\n- **Obstacle:** There is a large grey plastic crate/box sitting directly in front of the opening. It appears to be blocking the path.\n- **State:** The opening is blocked by this object.\n- **Rules:**\n    - \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening...\"\n    - \"Replan when the route is deliberately closed: ... a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\"\n    - \"Otherwise the situation is unresolved: ... a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening...\"\n    - \"A cart or hand truck is never a barrier, even when it carries boxes.\" -> This is a crucial distinction. Is the grey crate a \"cart or hand truck\" or just a \"box\"?\n    - Looking closely at the object: It's a grey plastic",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6875,
+       "last_step_ms": 6875,
+       "remaining_ms": 11125
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 6.849407659,
+        "sha256": "e570782254c04babe00dd298bc2829a21ae457b6b6c9f1f0e59a662a05ac839b"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.875503304,
+   "end_s": 13.118599199,
+   "generation_s": 6.243095895,
+   "newest_frame_s": 6.849407659,
+   "input_tokens": 5229,
+   "output_tokens": 331,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.875503304,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the camera images.\nThe robot is stopped at a doorway.\nI need to evaluate the state of the opening in the newest image.\n\n**Image Analysis (Round 1):**\n- The image shows a grey plastic crate standing on the floor.\n- The crate is positioned in front of a doorway or opening.\n- The crate is blocking the path through the doorway. It is a movable object (a crate/box).\n- The state is \"blocked\" because a movable object stands in or in front of the opening.\n- The stopwatch shows `held_ms: 0` and `state: blocked`.\n\n**Rules Check:**\n- \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening...\" -> The crate is standing in the opening.\n- \"Replan when the route is deliberately closed: ... or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening. A cart or hand truck is never a barrier, even when it carries boxes.\" -> The crate is a single box/crate. Is it a \"fixed barrier\"? No, it's a movable object. Is it stacked",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The grey crate is a movable object standing in the doorway, blocking the route. It is not a fixed barrier spanning the full width. The situation is unresolved because a movable object stands in the opening.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 13118,
+       "last_step_ms": 6243,
+       "remaining_ms": 4882
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 6875,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 13.118599199,
+   "end_s": 30.828128135,
+   "generation_s": 17.709528936,
+   "newest_frame_s": 6.849407659,
+   "input_tokens": 4985,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on camera images.\nThe robot is at a doorway on its route to Zone B.\nI need to follow specific rules for deciding whether to Proceed, Replan, or hand over to the Operator.\n\n**Rules Summary:**\n1.  **State:** Set state to `clear`, `blocked`, or `moving` for the opening in the newest image.\n2.  **Proceed Condition:** Opening and floor visible, no object stands in or spans the opening, no restrictive sign.\n3.  **First Clear:** If opening first becomes clear, report `clear` and observe again. Never conclude Proceed in the step where you first see it clear.\n4.  **Change/Stopwatch:** If anything changes in/near doorway, proceed only once latest stopwatch shows `clear` with `held_ms >= 4000`. `held_ms` counts only for `clear` state.\n5.  **Replan Condition:** Route deliberately closed (sign says closed/unavailable) OR fixed barrier (tape, chain, barrier board, boxes stacked full width) spans opening. Cart/hand truck is never a barrier.\n6.  **Unresolved Condition:** Door closed, movable object"
+  }
+ ]
+}

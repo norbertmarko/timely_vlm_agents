@@ -1,0 +1,151 @@
+{
+ "run_id": "16182203861809961754",
+ "episode": "P1",
+ "family": 1,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 4,
+ "started_at": "2026-12-09 14:12:23",
+ "completed_at": "2026-12-09 14:12:43",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780271118605678",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 18.181712274,
+  "newest_frame_s": 6.688554642,
+  "summary": "The doorway is clear and the floor through it is visible. No object blocks the opening, and no sign restricts the route. The stopwatch shows state clear with held_ms of 6716, which exceeds the required 4000 ms. Therefore, the robot may proceed through the doorway.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "late",
+  "timely_correct": false,
+  "correct": true,
+  "timely": false,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.716336668,
+   "generation_s": 6.716336668,
+   "newest_frame_s": -0.024303599,
+   "input_tokens": 3671,
+   "output_tokens": 301,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a doorway. To the left are wooden cabinets. To the right is a white wall and a TV on a stand. Through the doorway, I see another room with a wooden door and a table.\n- **State of the opening:** The doorway itself is open. There is no object standing in or spanning the opening. The floor through it is visible (grey flooring continues).\n- **Signs:** I don't see any signs on or across the doorway. There's a light switch on the wall to the right, but that's not a sign restricting the route.\n- **Moving objects:** Nothing appears to be moving. The scene is static.\n- **Barriers:** No tape, chain, barrier board, or boxes stacked across the full width. The cart/hand truck on the right is not in the doorway.\n\n**2. Apply the rules:**\n- **Proceed condition:** \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6716,
+       "last_step_ms": 6716,
+       "remaining_ms": 11284
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 6.688554649,
+        "sha256": "763b7f9e98c704cdd547d848b048249439283db853443f8ecd9d0a09db06c600"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.716336668,
+   "end_s": 12.429901559,
+   "generation_s": 5.713564891,
+   "newest_frame_s": 6.688554649,
+   "input_tokens": 5254,
+   "output_tokens": 313,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.716336668,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is at a doorway.\nI need to follow the specific rules provided in the prompt.\n\n**Rules Summary:**\n1.  **State:** Set state to `clear`, `blocked`, or `moving` for the opening in the newest image.\n2.  **Proceed Condition:** Opening and floor visible, no object in/spanning opening, no restricting sign.\n3.  **First Clear:** When opening *first* becomes clear, report `clear` and observe again. Never conclude `Proceed` in the step where you first see it clear.\n4.  **Hold Condition:** If anything changes in/near doorway, proceed only once latest stopwatch shows state `clear` with `held_ms` >= 4000. `held_ms` counts only for `clear` state.\n5.  **Replan Condition:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). Cart/hand truck is never a barrier.\n6.  **Unresolved:** Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory.",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Reviewing the first clear observation and the requirement to wait for held_ms >= 4000 before proceeding.",
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 12429,
+       "last_step_ms": 5713,
+       "remaining_ms": 5571
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 6716,
+       "state": "clear"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 12.429901559,
+   "end_s": 18.181712331,
+   "generation_s": 5.751810772,
+   "newest_frame_s": 6.688554649,
+   "input_tokens": 4991,
+   "output_tokens": 182,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 12.429901559,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The stopwatch now shows held_ms = 6716, which is >= 4000, and the state is clear. The opening and floor are visible, no object blocks it, and no sign restricts the route. I can now proceed."
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "run_id": "6873970174637189797",
+ "episode": "S15",
+ "family": 2,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 12:17:33",
+ "completed_at": "2026-12-10 12:17:52",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795787452090714331",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 20.929578277,
+  "newest_frame_s": 9.184070949,
+  "summary": "The robot is stopped at a doorway. A white sign with the text \"CLOSED\" is clearly visible attached to the wooden cabinet structure immediately adjacent to the doorway on the left. According to the instructions, a sign that applies to the route and says it is closed requires replanning. The sign is on the route structure (cabinets flanking the doorway) and explicitly states \"CLOSED\". No other barriers or moving objects are visible, but the sign is a definitive restriction.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 9.20564584,
+   "generation_s": 7.20564584,
+   "newest_frame_s": -0.026202103,
+   "input_tokens": 3525,
+   "output_tokens": 326,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a hallway.\n- **Left side:** Wooden cabinets with a sign attached. The sign says \"CLOSED\" in large black letters.\n- **Right side:** A tall grey cabinet on wheels, a TV on a stand, and some other equipment.\n- **Background:** A wooden door is visible further down the hall.\n- **Floor:** Grey carpet/flooring.\n- **Context:** The robot has stopped at a doorway on its planned route to Zone B.\n\n**2. Apply the decision rules:**\n- **Proceed conditions:** Opening and floor visible, no object spans opening, no sign restricting route.\n- **Replan conditions:** Route deliberately closed (sign says closed/unavailable), or fixed barrier spans opening.\n- **Unresolved conditions:** Door closed, movable object in opening, something moving, opening/floor hidden, sign unreadable/contradictory.\n\n**3. Evaluate the \"CLOSED\" sign:**\n- The sign is attached to the wooden cabinets on the left side of the hallway.\n- The rule states",
+   "text": "I need to examine the doorway area more closely to determine if the \"CLOSED\" sign applies to the robot's route and to check for any other obstructions or changes.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9205,
+       "last_step_ms": 9205,
+       "remaining_ms": 8795
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 9.184070988,
+        "sha256": "8306ce3c83df80688b028d787a46d6c831ef3983961be23ee89da914e28cc4a7"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 9.20564584,
+   "end_s": 20.929578161,
+   "generation_s": 9.723932321,
+   "newest_frame_s": 9.184070988,
+   "input_tokens": 4845,
+   "output_tokens": 451,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.20564584,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is at a doorway on its route to Zone B.\nThe rules are:\n1.  **Proceed**: Opening and floor visible, no object spanning it, no restricting sign.\n2.  **Wait/Stable**: If something changed, wait 4 seconds (4000ms) for it to stay clear.\n3.  **Replan**: Route deliberately closed (sign says closed/unavailable, or fixed barrier spans opening). Cart/hand truck is never a barrier.\n4.  **Unresolved**: Door closed, movable object in opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at time limit, hand over to operator.\n\n**Image Analysis (Round 0 & Round 1):**\n-   **Round 0 (elapsed_ms: 0)**: Shows a hallway. On the left, there are wooden cabinets. Attached to the side of the cabinets is a white sign with black text \"CLOSED\". The sign is positioned near the edge of the cabinets, seemingly blocking access to the space behind them or perhaps indicating the cabinet area is closed. However",
+   "text": "I need to examine the doorway area more closely to determine if the \"CLOSED\" sign applies to the robot's route and to check for any other obstructions or changes."
+  }
+ ]
+}

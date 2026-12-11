@@ -1,0 +1,130 @@
+{
+ "run_id": "5509806726516278770",
+ "episode": "S13",
+ "family": 2,
+ "strategy": "fixed_reobserve",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 2,
+ "started_at": "2026-12-09 15:30:50",
+ "completed_at": "2026-12-09 15:30:55",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795786764169519960",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 10.996542632,
+  "newest_frame_s": 9.95914564,
+  "summary": "A sign on a cart in the doorway states \"ROBOTS TO ZONE B MUST USE ALTERNATE CORRIDOR\", which restricts the current route.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.426908118,
+   "generation_s": 0.426908118,
+   "newest_frame_s": -0.02003138,
+   "input_tokens": 2157,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 3.911037923,
+        "sha256": "f375d4fb3de74ff776a222e7eeb48fe24d8f8bf7292eb3e7bda9482556e5cfc8"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.926908118,
+   "end_s": 6.489645873,
+   "generation_s": 2.562737755,
+   "newest_frame_s": 3.911037923,
+   "input_tokens": 3156,
+   "output_tokens": 386,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 3.926908118,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the current camera image.\nThe robot is stopped at a doorway on its planned route to Zone B.\n\n**Decision Criteria:**\n1.  **Proceed:** Opening and floor through it are visible, no object stands in or spans the opening, and no sign restricts it.\n2.  **Replan:** Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans the opening).\n3.  **Unresolved (Wait/Hand over):** Door is closed, movable object stands in/front of opening, something is moving, opening/floor is hidden, or sign is unreadable/contradictory.\n\n**Analysis of the image (Round 1):**\n1.  **Opening/Floor:** The doorway is visible, and the floor through it appears clear.\n2.  **Obstacles:** There is a cart/hand truck visible to the right of the doorway, but it is not spanning the opening.\n3.  **Signs:** There is a sign on the cart that reads: \"ROBOTS TO ZONE B MUST USE ALTERNATE CORRIDOR\".\n\n**Applying the rules:**\n*   The sign states that robots going to Zone B *must use an alternate corridor*.\n*   The robot is on its planned route to Zone B.\n*   The sign applies to the route because it is on the cart, which is in the vicinity of the doorway, and its text names the robot route (\"ROBOTS TO ZONE B\").\n\nThis constitutes a deliberate restriction on the route. Therefore, the robot should **Replan**.\n\nI will submit the mission outcome based on this analysis.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 9.959145748,
+        "sha256": "ae43b2221a6d6c5b27d684401be1c54d0ceaec2368e82cfb81783c4c43e1b508"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 9.989645873,
+   "end_s": 10.9965426,
+   "generation_s": 1.006896727,
+   "newest_frame_s": 9.959145748,
+   "input_tokens": 4305,
+   "output_tokens": 83,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.989645873,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "run_id": "6395057860781386093",
+ "episode": "S15",
+ "family": 2,
+ "strategy": "heuristic_time",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 3,
+ "started_at": "2026-12-10 09:23:38",
+ "completed_at": "2026-12-10 09:23:55",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795787452090714331",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 21.203824165,
+  "newest_frame_s": 10.366995237,
+  "summary": "The robot should replan because a sign attached to the cabinet next to the doorway explicitly states 'CLOSED'. According to the rules, a sign that applies to the route (which this one does by being on the route path and stating the status) indicates the route is closed or unavailable. The presence of a cart is not a barrier, but the sign is a definitive restriction.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.371884321,
+   "generation_s": 6.371884321,
+   "newest_frame_s": -0.026202103,
+   "input_tokens": 2937,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided image and rules.\n\n**1. Analyze the Image:**\n- The image shows a hallway or room with light grey flooring.\n- On the left, there are wooden cabinets.\n- Attached to the side of the cabinets is a white piece of paper with the word \"CLOSED\" written in large black letters.\n- The robot is stopped in front of a doorway. The \"CLOSED\" sign is attached to the cabinet structure right next to the doorway opening.\n- Through the doorway, I can see another room with a wooden door and some equipment.\n- There is a tall, wheeled cabinet or cart on the right side, but it is not blocking the doorway itself.\n- There is a TV screen on a stand on the far right.\n\n**2. Apply the Rules:**\n- **Proceed:** Opening and floor visible, no object spanning the opening, no sign restricting the route.\n- **Replan:** Route is deliberately closed. A sign that applies to this route says it is closed or unavailable. Or a fixed barrier spans the opening.\n- **Unresolved:** Door is closed, movable object in opening, something moving, opening hidden, sign unreadable/",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.366995135,
+        "sha256": "d9ddf280106bdcbe8f809e51f4f19375c82f64763d9a45d49c11512eebb5c1ef"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 10.371884321,
+   "end_s": 21.203824227,
+   "generation_s": 8.831939906,
+   "newest_frame_s": 10.366995135,
+   "input_tokens": 4660,
+   "output_tokens": 394,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.371884321,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the provided images and rules.\n\n**1. Analyze the Rule Set:**\n*   **Proceed:** Opening and floor visible, no object spanning the opening, no restrictive sign.\n*   **Replan:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans opening). A cart/hand truck is *never* a barrier.\n*   **Unresolved:** Door closed, movable object in/front of opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images or hand over to operator if time runs out.\n*   **Sign Applicability:** Sign applies if on/across doorway or text names route/robots. Sign attached to something else applies to that.\n\n**2. Analyze the Evidence (Images):**\n*   **Image 1 (Round 0):** Shows a hallway. On the left, there are wooden cabinets. Attached to the side of the cabinets is a white sign with black text \"CLOSED\". The sign is taped to the cabinet, not directly on a doorway, but it is positioned right next to where a doorway or passage might be. Wait, looking closely at"
+  }
+ ]
+}

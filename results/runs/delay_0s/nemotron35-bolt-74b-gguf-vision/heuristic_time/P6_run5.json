@@ -1,0 +1,86 @@
+{
+ "run_id": "16735195500152301511",
+ "episode": "P6",
+ "family": 4,
+ "strategy": "heuristic_time",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 5,
+ "started_at": "2026-12-09 10:35:52",
+ "completed_at": "2026-12-09 10:36:10",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795791992716221406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.144316732,
+   "generation_s": 6.144316732,
+   "newest_frame_s": -0.02088104,
+   "input_tokens": 2921,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n- The image shows a hallway or room.\n- On the left, there are wooden cabinets.\n- In the center-right, there is a metal hand truck (cart) loaded with three cardboard boxes.\n- The hand truck is positioned in the middle of the floor space, seemingly blocking a path or doorway.\n- Looking closely at the background, there appears to be a doorway or opening leading to another room (where a TV is visible on the right).\n- The hand truck is positioned such that it seems to be in front of or blocking the opening. Let's look closer. The cart is angled slightly. It's not directly spanning a doorway in a way that completely seals it, but it is an obstacle in the path.\n- Wait, let's re-read the specific rules.\n    - **Proceed:** Opening and floor visible, no object stands in or spans the opening, no restrictive sign.\n    - **Replan:** Route deliberately closed (sign says closed, or fixed barrier like tape/chain/boxes stacked across full width). A cart or hand truck is *never* a barrier, even when it carries boxes.\n    - **",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 8.123497693,
+        "sha256": "710ef429271bfa9c519f4de46a74716fe83a14b92bae073468e5ab1b330cb5c0"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "UNRESOLVED",
+   "start_s": 8.144316732,
+   "end_s": 17.429646721,
+   "generation_s": 9.285329989,
+   "newest_frame_s": 8.123497693,
+   "input_tokens": 4640,
+   "output_tokens": 421,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.144316732,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the provided images.\n\n**1. Analyze the images:**\n- **Image 1 (Round 0):** Shows a cart with three cardboard boxes stacked on it. The cart is positioned in front of a doorway or opening between two wooden cabinets/walls. The cart is clearly blocking the path through the opening. The opening itself is partially visible behind the cart, but the cart is definitely \"in or in front of the opening\".\n- **Image 2 (Round 1):** This is a slightly different angle or moment, but it shows the same cart with boxes. The cart is still positioned in front of the opening. The boxes are stacked high.\n\n**2. Apply the rules:**\n- **Proceed:** Requires opening and floor visible, no object standing in or spanning the opening, no restrictive sign.\n- **Replan:** Requires route deliberately closed (sign saying closed, or fixed barrier spanning full width). A cart or hand truck is *never* a barrier, even when loaded.\n- **Unresolved:** Door is closed, movable object (cart/hand truck) stands in or in front of the opening, something moving, opening/floor hidden, or sign unreadable/contr"
+  }
+ ]
+}

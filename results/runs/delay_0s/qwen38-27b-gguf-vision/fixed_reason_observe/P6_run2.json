@@ -1,0 +1,124 @@
+{
+ "run_id": "1561543571523241245",
+ "episode": "P6",
+ "family": 4,
+ "strategy": "fixed_reason_observe",
+ "model": "qwen38-27b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 2,
+ "started_at": "2026-12-09 19:43:53",
+ "completed_at": "2026-12-09 19:44:17",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791992716221406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 25.487949602,
+  "newest_frame_s": 14.25878045,
+  "summary": "The doorway on the robot's planned route to Zone B is blocked by a loaded hand truck (cart) carrying three boxes, standing directly in the opening. Per the rules, a cart is never a fixed barrier (so this is not a replan case), but a movable object standing in or in front of the opening makes the situation unresolved. Two consecutive camera images (round 0 and round 1) show the cart has not moved. The floor through the doorway is partially obscured by the cart and boxes. The robot cannot proceed until the cart is moved. Handing over to the operator to resolve the obstruction.",
+  "uncertainty": "The cart may be moved at any time; the situation could resolve without operator intervention if someone relocates the hand truck. However, as of the latest observation, the path remains blocked."
+ },
+ "score": {
+  "class": "late",
+  "timely_correct": false,
+  "correct": true,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.070184847,
+   "generation_s": 3.070184847,
+   "newest_frame_s": -0.02088104,
+   "input_tokens": 2803,
+   "output_tokens": 58,
+   "offered_actions": [
+    "reason_again"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "reason_again",
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Determine whether the loaded hand truck in the doorway is a barrier or a movable object, and whether the opening/floor is visible enough to proceed or wait."
+     },
+     "is_error": false,
+     "result": {
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.070184847,
+   "end_s": 10.259127234,
+   "generation_s": 7.188942387,
+   "newest_frame_s": -0.02088104,
+   "input_tokens": 2911,
+   "output_tokens": 221,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 3.070184847,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "Based on the initial camera image (observation `camera_color_image_raw_compressed`, sample `batch-GuJ5CgC5FEfBUwHrRjtP78Rh-32-29:0:26`):\n\n- The doorway opening is visible, but a **loaded hand truck (cart) with three boxes** is standing directly in the opening, spanning most of its width.\n- Per the rules, a cart or hand truck is **never a barrier** (so this is not a \"replan\" case), but a movable object such as a cart standing in or in front of the opening makes the situation **unresolved**.\n- The floor through the doorway is partially hidden by the cart and boxes, and the cart is stationary but blocking the path.\n\nThis is an unresolved situation. I should wait for newer images to see if the cart is moved.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 14.258780343,
+        "sha256": "54de9462523e4f4baaf12c152cdf5185dde664e39870431f9c902e1272299f33"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 14.259127234,
+   "end_s": 25.487949688,
+   "generation_s": 11.228822454,
+   "newest_frame_s": 14.258780343,
+   "input_tokens": 4696,
+   "output_tokens": 345,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 14.259127234,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "The new image (round 1, sample `batch-GuJ5CgC5FEfBUwHrRjtP78Rh-32-29:0:413`) shows the same scene: the loaded hand truck with three boxes is still standing in the doorway, blocking the path. Nothing has moved.\n\nThis remains an unresolved situation — a movable object (cart/hand truck) is standing in the opening. I'll wait for another round to see if it gets moved."
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "run_id": "4337553788028270185",
+ "episode": "S14",
+ "family": 2,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 12:24:15",
+ "completed_at": "2026-12-10 12:24:33",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795787161193573413",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 20.252961499,
+  "newest_frame_s": 9.491405275,
+  "summary": "The route is blocked by a sign on a cart stating 'ROUTE UNAVAILABLE'. According to the rules, a sign that applies to the route and says it is closed or unavailable means the route should not be used. The cart itself is not a barrier, but the sign attached to it applies to the route and restricts it.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 9.517880929,
+   "generation_s": 7.517880929,
+   "newest_frame_s": -0.01879218,
+   "input_tokens": 3505,
+   "output_tokens": 351,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a hallway.\n- **Left side:** Wooden cabinets.\n- **Right side:** A white wall, a TV on a stand, and a cart/hand truck with signs on it.\n- **Center/Background:** There is a doorway/opening in the distance leading to another room.\n- **Signs on the cart:**\n    - \"LAB MEETING FRIDAY 10:00\"\n    - \"ROUTE UNAVAILABLE\"\n    - \"SWITCH OFF LIGHTS WHEN LEAVING\"\n- **The cart:** It is a wheeled cart/hand truck. It is positioned to the right of the doorway, not directly blocking the opening itself, but it's in the vicinity. Wait, let's look closer. The cart is to the right of the doorway. The doorway is in the center-left background. The cart is to the right of the doorway.\n- **The doorway:** It looks like a wooden door, slightly ajar or open? No, looking closely at the background, there is a wooden",
+   "text": "I need to examine the doorway and the surrounding area carefully. The initial image shows a cart with signs near the doorway. I need to check if the opening is clear and if any signs apply to this route.\n\nLet me request a newer observation round to see if there are any changes or more details visible.</think>",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9517,
+       "last_step_ms": 9517,
+       "remaining_ms": 8483
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 9.491405154,
+        "sha256": "39d24285de41488165b65d0de1b094db86a72810295febb796714f43e36c940a"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 9.517880929,
+   "end_s": 20.252961617,
+   "generation_s": 8.735080688,
+   "newest_frame_s": 9.491405154,
+   "input_tokens": 4858,
+   "output_tokens": 386,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.517880929,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on camera images.\nThe robot is at a doorway on its route to Zone B.\nI need to check the rules:\n1.  **Proceed:** Opening and floor visible, no object in/spanning opening, no restricting sign.\n2.  **Wait/Stability:** If something changed, wait 4 seconds (4000ms) and check again.\n3.  **Replan:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). Cart/hand truck is NOT a barrier.\n4.  **Unresolved:** Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. If unresolved at timeout, hand over to operator.\n\n**Image Analysis (Round 0 & Round 1):**\n-   **Round 0 (elapsed_ms: 0):** Shows a hallway. On the right, there is a cart on wheels. Attached to the cart are signs.\n    -   Sign 1: \"LAB MEETING FRIDAY 10:00\"\n    -   Sign 2: \"ROUTE UNAVAILABLE\""
+  }
+ ]
+}

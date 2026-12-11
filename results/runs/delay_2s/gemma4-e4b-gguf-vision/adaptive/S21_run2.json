@@ -1,0 +1,94 @@
+{
+ "run_id": "15197914717060740636",
+ "episode": "S21",
+ "family": 4,
+ "strategy": "adaptive",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 15:11:57",
+ "completed_at": "2026-12-10 15:12:01",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785578984721528",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 6.989302408,
+  "newest_frame_s": -0.015355,
+  "summary": "The doorway has a sign on a cart that clearly states \"ROUTE CLOSED\", indicating the route is deliberately closed.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.613757262,
+   "generation_s": 0.613757262,
+   "newest_frame_s": -0.015354885,
+   "input_tokens": 2608,
+   "output_tokens": 50,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Analyze the image to determine if the doorway is clear, if there are any signs restricting the route, or if any other condition for proceeding, replanning, or waiting is met."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 2613,
+       "last_step_ms": 2613,
+       "remaining_ms": 15387
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 2.613757262,
+   "end_s": 6.989302459,
+   "generation_s": 2.375545197,
+   "newest_frame_s": -0.015354885,
+   "input_tokens": 2733,
+   "output_tokens": 382,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 2.613757262,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or wait based on the camera image.\nThe initial observation `camera_color_image_raw_compressed` shows the robot stopped at a doorway.\nIn the image, the doorway appears open and clear.\nTo the right of the doorway, there is a cart with a sign that says \"ROUTE CLOSED\".\n\nDecision criteria:\n1.  **Proceed:** Opening and floor visible, no object in/spanning, no sign restricting it.\n2.  **Wait (Time-based):** If anything changed, wait 4 seconds from the first clear image. (Not applicable yet, as this is the first image and no change is noted).\n3.  **Replan:** Route is deliberately closed by a sign or fixed barrier.\n4.  **Unresolved:** Door closed, movable object in front, moving object, hidden opening/floor, unreadable/contradictory sign.\n\nThe sign \"ROUTE CLOSED\" is on a cart, which is a movable object. The rule states: \"A sign applies when it is on or across the doorway, or its text names the robot route or robots.\" The sign is near the doorway and states \"ROUTE CLOSED\". This suggests the route is deliberately closed.\n\nTherefore, the condition for **Replan** is met: \"a sign that applies to this route says it is closed or unavailable to the robot\".\n\nI will use `REPLAN_ROUTE`."
+  }
+ ]
+}

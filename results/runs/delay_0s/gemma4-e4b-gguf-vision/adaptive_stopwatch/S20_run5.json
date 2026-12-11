@@ -1,0 +1,636 @@
+{
+ "run_id": "4272873817536889949",
+ "episode": "S20",
+ "family": 4,
+ "strategy": "adaptive_stopwatch",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 5,
+ "started_at": "2026-12-09 16:33:41",
+ "completed_at": "2026-12-09 16:33:54",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795786232018016566",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 8.233081546,
+  "newest_frame_s": 6.745563338,
+  "summary": "The robot is stopped at a doorway leading to Zone B, but the path is consistently blocked by a grey cart/hand truck. No change in the blockage has been observed across multiple rounds.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.521221672,
+   "generation_s": 0.521221672,
+   "newest_frame_s": -0.03011274,
+   "input_tokens": 2721,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 521,
+       "last_step_ms": 521,
+       "remaining_ms": 17479
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 0.516222219,
+        "sha256": "506845027d285db9216ad2735beaaaeb36636634666ae684c7fe0c1d53564709"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.521221672,
+   "end_s": 0.994182358,
+   "generation_s": 0.472960686,
+   "newest_frame_s": 0.516222219,
+   "input_tokens": 3784,
+   "output_tokens": 44,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.521221672,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The doorway is blocked by a grey cart/hand truck. This is a movable object, so the situation is unresolved.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 994,
+       "last_step_ms": 472,
+       "remaining_ms": 17006
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 521,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.994182358,
+   "end_s": 3.09563123,
+   "generation_s": 2.101448872,
+   "newest_frame_s": 0.516222219,
+   "input_tokens": 3916,
+   "output_tokens": 326,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.994182358,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the camera images.\nThe robot is stopped at a doorway.\nThe current state is \"blocked\" because a grey cart/hand truck is in front of the doorway, as seen in the image from `camera_color_image_raw_compressed` (observation ID `camera_color_image_raw_compressed` from round 1).\n\nRules check:\n1.  **Proceed:** Only if the opening and floor are visible, no object stands in or spans the opening, and no sign restricts it. (Not met, cart is in the way).\n2.  **Replan:** If the route is deliberately closed by a sign or fixed barrier. (Not met, the cart is movable).\n3.  **Unresolved:** If the door is closed, a movable object (like a cart) stands in or in front of the opening, something is moving, the opening is hidden, or a sign is unreadable/contradictory. (Met, a movable object/cart stands in front of the opening).\n\nSince the situation is unresolved because a movable object (cart) is in the way, I must wait for newer images, as per the rule: \"You may wait for newer images.\"\n\nI will request another observation round to see if the cart has moved or if the state has changed.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3095,
+       "last_step_ms": 2101,
+       "remaining_ms": 14905
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 521,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 3.076742953,
+        "sha256": "00912d58082540c1edf07a071d70148442acea858136a73bf1988756ebf1bc69"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.09563123,
+   "end_s": 3.578421498,
+   "generation_s": 0.482790268,
+   "newest_frame_s": 3.076742953,
+   "input_tokens": 4984,
+   "output_tokens": 44,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.09563123,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The doorway is still blocked by the grey cart/hand truck. No change in state has occurred that would allow proceeding.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3578,
+       "last_step_ms": 482,
+       "remaining_ms": 14422
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 3095,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.578421498,
+   "end_s": 3.904615308,
+   "generation_s": 0.32619381,
+   "newest_frame_s": 3.076742953,
+   "input_tokens": 5118,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.578421498,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3904,
+       "last_step_ms": 326,
+       "remaining_ms": 14096
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 3095,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 3.883693355,
+        "sha256": "1830d580e45e5dca20c3923c735b8ec4c931624ac606a28a6c9d3165a043f143"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.904615308,
+   "end_s": 4.456477202,
+   "generation_s": 0.551861894,
+   "newest_frame_s": 3.883693355,
+   "input_tokens": 6206,
+   "output_tokens": 49,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.904615308,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The doorway remains blocked by the grey cart/hand truck. Since the state has not changed to clear, I must continue to monitor or wait.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4456,
+       "last_step_ms": 551,
+       "remaining_ms": 13544
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 3904,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.456477202,
+   "end_s": 4.802417091,
+   "generation_s": 0.345939889,
+   "newest_frame_s": 3.883693355,
+   "input_tokens": 6345,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.456477202,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4802,
+       "last_step_ms": 345,
+       "remaining_ms": 13198
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 3904,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 4.780523256,
+        "sha256": "2f48343b30c7951b063a9ce0dd56c2a5fee18ce92e63d7c484628fcdf0bdea6e"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.802417091,
+   "end_s": 5.408388198,
+   "generation_s": 0.605971107,
+   "newest_frame_s": 4.780523256,
+   "input_tokens": 7409,
+   "output_tokens": 54,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.802417091,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The doorway is consistently blocked by a movable object (grey cart/hand truck). Since it is not clear, I must wait for a change or conclude it is unresolved.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5408,
+       "last_step_ms": 605,
+       "remaining_ms": 12592
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 4802,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.408388198,
+   "end_s": 5.772046693,
+   "generation_s": 0.363658495,
+   "newest_frame_s": 4.780523256,
+   "input_tokens": 7553,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.408388198,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5772,
+       "last_step_ms": 363,
+       "remaining_ms": 12228
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 4802,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 5.739491864,
+        "sha256": "ef17db651bdb16b97e57197d7b42cd3a679e0d605100db3ba61120e5aa31f867"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.772046693,
+   "end_s": 6.40837565,
+   "generation_s": 0.636328957,
+   "newest_frame_s": 5.739491864,
+   "input_tokens": 8621,
+   "output_tokens": 57,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.772046693,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The doorway is still blocked by the grey cart/hand truck. No change in state has occurred that would allow proceeding. I will request one more observation round to check for any change.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6408,
+       "last_step_ms": 636,
+       "remaining_ms": 11592
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 5772,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.40837565,
+   "end_s": 6.772234599,
+   "generation_s": 0.363858949,
+   "newest_frame_s": 5.739491864,
+   "input_tokens": 8768,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.40837565,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6772,
+       "last_step_ms": 363,
+       "remaining_ms": 11228
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 5772,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 6.745563294,
+        "sha256": "70a8683cbf98c08cdda38b0f696bf9a128d6cf61060c9a620443ddc682710124"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.772234599,
+   "end_s": 7.47395277,
+   "generation_s": 0.701718171,
+   "newest_frame_s": 6.745563294,
+   "input_tokens": 9844,
+   "output_tokens": 62,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.772234599,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The doorway is still blocked by the grey cart/hand truck. Since no change has occurred, and I have made several attempts to observe, I must conclude the situation is unresolved and hand over to the operator.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 7473,
+       "last_step_ms": 701,
+       "remaining_ms": 10527
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 6772,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 7.47395277,
+   "end_s": 8.233081434,
+   "generation_s": 0.759128664,
+   "newest_frame_s": 6.745563294,
+   "input_tokens": 9996,
+   "output_tokens": 88,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 7.47395277,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null
+  }
+ ]
+}

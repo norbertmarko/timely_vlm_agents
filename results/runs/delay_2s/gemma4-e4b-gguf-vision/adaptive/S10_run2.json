@@ -1,0 +1,273 @@
+{
+ "run_id": "6003746848407248489",
+ "episode": "S10",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 15:10:54",
+ "completed_at": "2026-12-10 15:11:03",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795781347142046095",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 17.961248113,
+  "newest_frame_s": 14.404393841,
+  "summary": "The doorway is currently blocked by a movable object (a cart), which constitutes an unresolved situation according to the rules. Since the object is present in the latest observation (round:3), and there is no indication that it has moved or been removed, I cannot determine if the opening has stayed clear and unchanged for 4 seconds. I must hand over to the operator for further instruction or observation.",
+  "uncertainty": "The state of the doorway (clear or blocked) is uncertain over time."
+ },
+ "score": {
+  "class": "unnecessary_escalation",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.424088255,
+   "generation_s": 0.424088255,
+   "newest_frame_s": -0.000739399,
+   "input_tokens": 2619,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 2424,
+       "last_step_ms": 2424,
+       "remaining_ms": 15576
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 2.403437272,
+        "sha256": "7e5fe3599832aa53fc241813db507150687e1eee3fc4b24b8039d67e48dcbfae"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 2.424088255,
+   "end_s": 4.853726061,
+   "generation_s": 0.429637806,
+   "newest_frame_s": 2.403437272,
+   "input_tokens": 3659,
+   "output_tokens": 36,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 2.424088255,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Check if the doorway is clear and unchanged for 4 seconds based on the current image and the previous one."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4853,
+       "last_step_ms": 2429,
+       "remaining_ms": 13147
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.853726061,
+   "end_s": 9.581560933,
+   "generation_s": 2.727834872,
+   "newest_frame_s": 2.403437272,
+   "input_tokens": 3770,
+   "output_tokens": 427,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.853726061,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether to proceed, replan, or hand over based on the camera images.\nThe initial state (Round 0) showed the doorway.\nRound 1 (at 2424ms elapsed) shows the doorway again.\nThe instruction states: \"If you have seen anything change in or near the doorway, proceed only once the opening has stayed clear and unchanged for at least 4 seconds. Each new image comes with elapsed_ms (time since the robot stopped). Note the elapsed_ms of the first image in which the opening is clear; proceed only when an image at least 4000 ms later still shows it clear and unchanged.\"\n\nThe initial image (Round 0) is the first observation. I need to determine if it was clear.\nThe second image (Round 1) is taken at 2424ms.\n\nSince the initial image (Round 0) is available, and the subsequent image (Round 1) is taken at 2424ms, I need to check if the opening was clear in Round 0. Assuming the initial state was clear (as there's no indication of blockage in the provided image for Round 0, which is the same as Round 1), I need to wait until $2424 \\text{ms} + 4000 \\text{ms} = 6424 \\text{ms}$ has passed since the first clear image, or check if the current image (Round 1) is at least 4000ms after the first clear image.\n\nThe current elapsed time is 2424ms. This is less than 4000ms. Therefore, I cannot yet confirm the 4-second clear condition. I must request another observation round to see if the time advances sufficiently or if the situation changes.\n\nI will request another observation round.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9581,
+       "last_step_ms": 4727,
+       "remaining_ms": 8419
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 9.549747248,
+        "sha256": "185e168df4e3eac4fca10e66d012b39800a7f781a0abc42c214c26b90cc433bf"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 9.581560933,
+   "end_s": 12.147977915,
+   "generation_s": 0.566416982,
+   "newest_frame_s": 9.549747248,
+   "input_tokens": 4818,
+   "output_tokens": 57,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.581560933,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Check if the doorway is clear and unchanged for 4 seconds. The current image (round:2) shows a cart in the doorway, which is a movable object blocking the route. This is an unresolved situation."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 12147,
+       "last_step_ms": 2566,
+       "remaining_ms": 5853
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 12.147977915,
+   "end_s": 14.420330121,
+   "generation_s": 0.272352206,
+   "newest_frame_s": 9.549747248,
+   "input_tokens": 4950,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 12.147977915,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 14420,
+       "last_step_ms": 2272,
+       "remaining_ms": 3580
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 14.404393962,
+        "sha256": "9683bebdeabbecebf52971599ce429676222f3e8a76d79e54b42c33d047da6bf"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 14.420330121,
+   "end_s": 17.961248016,
+   "generation_s": 1.540917895,
+   "newest_frame_s": 14.404393962,
+   "input_tokens": 5804,
+   "output_tokens": 143,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 14.420330121,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null
+  }
+ ]
+}

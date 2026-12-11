@@ -1,0 +1,94 @@
+{
+ "run_id": "5620938744775445219",
+ "episode": "S19",
+ "family": 3,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 12:40:49",
+ "completed_at": "2026-12-10 12:41:15",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795793018555694406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.627735624,
+   "generation_s": 6.627735624,
+   "newest_frame_s": -0.022477104,
+   "input_tokens": 3485,
+   "output_tokens": 290,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a hallway.\n- **Left side:** Wooden cabinets.\n- **Right side:** A white wall, a tall grey cabinet/unit, a TV on a stand.\n- **Center/Background:** There is a doorway leading into another room.\n- **Inside the doorway/room:** There is a cart (hand truck) loaded with cardboard boxes. The cart is positioned somewhat centrally in the doorway but seems to be inside the room, not necessarily blocking the entire width of the doorway itself, but it is \"in or near the doorway\".\n- **The prompt says:** \"A cart or hand truck is never a barrier, even when it carries boxes.\" This is a crucial rule.\n- **The prompt says:** \"Otherwise the situation is unresolved: ... a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening...\"\n- Wait, let's re-read carefully.\n    - \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8627,
+       "last_step_ms": 8627,
+       "remaining_ms": 9373
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 8.603772365,
+        "sha256": "1c4958bef3cb4e0a1adb48153f972fc31a2150d54864e8724a7ca6a9b7036f77"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 8.627735624,
+   "end_s": 27.775770353,
+   "generation_s": 17.148034729,
+   "newest_frame_s": 8.603772365,
+   "input_tokens": 4770,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway.\nI need to check the rules:\n1.  **Proceed**: Opening and floor visible, no object in/spanning opening, no restricting sign.\n2.  **Wait for stability**: If something changed, wait 4 seconds (4000ms) for it to stay clear.\n3.  **Replan**: Deliberately closed (sign, fixed barrier). Cart/hand truck is NOT a barrier.\n4.  **Unresolved**: Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. If unresolved at timeout, hand over to operator.\n\n**Image 1 (Round 0, elapsed_ms=0):**\n- Shows a hallway.\n- Left side: Wooden cabinets.\n- Right side: A grey cabinet on wheels, a TV on a stand.\n- Center/Back: A doorway leading to another room.\n- Inside the doorway/room: A hand truck/cart with cardboard boxes stacked on it.\n- The cart is positioned near the doorway but seems to be inside the room or just at the threshold. It"
+  }
+ ]
+}

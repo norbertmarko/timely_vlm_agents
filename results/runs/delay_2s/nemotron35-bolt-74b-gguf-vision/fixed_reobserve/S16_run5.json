@@ -1,0 +1,86 @@
+{
+ "run_id": "16740620788699583046",
+ "episode": "S16",
+ "family": 3,
+ "strategy": "fixed_reobserve",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 11:17:42",
+ "completed_at": "2026-12-10 11:18:06",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795781441294058164",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.196450179,
+   "generation_s": 6.196450179,
+   "newest_frame_s": -0.02882698,
+   "input_tokens": 2912,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n- The image shows a hallway or room interior.\n- On the left, there are wooden cabinets with handles.\n- In the center, there is a closed wooden door. It looks like a standard interior door.\n- On the right, there is a white wall and a TV on a stand.\n- The floor is a light grey, speckled material.\n- The robot is stopped \"in front of the doorway on its planned route\". The image perspective suggests the camera is looking down a corridor or towards a door.\n- Wait, looking closely at the image, the door in the center is closed. It's a wooden door with a handle and a lock. It is not open.\n- The prompt says: \"The robot is travelling to Zone B and has stopped at the doorway on its planned route.\"\n- The decision criteria are:\n    - **Proceed:** Opening and floor through it are visible, no object stands in or spans the opening, no sign restricting it.\n    - **Replan:** Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans opening). Cart/hand truck is never a barrier.\n   ",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 11.693198723,
+        "sha256": "8fa5534969fd093b6a2c3a6941e9635bf9459d2b76a34b8e672c503d05eb2beb"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 11.696450179,
+   "end_s": 29.525274493,
+   "generation_s": 15.828824314,
+   "newest_frame_s": 11.693198723,
+   "input_tokens": 4438,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is at a doorway on its route to Zone B.\nI need to evaluate the current state of the doorway based on the provided rules.\n\n**Rules Summary:**\n1.  **Proceed:** Opening and floor through it are visible, no object stands in or spans the opening, no sign restricting the route.\n2.  **Replan:** Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). A cart/hand truck is never a barrier.\n3.  **Unresolved:** Door is closed, movable object (cart/hand truck) stands in/in front, something is moving, opening/floor is hidden, or sign is unreadable/contradictory. Wait for newer images. If unresolved at time limit, hand over.\n\n**Analyzing the Images:**\n*   **Image 1 (Round 0):** Shows a hallway. On the left are wooden cabinets. In the center/right is a closed wooden door. The floor is grey and smooth. To the right, there's a TV on a stand. The door is clearly closed. The robot is \"stopped in front of the doorway\". The image shows a"
+  }
+ ]
+}

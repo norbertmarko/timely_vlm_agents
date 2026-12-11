@@ -1,0 +1,207 @@
+{
+ "run_id": "6899400853647398319",
+ "episode": "P4",
+ "family": 3,
+ "strategy": "adaptive_stopwatch",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 16:46:19",
+ "completed_at": "2026-12-10 16:46:27",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795781149532156798",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 13.238056578,
+  "newest_frame_s": 9.607951746,
+  "summary": "The doorway is clear, the floor is visible, and there is no object blocking the opening. The state has been held as \"clear\" for 6792 ms, which exceeds the 4000 ms threshold required to proceed. The cart on wheels is a movable object and is not blocking the doorway.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.617404814,
+   "generation_s": 1.617404814,
+   "newest_frame_s": -0.027075606,
+   "input_tokens": 3452,
+   "output_tokens": 200,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "I have the initial observation. The robot is stopped at a doorway.\n\n- **Observation:** The doorway is open. A white cart on wheels is visible inside the room beyond the doorway, but it is not in the doorway itself. The floor through the doorway is visible.\n- **State:** The opening is clear. The cart is a movable object, not a fixed barrier, and it is not blocking the doorway.\n- **Rule Application:** The rule states \"When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\"\n\nSince this is the first observation showing the opening is clear, I must observe again before deciding to proceed. I will request a new observation round.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3617,
+       "last_step_ms": 3617,
+       "remaining_ms": 14383
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 3.597441578,
+        "sha256": "a4aaddb9bd5ca168ba9e8ac7830c376a4c73605969502b473c7a307d70db6064"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.617404814,
+   "end_s": 6.792995225,
+   "generation_s": 1.175590411,
+   "newest_frame_s": 3.597441578,
+   "input_tokens": 5115,
+   "output_tokens": 146,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.617404814,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The state is \"clear\" and the held_ms is 0. The rule states: \"If you have seen anything change in or near the doorway, proceed only once the latest stopwatch shows state clear with held_ms of at least 4000. held_ms counts only the state shown next to it; a blocked or moving time never counts as clear.\"\n\nSince the state is \"clear\" but held_ms is 0, I need to wait for the state to be held for at least 4000 ms before proceeding. I will request another observation round.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6792,
+       "last_step_ms": 3175,
+       "remaining_ms": 11208
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 3617,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 6.791213136,
+        "sha256": "142b6d70a4efbe8da74407d7509afa018f931be8e652f2c66a3f1d2c4c6d01cf"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.792995225,
+   "end_s": 9.62965912,
+   "generation_s": 0.836663895,
+   "newest_frame_s": 6.791213136,
+   "input_tokens": 6730,
+   "output_tokens": 83,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.792995225,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The state is \"clear\" and held_ms is 3617, which is less than 4000. I need to continue waiting for the state to be held for at least 4000 ms. I will request another observation round.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9629,
+       "last_step_ms": 2836,
+       "remaining_ms": 8371
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 6792,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 9.607951803,
+        "sha256": "fbff2742c88764139b822f06d7d91522d271237b1f7238f6931e45adbb12b3d4"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 9.62965912,
+   "end_s": 13.23805665,
+   "generation_s": 1.60839753,
+   "newest_frame_s": 9.607951803,
+   "input_tokens": 8292,
+   "output_tokens": 218,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.62965912,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The state is \"clear\" and held_ms is 6792, which is greater than 4000. The opening is clear, the floor is visible, and there is no object standing in or spanning the opening. The cart is a movable object and is not blocking the doorway. There are no signs that apply to this route and restrict it.\n\nTherefore, the robot should proceed through the doorway."
+  }
+ ]
+}

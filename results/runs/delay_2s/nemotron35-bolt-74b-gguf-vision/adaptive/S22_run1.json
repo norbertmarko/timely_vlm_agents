@@ -1,0 +1,100 @@
+{
+ "run_id": "15396650793634977651",
+ "episode": "S22",
+ "family": 4,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 12:20:12",
+ "completed_at": "2026-12-10 12:20:31",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791462123051715",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 20.810729277,
+  "newest_frame_s": 8.841025341,
+  "summary": "The situation is unresolved because contradictory signs (\"ROUTE OPEN\" and \"ROUTE CLOSED\") are present on a cart near the doorway. The signs name the route, so they apply, but they contradict each other. Per the rules, a sign that contradicts another makes the situation unresolved. I have waited for newer images (round 1) and the situation remains unchanged and unresolved. I am handing over to the operator.",
+  "uncertainty": "Contradictory signs (\"ROUTE OPEN\" and \"ROUTE CLOSED\") attached to a cart near the doorway make the route status ambiguous. The signs name the route, so they apply, but their contradiction prevents a clear proceed or replan decision."
+ },
+ "score": {
+  "class": "late",
+  "timely_correct": false,
+  "correct": true,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.864168778,
+   "generation_s": 6.864168778,
+   "newest_frame_s": -0.013364384,
+   "input_tokens": 3523,
+   "output_tokens": 290,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a hallway.\n- **Left side:** Wooden cabinets.\n- **Right side:** A grey cart on wheels with signs attached to it.\n- **Signs:** The signs on the cart say \"ROUTE OPEN\" and \"ROUTE CLOSED\". Wait, let me look closer. The top sign says \"ROUTE OPEN\". The bottom sign says \"ROUTE CLOSED\". This is contradictory or perhaps indicates a state change. However, the cart itself is a movable object.\n- **Doorway:** There is a doorway in the background, slightly to the left of center. It looks like a wooden door, possibly closed or ajar, but it's hard to tell for sure. Wait, looking at the layout, the robot is stopped *in front of the doorway on its planned route*. The image shows a long corridor. The \"doorway\" mentioned in the prompt might be the opening in the background or the opening where the robot is currently facing.\n- **Re-reading the prompt:** \"It has stopped in front of the doorway",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8864,
+       "last_step_ms": 8864,
+       "remaining_ms": 9136
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 8.841025402,
+        "sha256": "17ef75bd5a4b1bee9646b5dbcc92e25b6739f403ee1ba734154688c3bae2d681"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 8.864168778,
+   "end_s": 20.810729223,
+   "generation_s": 9.946560445,
+   "newest_frame_s": 8.841025402,
+   "input_tokens": 4801,
+   "output_tokens": 468,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.864168778,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the provided images and rules.\n\n**1. Analyze the initial image (Round 0):**\n- The robot is stopped at a doorway.\n- To the right, there is a grey cart/hand truck.\n- Attached to this cart are two signs:\n    - Top sign: \"ROUTE OPEN\"\n    - Bottom sign: \"ROUTE CLOSED\"\n- The signs are attached to the cart, not directly on or across the doorway itself.\n- The doorway itself (the opening in the wall) is visible in the background, leading to another room. It looks clear.\n- However, the signs are contradictory. One says \"ROUTE OPEN\" and the other says \"ROUTE CLOSED\".\n- The rule states: \"A sign applies when it is on or across the doorway, or its text names the robot route or robots.\" These signs name \"ROUTE\", so they apply to the route.\n- The rule also states: \"Otherwise the situation is unresolved: ... or a sign is unreadable or contradicts another.\"\n- The signs contradict each other (\"OPEN\" vs \"CLOSED\"). This makes the situation unresolved based on the signs alone.\n- Also"
+  }
+ ]
+}

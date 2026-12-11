@@ -1,0 +1,93 @@
+{
+ "run_id": "4858980374994715786",
+ "episode": "S22",
+ "family": 4,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 12:41:59",
+ "completed_at": "2026-12-10 12:42:16",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791462123051715",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 18.956619837,
+  "newest_frame_s": -0.013364419,
+  "summary": "The doorway is open and clear. The signs saying ROUTE OPEN and ROUTE CLOSED are attached to a cart, not to the doorway, so they do not apply to this route. No object stands in or spans the opening, and the floor through the doorway is visible.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 9.075338606,
+   "generation_s": 7.075338606,
+   "newest_frame_s": -0.013364384,
+   "input_tokens": 3519,
+   "output_tokens": 309,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a hallway.\n- **Left side:** Wooden cabinets.\n- **Right side:** A grey cart on wheels with two signs attached to it.\n    - Top sign: \"ROUTE OPEN\"\n    - Bottom sign: \"ROUTE CLOSED\"\n- **Background:** A doorway leading to another room. The floor through the doorway is visible. There are no objects spanning the opening.\n- **Signs:** The signs are attached to a cart. The instructions say: \"A cart or hand truck is never a barrier, even when it carries boxes.\" and \"A sign applies when it is on or across the doorway, or its text names the robot route or robots. A sign attached to something else (cabinets, another door) applies to that.\"\n- The signs are on a cart, not on or across the doorway. The text says \"ROUTE OPEN\" and \"ROUTE CLOSED\". This is contradictory. However, the rule says \"A sign applies when it is on or across the doorway, or its text names the robot",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The signs are on a cart, not on or across the doorway, so they do not apply to the route. The doorway itself is clear and visible."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9075,
+       "last_step_ms": 9075,
+       "remaining_ms": 8925
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 9.075338606,
+   "end_s": 18.956619861,
+   "generation_s": 7.881281255,
+   "newest_frame_s": -0.013364384,
+   "input_tokens": 3381,
+   "output_tokens": 377,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.075338606,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\nLet me analyze the evidence:\n\n1. The robot has stopped at a doorway on its planned route to Zone B.\n2. I need to look at the camera images to determine the state of the doorway.\n\nFrom the image description and what I can see:\n- There's a doorway visible in the background\n- To the right of the doorway, there's a cart with signs on it\n- The signs say \"ROUTE OPEN\" and \"ROUTE CLOSED\"\n- The cart is a movable object (it has wheels)\n- The doorway itself appears to be open and clear\n- There are no signs directly on or across the doorway that apply to the route\n- The signs are attached to a cart, which is \"something else\" per the rules\n\nLet me re-read the rules carefully:\n\n- Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\n- A sign applies when it is on or across the doorway, or its text names the robot route or robots. A sign attached to something else (c"
+  }
+ ]
+}

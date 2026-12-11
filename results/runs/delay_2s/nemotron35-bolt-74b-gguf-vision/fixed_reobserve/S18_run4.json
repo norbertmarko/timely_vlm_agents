@@ -1,0 +1,135 @@
+{
+ "run_id": "6612396911868558877",
+ "episode": "S18",
+ "family": 3,
+ "strategy": "fixed_reobserve",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 11:08:13",
+ "completed_at": "2026-12-10 11:08:37",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795781934395051526",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 34.789803514,
+  "newest_frame_s": 18.961383418,
+  "summary": "The doorway is open and the floor through it is visible. No object stands in or spans the opening. No sign restricts the route. The cart seen in earlier frames is not a barrier and is not in the path.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.525406649,
+   "generation_s": 6.525406649,
+   "newest_frame_s": -0.019763225,
+   "input_tokens": 2916,
+   "output_tokens": 294,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n- The image shows a doorway or opening between a wooden cabinet on the left and a grey pegboard cart on the right.\n- The floor is visible through the opening. It looks like a grey, speckled floor.\n- There are no signs visible in the image.\n- There are no barriers (tape, chain, boxes stacked across full width) spanning the opening.\n- There is a cart/hand truck (the grey pegboard thing on wheels) to the right of the opening, but it is not *in* or *spanning* the opening. It's beside it.\n- The opening itself is clear. The floor through it is visible.\n- There are no people moving.\n- The door is not closed; it's an open doorway.\n\n**2. Evaluate against the Rules:**\n- **Proceed condition:** \"opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\n    - Opening visible? Yes.\n    - Floor through it visible? Yes.\n    - No object stands in or spans the opening? Yes. The",
+   "text": "Proceed",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 12.018984301,
+        "sha256": "32f002032b148feea3aa79536ad4153a3528cc0b217f2d129bfe02ff042c524a"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 12.025406649,
+   "end_s": 19.813476409,
+   "generation_s": 5.78806976,
+   "newest_frame_s": 12.018984301,
+   "input_tokens": 4433,
+   "output_tokens": 294,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 12.025406649,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial image (Round 0):**\n- The image shows a doorway.\n- To the left is a wooden cabinet.\n- To the right is a grey cart/hand truck with holes in it. It has wheels.\n- The doorway is open. Through the doorway, I can see another room with a door and some equipment.\n- The floor through the doorway is visible.\n- There are no signs restricting the route.\n- The cart is a movable object (hand truck/cart), not a fixed barrier. The rules state: \"A cart or hand truck is never a barrier, even when it carries boxes.\" and \"People walking past or through the doorway do not block the route.\" It doesn't explicitly say carts don't block, but it says \"A cart or hand truck is never a barrier\". Wait, let me re-read carefully.\n- Rule: \"Replan when the route is deliberately closed: ... or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening. A cart or hand truck is never a barrier, even",
+   "text": "Proceed",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 18.961383307,
+        "sha256": "9a7d45a1321923abdd1a1a5706e69d854424acb8c568ac8eced97451eb64a4b8"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 23.313476409,
+   "end_s": 34.789803425,
+   "generation_s": 9.476327016,
+   "newest_frame_s": 18.961383307,
+   "input_tokens": 6155,
+   "output_tokens": 366,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 23.313476409,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is at a doorway on its planned route to Zone B.\nI need to check the conditions for \"Proceed\", \"Replan\", or \"Unresolved/Operator\".\n\n**Conditions for Proceed:**\n- Opening and floor through it are visible.\n- No object stands in or spans the opening.\n- No sign that applies to this route restricts it.\n\n**Conditions for Replan:**\n- Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans the opening).\n- Note: A cart or hand truck is *never* a barrier.\n\n**Conditions for Unresolved (wait or hand over):**\n- Door is closed.\n- Movable object (cart/hand truck) stands in or in front of the opening.\n- Something is moving.\n- Opening or floor is hidden.\n- Sign is unreadable or contradicts.\n\n**Analyzing the images:**\n\n*   **Round 0:** Shows a cart/hand truck with a pegboard on it. It is positioned to the right of the frame, seemingly in front of a doorway or opening, but the view is angled. Wait, looking closely at Round 0, there is a wooden cabinet on",
+   "text": "Proceed"
+  }
+ ]
+}

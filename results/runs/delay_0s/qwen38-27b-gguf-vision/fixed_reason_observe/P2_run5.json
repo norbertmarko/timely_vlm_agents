@@ -1,0 +1,124 @@
+{
+ "run_id": "12740173153300300841",
+ "episode": "P2",
+ "family": 1,
+ "strategy": "fixed_reason_observe",
+ "model": "qwen38-27b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 5,
+ "started_at": "2026-12-09 20:02:42",
+ "completed_at": "2026-12-09 20:03:05",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780161579136155",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 24.280609637,
+  "newest_frame_s": 14.479038821,
+  "summary": "The doorway on the planned route to Zone B is open and the floor through it is visible, but a white sign reading \"ROUTE CLOSED\" is attached to a wheeled cabinet/cart standing in the doorway. The sign names the robot route and states it is closed, so it applies to this route. Per the rules, a sign that applies to this route saying it is closed means the route is deliberately closed, so the robot should replan rather than proceed.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 4.368657536,
+   "generation_s": 4.368657536,
+   "newest_frame_s": -0.031508707,
+   "input_tokens": 2797,
+   "output_tokens": 111,
+   "offered_actions": [
+    "reason_again"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "reason_again",
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The doorway is open and the floor through it is visible. A white sign reading \"ROUTE CLOSED\" is attached to a wheeled cabinet/cart standing in the doorway. The sign names the robot route and says it is closed, so it applies to this route. Per the rules, a sign that applies to this route saying it is closed means replan. The cart itself is not a barrier, but the sign is decisive."
+     },
+     "is_error": false,
+     "result": {
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.368657536,
+   "end_s": 10.505912615,
+   "generation_s": 6.137255079,
+   "newest_frame_s": -0.031508707,
+   "input_tokens": 2958,
+   "output_tokens": 175,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 4.368657536,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "Based on the camera evidence (observation `camera_color_image_raw_compressed`, sample `batch-GuJ5CgC5FEfBUwHrRjtP78Rh-32-97:0:25`):\n\n- The doorway is open and the floor through it is visible.\n- A white sign reading **\"ROUTE CLOSED\"** is attached to a wheeled cabinet/cart standing in the doorway.\n- The sign explicitly names the robot route and states it is closed, so it applies to this route.\n\nPer the decision rules, a sign that applies to this route saying it is closed means the route is deliberately closed → **replan**.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 14.479038786,
+        "sha256": "455bf0faa1dedb12968babeeeb0a30d04333e63cedac2911bd8b71158c177bda"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 14.505912615,
+   "end_s": 24.280609711,
+   "generation_s": 9.774697096,
+   "newest_frame_s": 14.479038786,
+   "input_tokens": 4673,
+   "output_tokens": 289,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 14.505912615,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "The newer image (round 1, sample `batch-GuJ5CgC5FEfBUwHrRjtP78Rh-32-97:0:416`) confirms the same situation: the doorway is open, the floor through it is visible, and a white sign reading **\"ROUTE CLOSED\"** is attached to a wheeled cabinet/cart standing in the doorway. The sign names the robot route and states it is closed, so it applies to this route.\n\nPer the decision rules, a sign that applies to this route saying it is closed means the route is deliberately closed → **replan**."
+  }
+ ]
+}

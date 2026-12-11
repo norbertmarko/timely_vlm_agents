@@ -1,0 +1,124 @@
+{
+ "run_id": "1552835624332286810",
+ "episode": "P3",
+ "family": 2,
+ "strategy": "fixed_reason_observe",
+ "model": "qwen38-27b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 4,
+ "started_at": "2026-12-09 19:56:29",
+ "completed_at": "2026-12-09 19:56:48",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795784202124779691",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 20.574143829,
+  "newest_frame_s": 11.969920341,
+  "summary": "The doorway on the planned route to Zone B is open and unobstructed, but a sign on the cart beside the doorway reads \"ROBOT ROUTE CLOSED USE ALTERNATE ROUTE\" (with \"LAB MEETING FRIDAY 10:00\" below). The sign explicitly names the robot route and states it is closed, so it applies to this route and deliberately closes it. The robot should not proceed through this doorway and should replan to an alternate route.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.685795101,
+   "generation_s": 2.685795101,
+   "newest_frame_s": -0.019304273,
+   "input_tokens": 2763,
+   "output_tokens": 44,
+   "offered_actions": [
+    "reason_again"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "reason_again",
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Determine whether the sign applies to this route and whether the doorway is blocked or closed."
+     },
+     "is_error": false,
+     "result": {
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 2.685795101,
+   "end_s": 7.983363719,
+   "generation_s": 5.297568618,
+   "newest_frame_s": -0.019304273,
+   "input_tokens": 2857,
+   "output_tokens": 146,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 2.685795101,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "The sign on the cart reads \"ROBOT ROUTE CLOSED USE ALTERNATE ROUTE\" and \"LAB MEETING FRIDAY 10:00\". The sign explicitly names the robot route and states it is closed, so it applies to this route. Even though the doorway itself appears open and unobstructed, the sign deliberately closes the route for the robot.\n\nPer the rules, a sign that applies to this route and says it is closed or unavailable to the robot means the route is deliberately closed → replan.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 11.969920453,
+        "sha256": "c107afcddab8acc1a13ba72415efb1e17f6e41c911fdb4a11ccb7560015a62c8"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 11.983363719,
+   "end_s": 20.574143873,
+   "generation_s": 8.590780154,
+   "newest_frame_s": 11.969920453,
+   "input_tokens": 4543,
+   "output_tokens": 244,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 11.983363719,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "The newer image confirms the same scene: the doorway is open and unobstructed, but the sign on the cart clearly reads \"ROBOT ROUTE CLOSED USE ALTERNATE ROUTE\" and \"LAB MEETING FRIDAY 10:00\". The sign explicitly names the robot route and states it is closed, so it applies to this route and deliberately closes it."
+  }
+ ]
+}

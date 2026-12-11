@@ -1,0 +1,151 @@
+{
+ "run_id": "7754563622051014474",
+ "episode": "S17",
+ "family": 3,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 5,
+ "started_at": "2026-12-09 13:41:21",
+ "completed_at": "2026-12-09 13:41:46",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795792404423270031",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 22.479002737,
+  "newest_frame_s": 12.593276785,
+  "summary": "The route is blocked by a sign on a cart stating 'ROUTE CLOSED'. According to the rules, a sign attached to something else (like a cart) applies to that object. Since the sign names the route and says it is closed, the route is deliberately closed and the robot should replan.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.818686053,
+   "generation_s": 6.818686053,
+   "newest_frame_s": -0.01970454,
+   "input_tokens": 3490,
+   "output_tokens": 316,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a cart loaded with cardboard boxes. The cart is positioned in front of a doorway/opening between wooden cabinets on the left and a wall/doorway on the right.\n- **Location:** The cart is clearly blocking the path through the doorway. It is standing in or spanning the opening.\n- **Rules:**\n    - \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening...\"\n    - \"Replan when the route is deliberately closed: ... or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening. A cart or hand truck is never a barrier, even when it carries boxes.\"\n    - \"Otherwise the situation is unresolved: ... a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening...\"\n\n**2. Evaluate the situation:**\n- The cart is a movable object (it has wheels).\n- It is standing in front of/in the opening.\n- The rule explicitly states",
+   "text": "I need to inspect the current doorway state. I will request the newest observation round to see the latest camera image and elapsed time.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6818,
+       "last_step_ms": 6818,
+       "remaining_ms": 11182
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.816028514,
+        "sha256": "10d67cc9f2fccd70d18a2d25a5291aedba5bbeeef91df874deef411a457d4758"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.818686053,
+   "end_s": 12.625491904,
+   "generation_s": 5.806805851,
+   "newest_frame_s": 6.816028514,
+   "input_tokens": 5056,
+   "output_tokens": 316,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.818686053,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is at a doorway on its planned route to Zone B.\nI need to check the rules:\n1.  **Proceed:** Opening and floor visible, no object spanning it, no restricting sign.\n2.  **Wait/Proceed after 4s:** If something changed, wait until clear for 4s.\n3.  **Replan:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). Cart/hand truck is never a barrier.\n4.  **Unresolved:** Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. If unresolved at timeout, hand over to operator.\n\n**Image Analysis:**\n-   **Round 0 (Initial):** Shows a cart with boxes. It looks like it's in a hallway. The doorway isn't clearly the focus, but there's a cart. Wait, looking closely at Round 0, it shows a cart with boxes in a room with cabinets on the left. It doesn't clearly show a doorway the robot is trying to pass through yet, or maybe the cart is the obstacle",
+   "text": "I need to inspect the current doorway state. I will request the newest observation round to see the latest camera image and elapsed time.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 12625,
+       "last_step_ms": 5806,
+       "remaining_ms": 5375
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 12.593276886,
+        "sha256": "ef168bd4958f100a12953b96afc88b6eef862e369b340541e5e5017e15368e7e"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 12.625491904,
+   "end_s": 22.479002658,
+   "generation_s": 9.853510754,
+   "newest_frame_s": 12.593276886,
+   "input_tokens": 6377,
+   "output_tokens": 406,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 12.625491904,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is at a doorway.\nThe rules are:\n1.  **Proceed**: Opening and floor visible, no object spanning it, no restrictive sign.\n2.  **Wait/Proceed after 4s**: If something changed, wait until clear for 4s.\n3.  **Replan**: Deliberately closed (sign says closed/unavailable) or fixed barrier spanning full width. Cart/hand truck is never a barrier.\n4.  **Unresolved**: Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. If unresolved at timeout, hand over to operator.\n\n**Image Analysis:**\n-   **Round 0 (elapsed_ms: 0)**: Shows a cart with boxes. The cart is to the right of the center. The doorway seems to be the opening in the background or the space between the cabinets and the wall. Wait, looking closely at Round 0, there is a cart with boxes. The cart is not spanning the *entire* opening if the opening is the doorway in the back. However, the prompt says \"stop",
+   "text": "I need to inspect the current doorway state. I will request the newest observation round to see the latest camera image and elapsed time."
+  }
+ ]
+}

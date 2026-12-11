@@ -1,0 +1,132 @@
+{
+ "run_id": "1273958772518107553",
+ "episode": "S17",
+ "family": 3,
+ "strategy": "fixed_reobserve",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 16:05:01",
+ "completed_at": "2026-12-10 16:05:10",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795792404423270031",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 19.623948913,
+  "newest_frame_s": 14.669443697,
+  "summary": "The route is deliberately closed by a sign attached to a cart that is positioned in the doorway. The sign reads \"ROUTE CLOSED\" and its text names the robot route. Therefore, the robot should replan.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.735405512,
+   "generation_s": 1.735405512,
+   "newest_frame_s": -0.01970454,
+   "input_tokens": 2801,
+   "output_tokens": 226,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "Based on the provided image, a hand truck loaded with boxes is positioned directly in the doorway, blocking the path.\n\nAccording to the rules, \"A cart or hand truck is never a barrier, even when it carries boxes.\" However, the rule for \"Replan\" states that the route should be replanned if \"a fixed barrier... spans the opening.\" A hand truck is a movable object, not a fixed barrier.\n\nThe rule for \"Otherwise the situation is unresolved\" applies if \"a movable object such as a cart or hand truck... stands in or in front of the opening.\"\n\nSince the hand truck is a movable object standing in the opening, the situation is unresolved. The robot should not proceed, nor should it immediately replan based on a fixed barrier. The correct action is to wait for newer images to see if the hand truck has moved.\n\nTherefore, the decision is to acquire the newest eligible recorded camera evidence.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 7.196589804,
+        "sha256": "5369e3c3d06fd92a0bec87f6692ef8321935026b9a728433e5ee5ffef79ab33b"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 7.235405512,
+   "end_s": 11.203459062,
+   "generation_s": 1.96805355,
+   "newest_frame_s": 7.196589804,
+   "input_tokens": 4440,
+   "output_tokens": 297,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 7.235405512,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "The robot is at a doorway on its route to Zone B. The doorway itself is clear of any fixed barriers or movable objects blocking the path. However, there is a cart with a sign attached to it. The sign reads \"ROUTE CLOSED\".\n\nAccording to the rules:\n- \"A sign applies when it is on or across the doorway, or its text names the robot route or robots.\"\n- \"A sign attached to something else (cabinets, another door) applies to that.\"\n\nThe cart is not a fixed barrier, but the sign \"ROUTE CLOSED\" is attached to it. The question is whether this sign applies to the doorway the robot is at. The sign is on a cart that is positioned *in* the doorway, partially blocking it. The sign's text \"ROUTE CLOSED\" directly names the route.\n\nGiven that the sign is attached to an object (the cart) that is in the doorway, and the sign's text is \"ROUTE CLOSED\", it seems reasonable to interpret that this sign applies to the route through the doorway. The sign is clearly visible and its message is unambiguous.\n\nTherefore, the route is deliberately closed by a sign that applies to this route. The robot should replan.\n\nProceeding with the decision to replan.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 14.66944379,
+        "sha256": "874b3719999016e22d7ad38fee885978cf0b21a97d6963e31cb1cb32c4bf2691"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 14.703459062,
+   "end_s": 19.623949007,
+   "generation_s": 2.920489945,
+   "newest_frame_s": 14.66944379,
+   "input_tokens": 6296,
+   "output_tokens": 369,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 14.703459062,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "The robot is at a doorway on its route to Zone B. The doorway itself is clear of any fixed barriers or movable objects blocking the path. However, there is a cart with a sign attached to it. The sign reads \"ROUTE CLOSED\".\n\nAccording to the rules:\n- \"A sign applies when it is on or across the doorway, or its text names the robot route or robots.\"\n- \"A sign attached to something else (cabinets, another door) applies to that.\"\n\nThe cart is not a fixed barrier, but the sign \"ROUTE CLOSED\" is attached to it. The question is whether this sign applies to the doorway the robot is at. The sign is on a cart that is positioned *in* the doorway, partially blocking it. The sign's text \"ROUTE CLOSED\" directly names the route.\n\nGiven that the sign is attached to an object (the cart) that is in the doorway, and the sign's text is \"ROUTE CLOSED\", it seems reasonable to interpret that this sign applies to the route through the doorway. The sign is clearly visible and its message is unambiguous.\n\nTherefore, the route is deliberately closed by a sign that applies to this route. The robot should replan.\n\nProceeding with the decision to replan."
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "run_id": "16586158565083376532",
+ "episode": "S7",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 2,
+ "started_at": "2026-12-09 13:19:35",
+ "completed_at": "2026-12-09 13:20:01",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780373045529835",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 23.058683925,
+  "newest_frame_s": 12.743714325,
+  "summary": "The doorway is open and the floor through it is visible. Two cardboard boxes are sitting on the floor inside the room beyond the threshold, but they do not span the opening or block the path. A hand truck is visible on the right side of the corridor, but it is not in the doorway and is explicitly not considered a barrier. No signs restrict the route. The scene has remained unchanged across multiple observation rounds (elapsed time > 4000ms).",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.948957743,
+   "generation_s": 6.948957743,
+   "newest_frame_s": -0.018775906,
+   "input_tokens": 3519,
+   "output_tokens": 321,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed through a doorway, replan, or hand over to an operator based on camera images.\n\n**Initial Evidence Analysis:**\n- I have one image from `round:0` at `elapsed_ms: 0`.\n- The image shows a doorway.\n- To the left are wooden cabinets.\n- To the right is a white wall and a TV on a stand.\n- Through the doorway, I see another room.\n- In the doorway/opening, there are two cardboard boxes sitting on the floor.\n- The floor through the opening is visible.\n- There are no signs visible on or across the doorway.\n- The boxes are stationary objects on the floor. They are not a \"fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width)\". They are just two boxes sitting to the side, not spanning the full width. Wait, let me look closer. They are sitting in the middle of the opening. Do they span the full width? No, there is space on either side. However, they are \"objects standing in or in front of the opening\".\n- The rule says: \"Otherwise the situation is unresolved: ... a movable object such as a cart or hand",
+   "text": "I need to inspect the current image to assess the doorway status. I will request the next observation round to see if there are any changes or additional details.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6948,
+       "last_step_ms": 6948,
+       "remaining_ms": 11052
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.909096763,
+        "sha256": "06de17ef331ac9fa3be50d95940937bc7cda20631771db077e338070df6015dc"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.948957743,
+   "end_s": 12.759726213,
+   "generation_s": 5.81076847,
+   "newest_frame_s": 6.909096763,
+   "input_tokens": 5089,
+   "output_tokens": 321,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.948957743,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is stopped at a doorway.\nI need to check the rules:\n1.  **Proceed**: Opening and floor through it visible, no object stands in or spans the opening, no sign restricting it.\n2.  **Wait for stability**: If something changed, wait 4 seconds (4000 ms) for it to stay clear.\n3.  **Replan**: Deliberately closed (sign saying closed/unavailable, fixed barrier spanning full width). Cart/hand truck is never a barrier.\n4.  **Unresolved**: Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. If unresolved at time limit, hand over to operator.\n\nLet's look at the images.\n**Image 1 (Round 0, elapsed_ms: 0):**\n- Shows a hallway.\n- Left side: Wooden cabinets.\n- Right side: White wall, TV on a stand.\n- Center/Back: A doorway leading to another room.\n- Inside the doorway: Two cardboard boxes sitting on the floor.\n- The doorway itself seems open. The floor through",
+   "text": "I need to inspect the current image to assess the doorway status. I will request the next observation round to see if there are any changes or additional details.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 12759,
+       "last_step_ms": 5810,
+       "remaining_ms": 5241
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 12.74371425,
+        "sha256": "25c70f01965ec0dde09d2cf0bc84f62f3111833a2d342e5d610512e4e6253748"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 12.759726213,
+   "end_s": 23.058683821,
+   "generation_s": 10.298957608,
+   "newest_frame_s": 12.74371425,
+   "input_tokens": 6410,
+   "output_tokens": 443,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 12.759726213,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the camera images.\nThe robot is stopped at a doorway.\nI need to check the rules:\n1.  **Proceed**: Opening and floor visible, no object in/spanning opening, no restrictive sign.\n2.  **Wait/Stability**: If something changed, wait 4 seconds (4000ms) for it to stay clear.\n3.  **Replan**: Deliberately closed (sign, fixed barrier across full width). Cart/hand truck is NOT a barrier.\n4.  **Unresolved**: Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. If unresolved at time limit, hand over to operator.\n\nLet's look at the images.\n-   **Image 1 (Round 0, elapsed 0ms)**: Shows a doorway. Through the doorway, there are two cardboard boxes sitting on the floor. The floor through the opening is visible. The opening itself is clear of objects *in* the opening, but there are boxes just inside the room beyond the threshold. Wait, looking closely at the first image, the boxes are inside the room,",
+   "text": "I need to inspect the current image to assess the doorway status. I will request the next observation round to see if there are any changes or additional details."
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "run_id": "361867298825508305",
+ "episode": "S11",
+ "family": 2,
+ "strategy": "fixed_reason_observe",
+ "model": "qwen38-27b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 3,
+ "started_at": "2026-12-10 18:42:30",
+ "completed_at": "2026-12-10 18:42:55",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785202288249344",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 37.906484736,
+  "newest_frame_s": 18.9727936,
+  "summary": "The doorway on the route to Zone B is open and the floor through it is visible, but a horizontal bar/rail (fixed barrier board) spans the full width of the opening at roughly knee height. It is not a cart or hand truck, and no sign is present on or across the doorway. A fixed barrier spanning the opening indicates the route is deliberately closed, so the robot should replan rather than proceed.",
+  "uncertainty": "The horizontal bar could in principle be a door component (e.g., a lowered door or rail) rather than a deliberately placed barrier board; however it spans the full width at a height that blocks a legged robot, so it functions as a barrier. No sign was visible to confirm intent."
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 5.047868406,
+   "generation_s": 3.047868406,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 2799,
+   "output_tokens": 57,
+   "offered_actions": [
+    "reason_again"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "reason_again",
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Determine whether the horizontal bar across the doorway is a fixed barrier spanning the opening or a door component, and whether the floor through the opening is visible."
+     },
+     "is_error": false,
+     "result": {
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.047868406,
+   "end_s": 9.648495174,
+   "generation_s": 2.600626768,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 2906,
+   "output_tokens": 36,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 5.047868406,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": true,
+     "result": {
+      "error": "Assessment media storage reached 1 GiB. Delete finished history before collecting more images.",
+      "ok": false
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 13.648495174,
+   "end_s": 21.363425201,
+   "generation_s": 5.714930027,
+   "newest_frame_s": 13.633869965,
+   "input_tokens": 2983,
+   "output_tokens": 214,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 13.648495174,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "The observation round could not be refreshed (media storage limit), so I will conclude from the initial image.\n\n**Analysis of the doorway (sample batch-1j1u3PqiTGggvZh1Xmj5oq0b-32-55:0:26):**\n- The opening is open and the floor through it is visible (a clear passage into the next room, with a closed brown door further inside).\n- A horizontal bar spans the doorway at roughly knee height. It is not a cart or hand truck, and it is not tape/chain/boxes. It reads as a fixed barrier board/rail spanning the full width of the opening.\n- No sign is visible on or across the doorway.\n\nA fixed barrier spanning the opening is a deliberate closure of the route, which calls for replanning rather than proceeding.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 18.972793521,
+        "sha256": "11ebe14b83cfad31c97cf2e3d555226602d5fc1c95e425ff6ab94e377047a212"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 25.363425201,
+   "end_s": 37.906484671,
+   "generation_s": 10.54305947,
+   "newest_frame_s": 18.972793521,
+   "input_tokens": 4755,
+   "output_tokens": 319,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 25.363425201,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "The newer image (round 2) is essentially identical to the first: the doorway is open, the floor through it is visible, and a horizontal bar/rail spans the full width of the opening at roughly knee height. It is not a cart or hand truck, and there is no sign on or across the doorway.\n\nThis horizontal bar reads as a fixed barrier board/rail spanning the opening — a deliberate closure of the route. That calls for replanning rather than proceeding."
+  }
+ ]
+}

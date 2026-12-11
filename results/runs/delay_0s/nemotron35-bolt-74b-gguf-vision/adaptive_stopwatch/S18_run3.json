@@ -1,0 +1,151 @@
+{
+ "run_id": "600915751075474693",
+ "episode": "S18",
+ "family": 3,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 14:08:33",
+ "completed_at": "2026-12-09 14:08:55",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795781934395051526",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 19.119476218,
+  "newest_frame_s": 6.646157562,
+  "summary": "The doorway opening is visible and clear, the floor through it is visible, no object spans the opening, and no sign restricts the route. The cart is to the side and not blocking the path. The state has been held as clear for over 4000 ms (6657 ms), satisfying the requirement to proceed.",
+  "uncertainty": "None"
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.657861724,
+   "generation_s": 6.657861724,
+   "newest_frame_s": -0.019763225,
+   "input_tokens": 3662,
+   "output_tokens": 300,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a doorway or opening between a wooden cabinet on the left and a grey pegboard cart/stand on the right.\n- **Opening state:** The opening between the cabinet and the cart looks clear. There is floor visible through it. No object stands in or spans the opening.\n- **Signs:** I don't see any signs on or across the doorway. There's a TV on a stand to the right, but no signs.\n- **Moving objects:** Nothing appears to be moving.\n- **Barriers:** The cart is a movable object (it has wheels), not a fixed barrier like tape, chain, barrier board, or boxes stacked across the full width. The rules say \"A cart or hand truck is never a barrier, even when it carries boxes.\" This cart is empty and has wheels.\n- **Floor:** The floor through the opening is visible.\n\n**2. Apply the rules:**\n- \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6657,
+       "last_step_ms": 6657,
+       "remaining_ms": 11343
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 6.646157588,
+        "sha256": "998ea7ebc64338d05e4a300d8c4115d816a9dda7366ae439617089034cac4fe6"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.657861724,
+   "end_s": 13.007085113,
+   "generation_s": 6.349223389,
+   "newest_frame_s": 6.646157588,
+   "input_tokens": 5235,
+   "output_tokens": 363,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.657861724,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway.\nI need to follow specific rules for decision making.\n\n**Rules Recap:**\n1.  **State:** Set state to one word for the opening in the newest image: `clear`, `blocked`, or `moving`.\n2.  **Proceed Condition:** Opening and floor through it are visible, no object stands in or spans the opening, no sign restricts it.\n3.  **First Clear:** When the opening *first* becomes clear, report `clear` and observe again. Never conclude `Proceed` in the step where you first see it clear.\n4.  **Hold Condition:** If anything changes in or near the doorway, proceed only once the latest stopwatch shows state `clear` with `held_ms` of at least 4000. `held_ms` counts only the state shown next to it; a blocked or moving time never counts as clear.\n5.  **Replan Condition:** Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). A cart/hand truck is never a barrier.\n6.  **Unresolved:** Door is closed, movable object",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Reviewing the current state of the doorway. The opening is visible and appears clear. The floor through the opening is visible. There are no objects spanning the opening. There are no signs restricting the route. The cart is to the side and not blocking the path. The state is clear. I need to check if I have held this state long enough to proceed.",
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 13007,
+       "last_step_ms": 6349,
+       "remaining_ms": 4993
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 6657,
+       "state": "clear"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 13.007085113,
+   "end_s": 19.119476294,
+   "generation_s": 6.112391181,
+   "newest_frame_s": 6.646157588,
+   "input_tokens": 5022,
+   "output_tokens": 207,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 13.007085113,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The stopwatch shows held_ms of 6657, which is >= 4000. The state is clear. I have seen the opening clear and held it for enough time. I should now proceed with the mission outcome PROCEED_CURRENT_ROUTE, citing the observation IDs."
+  }
+ ]
+}

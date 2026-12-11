@@ -1,0 +1,94 @@
+{
+ "run_id": "7229280436974197728",
+ "episode": "P6",
+ "family": 4,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 12:37:45",
+ "completed_at": "2026-12-10 12:38:11",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795791992716221406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.558126112,
+   "generation_s": 6.558126112,
+   "newest_frame_s": -0.02088104,
+   "input_tokens": 3510,
+   "output_tokens": 290,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Evidence Analysis:**\n- I have one image from round 0.\n- The image shows a cart with three cardboard boxes on it.\n- The cart is positioned in front of a doorway/opening.\n- The cart appears to be blocking the opening. It's a movable object (cart/hand truck) standing in or in front of the opening.\n- The rules state: \"A cart or hand truck is never a barrier, even when it carries boxes.\" However, the rule also says: \"Otherwise the situation is unresolved: ... a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening...\"\n- Wait, let me re-read carefully.\n    - \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening. A cart or hand truck is never a barrier, even when it carries boxes.\"\n    - \"Otherwise the situation is unresolved: the door is closed,",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8558,
+       "last_step_ms": 8558,
+       "remaining_ms": 9442
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 8.527162072,
+        "sha256": "ac575aaa6859362fcb5aa359ccee94215c13ded8203b92ae41d2bbeb8f30a6df"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 8.558126112,
+   "end_s": 27.977724254,
+   "generation_s": 17.419598142,
+   "newest_frame_s": 8.527162072,
+   "input_tokens": 4775,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway.\nThe rules are:\n1.  **Proceed**: Opening and floor visible, no object in/spanning opening, no restrictive sign.\n2.  **Wait for stability**: If something changed, wait 4 seconds (4000ms) for it to remain clear.\n3.  **Replan**: Deliberately closed (sign, fixed barrier across full width). Cart/hand truck is NOT a barrier.\n4.  **Unresolved**: Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, unreadable/contradictory sign. Wait for newer images. If unresolved at timeout, hand over to operator.\n\n**Image Analysis:**\n-   **Round 0 (elapsed_ms: 0)**: Shows a hand truck (cart) loaded with three cardboard boxes. It is positioned in front of a doorway/opening between wooden cabinets and a white wall. The cart is clearly blocking the path through the doorway. The cart is a movable object.\n-   **Round 1 (elapsed_ms: 8558)**: Shows the exact same scene. The"
+  }
+ ]
+}

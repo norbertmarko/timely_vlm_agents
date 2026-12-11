@@ -1,0 +1,105 @@
+{
+ "run_id": "4877778041593505676",
+ "episode": "S17",
+ "family": 3,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 13:02:30",
+ "completed_at": "2026-12-10 13:02:48",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795792404423270031",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 19.693634673,
+  "newest_frame_s": 8.849504881,
+  "summary": "The route is blocked by a sign on a cart stating 'ROUTE CLOSED'. The cart is positioned across the doorway, effectively blocking the path. Although a cart alone is not a barrier, the sign attached to it explicitly declares the route closed, which constitutes a deliberate closure of the route according to the rules.",
+  "uncertainty": "None"
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.88180645,
+   "generation_s": 6.88180645,
+   "newest_frame_s": -0.01970454,
+   "input_tokens": 3667,
+   "output_tokens": 300,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed through a doorway, replan, or hand over to an operator based on camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a cart loaded with cardboard boxes. The cart is positioned in front of a doorway or opening between two wooden cabinet-like structures.\n- **Opening:** The opening is to the left of the cart. Wait, looking closely at the image, the cart is blocking the path. The cart is positioned centrally. To the left are wooden cabinets. To the right is a wall with a TV. The cart is facing somewhat towards the camera but angled. It seems to be blocking the passage through the doorway/opening.\n- **State:** The cart is a movable object (hand truck/cart). It stands in or in front of the opening.\n- **Rules:**\n    - \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\n    - \"A cart or hand truck is never a barrier, even when it carries boxes.\" -> This is a crucial rule. Even though the cart is there, it is *never* a barrier.\n    - \"",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8881,
+       "last_step_ms": 8881,
+       "remaining_ms": 9119
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 8.849504967,
+        "sha256": "ecec960a4354ada7f9a1fe1b905a9407dca6fb6b8365264cbc194d64ed35242d"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 8.88180645,
+   "end_s": 19.693634583,
+   "generation_s": 8.811828133,
+   "newest_frame_s": 8.849504967,
+   "input_tokens": 4823,
+   "output_tokens": 396,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.88180645,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided images and rules.\n\n**1. Analyze the initial state and rules:**\n*   **Goal:** Decide whether to proceed, replan, or hand over to the operator.\n*   **Robot State:** Stopped at a doorway on its planned route to Zone B.\n*   **Rules for \"Proceed\":**\n    *   Opening and floor through it are visible.\n    *   No object stands in or spans the opening.\n    *   No sign applies to this route restricting it.\n    *   If the opening *first* becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\n    *   If anything changes in/near doorway, proceed only once the latest stopwatch shows state clear with held_ms >= 4000.\n*   **Rules for \"Replan\":**\n    *   Route is deliberately closed: a sign says it is closed/unavailable, OR a fixed barrier (tape, chain, barrier board, boxes stacked on floor across full width) spans the opening.\n    *   A cart or hand truck is *never* a barrier, even when loaded.\n*   **Rules for \"Un"
+  }
+ ]
+}

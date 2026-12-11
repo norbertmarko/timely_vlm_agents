@@ -1,0 +1,927 @@
+{
+ "run_id": "5356498481570199670",
+ "episode": "P5",
+ "family": 3,
+ "strategy": "adaptive_stopwatch",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 16:22:10",
+ "completed_at": "2026-12-09 16:22:28",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795790473686857002",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 11.968445398,
+  "newest_frame_s": 10.632252886,
+  "summary": "The route is deliberately closed by a sign on a cart that says \"ROUTE CLOSED\".",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.56494607,
+   "generation_s": 0.56494607,
+   "newest_frame_s": -0.022875442,
+   "input_tokens": 2731,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 564,
+       "last_step_ms": 564,
+       "remaining_ms": 17436
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 0.53122853,
+        "sha256": "c785f60a4abdd88ee49447f537a2e4cc7352985561548867bff8624a2cf1ae4c"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.56494607,
+   "end_s": 1.06362421,
+   "generation_s": 0.49867814,
+   "newest_frame_s": 0.53122853,
+   "input_tokens": 3792,
+   "output_tokens": 46,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.56494607,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The doorway is blocked by a cart with boxes. I need to wait for the cart to move or for the blockage to clear.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 1063,
+       "last_step_ms": 498,
+       "remaining_ms": 16937
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 564,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 1.06362421,
+   "end_s": 4.239918535,
+   "generation_s": 3.176294325,
+   "newest_frame_s": 0.53122853,
+   "input_tokens": 3927,
+   "output_tokens": 502,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 1.06362421,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over, based on the camera images.\nThe robot is stopped at a doorway.\nThe current state is \"blocked\" (from the last observation and reasoning step).\nThe blockage is a cart with boxes in the doorway, which constitutes a fixed barrier according to the rules (\"a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening\").\nThe rules state:\n1. \"With every step, set state to one word for the opening in the newest image: clear, blocked or moving.\" (Current state is blocked).\n2. \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\" (Not met, cart is there).\n3. \"If you have seen anything change in or near the doorway, proceed only once the latest stopwatch shows state clear with held_ms of at least 4000.\" (Not met, state is blocked).\n4. \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\" (Not met, the cart is a movable object, not a fixed barrier in the sense of tape/chain/board, but it is an obstruction).\n5. \"Otherwise the situation is unresolved: the door is closed, a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening, something in or near the doorway is still moving, the opening or its floor is hidden, or a sign is unreadable or contradicts another. You may wait for newer images.\" (This matches the situation: a movable object (cart) stands in front of the opening).\n\nSince the situation is unresolved because a movable object (cart) is in the way, I must wait for newer images to see if the object moves or if the state changes to clear. I have already performed one `reason_again` step. I should request another observation round to check for changes.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4239,
+       "last_step_ms": 3176,
+       "remaining_ms": 13761
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 564,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 4.230898512,
+        "sha256": "35394648d52efe6157f0e56ce86b2dbdcb393c40faf25c050d88f8c1394a9ef5"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.239918535,
+   "end_s": 4.697860723,
+   "generation_s": 0.457942188,
+   "newest_frame_s": 4.230898512,
+   "input_tokens": 4993,
+   "output_tokens": 40,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.239918535,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The cart is still in the doorway, blocking the route. I must wait for it to move.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4697,
+       "last_step_ms": 457,
+       "remaining_ms": 13303
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 4239,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.697860723,
+   "end_s": 5.016330821,
+   "generation_s": 0.318470098,
+   "newest_frame_s": 4.230898512,
+   "input_tokens": 5123,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.697860723,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5016,
+       "last_step_ms": 318,
+       "remaining_ms": 12984
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 4239,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 4.982303914,
+        "sha256": "aa2704a4cc22a60c63d4477de719a762feb03afde343bf293547a9de5fe3a03d"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.016330821,
+   "end_s": 5.495775915,
+   "generation_s": 0.479445094,
+   "newest_frame_s": 4.982303914,
+   "input_tokens": 6181,
+   "output_tokens": 40,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.016330821,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The cart is still in the doorway, blocking the route. I must wait for it to move.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5495,
+       "last_step_ms": 479,
+       "remaining_ms": 12505
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 5016,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.495775915,
+   "end_s": 5.838333291,
+   "generation_s": 0.342557376,
+   "newest_frame_s": 4.982303914,
+   "input_tokens": 6311,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.495775915,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5838,
+       "last_step_ms": 342,
+       "remaining_ms": 12162
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 5016,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 5.803570814,
+        "sha256": "4a53213270ecfe03de19212ffaed5ebb3c40482f4207aeda81451fd8bf1b324f"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 8,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.838333291,
+   "end_s": 6.348487249,
+   "generation_s": 0.510153958,
+   "newest_frame_s": 5.803570814,
+   "input_tokens": 7361,
+   "output_tokens": 40,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.838333291,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The cart is still in the doorway, blocking the route. I must wait for it to move.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6348,
+       "last_step_ms": 510,
+       "remaining_ms": 11652
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 5838,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 9,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.348487249,
+   "end_s": 6.693078842,
+   "generation_s": 0.344591593,
+   "newest_frame_s": 5.803570814,
+   "input_tokens": 7491,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.348487249,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6693,
+       "last_step_ms": 344,
+       "remaining_ms": 11307
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 5838,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 6.680314561,
+        "sha256": "e1c204e7f7744844b0ad34ce91c209e6bf30f613ddd18ee98b0c8da85ae72dc7"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 10,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.693078842,
+   "end_s": 7.243705742,
+   "generation_s": 0.5506269,
+   "newest_frame_s": 6.680314561,
+   "input_tokens": 8553,
+   "output_tokens": 40,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.693078842,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The cart is still in the doorway, blocking the route. I must wait for it to move.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 7243,
+       "last_step_ms": 550,
+       "remaining_ms": 10757
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 6693,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 11,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 7.243705742,
+   "end_s": 7.625536607,
+   "generation_s": 0.381830865,
+   "newest_frame_s": 6.680314561,
+   "input_tokens": 8683,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 7.243705742,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 7625,
+       "last_step_ms": 381,
+       "remaining_ms": 10375
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 6693,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 7.608171096,
+        "sha256": "918ca010ab84acd2b5f1d60c3d82ec7af7b2a48d23ef0a5a02dc9a455a1a89ef"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 12,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 7.625536607,
+   "end_s": 8.183083715,
+   "generation_s": 0.557547108,
+   "newest_frame_s": 7.608171096,
+   "input_tokens": 9745,
+   "output_tokens": 40,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 7.625536607,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The cart is still in the doorway, blocking the route. I must wait for it to move.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8183,
+       "last_step_ms": 557,
+       "remaining_ms": 9817
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 7625,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 13,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 8.183083715,
+   "end_s": 8.594493147,
+   "generation_s": 0.411409432,
+   "newest_frame_s": 7.608171096,
+   "input_tokens": 9874,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.183083715,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8594,
+       "last_step_ms": 411,
+       "remaining_ms": 9406
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 7625,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 8.574640732,
+        "sha256": "038351f409bc3dc9e8b64d7bea0bdb6eaf74366a258069af972ee751dca30d44"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 14,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 8.594493147,
+   "end_s": 9.182098408,
+   "generation_s": 0.587605261,
+   "newest_frame_s": 8.574640732,
+   "input_tokens": 10931,
+   "output_tokens": 40,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.594493147,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The cart is still in the doorway, blocking the route. I must wait for it to move.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9182,
+       "last_step_ms": 587,
+       "remaining_ms": 8818
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 8594,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 15,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 9.182098408,
+   "end_s": 9.595193863,
+   "generation_s": 0.413095455,
+   "newest_frame_s": 8.574640732,
+   "input_tokens": 11060,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.182098408,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9595,
+       "last_step_ms": 413,
+       "remaining_ms": 8405
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 8594,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 9.556798861,
+        "sha256": "93d4dc4ddc38a91407ec59081edb8049f5a8171e4bc2285759b6224242646e27"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 16,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 9.595193863,
+   "end_s": 10.198884448,
+   "generation_s": 0.603690585,
+   "newest_frame_s": 9.556798861,
+   "input_tokens": 12137,
+   "output_tokens": 40,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.595193863,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The cart is still in the doorway, blocking the route. I must wait for it to move.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 10198,
+       "last_step_ms": 603,
+       "remaining_ms": 7802
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 9595,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 17,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 10.198884448,
+   "end_s": 10.639781109,
+   "generation_s": 0.440896661,
+   "newest_frame_s": 9.556798861,
+   "input_tokens": 12267,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.198884448,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 10639,
+       "last_step_ms": 440,
+       "remaining_ms": 7361
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 9595,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 10.632252871,
+        "sha256": "6261bffc7c9bb931b240ad9c904520725d7fe2ef24990130be8e19209e9d48dc"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 18,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 10.639781109,
+   "end_s": 11.26568821,
+   "generation_s": 0.625907101,
+   "newest_frame_s": 10.632252871,
+   "input_tokens": 13333,
+   "output_tokens": 36,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.639781109,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "A sign on the cart says \"ROUTE CLOSED\". This is a deliberate closure.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 11265,
+       "last_step_ms": 625,
+       "remaining_ms": 6735
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 10639,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 19,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 11.26568821,
+   "end_s": 11.968445283,
+   "generation_s": 0.702757073,
+   "newest_frame_s": 10.632252871,
+   "input_tokens": 13460,
+   "output_tokens": 69,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 11.26568821,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null
+  }
+ ]
+}

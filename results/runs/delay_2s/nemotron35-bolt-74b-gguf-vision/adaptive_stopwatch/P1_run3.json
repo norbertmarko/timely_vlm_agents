@@ -1,0 +1,107 @@
+{
+ "run_id": "4275721688975291360",
+ "episode": "P1",
+ "family": 1,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 3,
+ "started_at": "2026-12-10 13:06:54",
+ "completed_at": "2026-12-10 13:07:14",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780271118605678",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 21.29999221,
+  "newest_frame_s": 9.56075381,
+  "summary": "The doorway is clear. The floor through the opening is visible. No object stands in or spans the opening. No sign restricts the route. The stopwatch shows state clear with held_ms of 0, which is less than the required 4000ms. I will request another observation to allow the hold time to accumulate before proceeding.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 9.587142229,
+   "generation_s": 7.587142229,
+   "newest_frame_s": -0.024303599,
+   "input_tokens": 3677,
+   "output_tokens": 343,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a doorway in the center. To the left are wooden cabinets. To the right is a white wall and a TV on a stand. Through the doorway, I can see another room with a wooden door and a table.\n- **State:** The opening appears clear. There are no objects standing in or spanning the opening. The floor through the opening is visible. There are no signs visible on or across the doorway that restrict the route.\n- **People:** No people are visible.\n- **Moving objects:** Nothing appears to be moving.\n- **Barriers:** No fixed barriers (tape, chain, barrier board, boxes stacked across full width). A cart/hand truck is visible on the far right, but it is not in the doorway or spanning it.\n\n**2. Apply the rules:**\n- **Proceed conditions:** Opening and floor visible? Yes. No object stands in or spans the opening? Yes. No sign restricts it? Yes.\n- **First time clear:** This is the first observation. The rule says: \"When the opening first becomes",
+   "text": "The opening is clear, the floor through it is visible, no object stands in or spans the opening, and no sign restricts the route. I will request the next observation to confirm the state remains clear before proceeding.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9587,
+       "last_step_ms": 9587,
+       "remaining_ms": 8413
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 9.560753907,
+        "sha256": "98a0eca1a574049c4f0156b808b5a875446caaa4852b69677a9a8fd673c45242"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 9.587142229,
+   "end_s": 21.299992094,
+   "generation_s": 9.712849865,
+   "newest_frame_s": 9.560753907,
+   "input_tokens": 4892,
+   "output_tokens": 457,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.587142229,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided images and rules.\n\n**1. Analyze the current state:**\n- **Initial Image (Round 0):** Shows a doorway. The opening is clear. The floor through it is visible. No object stands in or spans the opening. No sign is visible restricting the route. The state is \"clear\".\n- **Rule Check:**\n    - \"When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\" -> I reported clear in my previous turn (implicitly, by requesting observation).\n    - \"If you have seen anything change in or near the doorway, proceed only once the latest stopwatch shows state clear with held_ms of at least 4000.\" -> The stopwatch in Round 1 shows `held_ms: 0` and `state: clear`. This means the clear state just started or hasn't been held for 4000ms yet.\n    - \"Replan when the route is deliberately closed...\" -> No signs of closure.\n    - \"Otherwise the situation is unresolved...\" -> It's not unresolved, it's clear but needs the hold time.\n\n**2. Analyze",
+   "text": "The opening is clear, the floor through it is visible, no object stands in or spans the opening, and no sign restricts the route. The stopwatch shows state clear but held_ms is 0, which is less than the required 4000ms. I need to wait and observe again to let the hold time accumulate."
+  }
+ ]
+}

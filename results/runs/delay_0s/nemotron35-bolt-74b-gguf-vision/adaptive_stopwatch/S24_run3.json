@@ -1,0 +1,108 @@
+{
+ "run_id": "17779542271753251856",
+ "episode": "S24",
+ "family": 4,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 14:11:02",
+ "completed_at": "2026-12-09 14:11:17",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795794168042210991",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 13.465300305,
+  "newest_frame_s": 6.607414097,
+  "summary": "The doorway is open and clear. The floor through the opening is visible. No objects block the path. No signs restrict the route. The stopwatch confirms the state is clear.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.625520868,
+   "generation_s": 6.625520868,
+   "newest_frame_s": -0.024250773,
+   "input_tokens": 3670,
+   "output_tokens": 300,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a doorway. To the left are wooden cabinets. To the right is a white wall. The doorway itself appears to be an opening into another room or hallway.\n- **Opening state:** The opening looks clear. There are no objects standing in or spanning the opening. The floor through the opening is visible (it looks like the same grey flooring).\n- **Signs:** I don't see any signs on or across the doorway. There are no signs visible in the image that apply to this route.\n- **Moving objects:** I don't see any movement in this static image, but I need to check if there are newer images. The prompt says \"With every step, set state to one word for the opening in the newest image\". Since this is the first step, I need to evaluate the current image.\n- **State:** The opening is clear. The floor is visible. No objects block it. No signs restrict it.\n\n**2. Apply the rules:**\n- \"Proceed when the opening and the floor through it are visible, no object stands",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6625,
+       "last_step_ms": 6625,
+       "remaining_ms": 11375
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 6.607414046,
+        "sha256": "9fb01a90aec5a804772d2391ed872bd42af7687d29dd023743e9c7600b444bc0"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 6.625520868,
+   "end_s": 13.465300338,
+   "generation_s": 6.83977947,
+   "newest_frame_s": 6.607414046,
+   "input_tokens": 5245,
+   "output_tokens": 396,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.625520868,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway.\nI need to evaluate the state of the doorway based on the provided images.\n\n**Image 1 (Round 0):**\n- Shows a room with light wood cabinets on the left.\n- There is a doorway on the right side of the cabinets.\n- The doorway appears to be open.\n- Through the doorway, I can see a wall and floor in the next room/area.\n- The floor through the opening is visible.\n- There are no objects standing in or spanning the opening.\n- There are no signs visible on or across the doorway.\n- The state is \"clear\".\n\n**Image 2 (Round 1):**\n- This is a newer image.\n- It shows the same scene: cabinets on the left, doorway on the right.\n- The doorway is open.\n- The floor through the opening is visible.\n- No objects block the opening.\n- No signs restrict the route.\n- The stopwatch indicates state \"clear\" with held_ms: 0. Wait, the prompt says \"held_ms counts only the state shown next to it; a blocked or moving time never counts as clear.\"\n- The stopwatch says `{\"held",
+   "text": "The opening is clear and the floor through it is visible. No objects block the opening, and no signs restrict the route. The stopwatch confirms the state is clear.\n\nPROCEED_CURRENT_ROUTE"
+  }
+ ]
+}

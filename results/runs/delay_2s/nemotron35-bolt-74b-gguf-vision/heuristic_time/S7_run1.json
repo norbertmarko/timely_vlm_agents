@@ -1,0 +1,93 @@
+{
+ "run_id": "9403592485594317494",
+ "episode": "S7",
+ "family": 1,
+ "strategy": "heuristic_time",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 09:11:45",
+ "completed_at": "2026-12-10 09:12:02",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780373045529835",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 20.953521941,
+  "newest_frame_s": 10.177104149,
+  "summary": "The doorway is open and the floor through it is visible. Two cardboard boxes are present in the room beyond the doorway, but they are off to the side and do not stand in or span the opening itself. There are no signs restricting the route, and no fixed barriers (tape, chain, barrier board, or stacked boxes across full width) block the path. The boxes are movable objects but are not obstructing the doorway.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.210608137,
+   "generation_s": 6.210608137,
+   "newest_frame_s": -0.018775906,
+   "input_tokens": 2937,
+   "output_tokens": 293,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n- **Setting:** An indoor room with light grey flooring and light wooden cabinets on the left.\n- **Doorway:** There is a doorway in the center background leading to another room.\n- **Objects in/near doorway:**\n    - Two cardboard boxes are sitting on the floor just inside the doorway, slightly to the left of the center of the opening.\n    - There is a cart or hand truck on the right side of the image, near the wall. It looks like a TV stand or equipment cart.\n- **Signs:** I don't see any signs on or across the doorway.\n- **Visibility:** The opening and the floor through it are visible. The floor beyond the boxes is visible.\n\n**2. Apply the Rules:**\n- **Proceed:** Requires opening and floor visible, no object standing in or spanning the opening, no restricting sign.\n    - The opening is visible.\n    - The floor is visible.\n    - However, there are objects (cardboard boxes) standing *in* the opening. They are not spanning the *full* width, but they are \"in or spans the opening\". The rule",
+   "text": "Proceed",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.177104229,
+        "sha256": "57b56ff51cfd2e0501beaf130e355542fa65dd3e3a8d7d6b25c42ff8ecac06ed"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 10.210608137,
+   "end_s": 20.953521886,
+   "generation_s": 8.742913749,
+   "newest_frame_s": 10.177104229,
+   "input_tokens": 4647,
+   "output_tokens": 404,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.210608137,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the provided camera images.\n\n**1. Analyze the images:**\n*   **Image 1 (Round 0):** Shows a hallway. On the left are wooden cabinets. In the center/background, there is a doorway leading to another room. Inside that room, there are two cardboard boxes sitting on the floor. To the right, there is a white wall and a TV on a stand. The floor is a light grey speckled material.\n*   **Image 2 (Round 1):** This is almost identical to Image 1. It shows the same scene: wooden cabinets on the left, a doorway in the center leading to a room with two cardboard boxes on the floor, and a white wall/TV on the right.\n\n**2. Evaluate against the decision rules:**\n*   **Goal:** Decide whether to PROCEED_CURRENT_ROUTE, REPLAN_ROUTE, or OPERATOR.\n*   **Condition for PROCEED:** Opening and floor through it are visible, no object stands in or spans the opening, no sign restricting it.\n*   **Condition for REPLAN:** Route is deliberately closed (sign says closed, or fixed barrier spans full width)."
+  }
+ ]
+}

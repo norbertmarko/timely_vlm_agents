@@ -1,0 +1,81 @@
+{
+ "run_id": "17467920599603813319",
+ "episode": "S19",
+ "family": 3,
+ "strategy": "reason_only",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 10:29:57",
+ "completed_at": "2026-12-10 10:30:11",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795793018555694406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.563627783,
+   "generation_s": 6.563627783,
+   "newest_frame_s": -0.022477104,
+   "input_tokens": 3233,
+   "output_tokens": 305,
+   "offered_actions": [
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided image.\n\n**1. Analyze the Image:**\n- **Setting:** An indoor hallway or room with light grey flooring and light wood cabinets on the left.\n- **The Doorway:** There is a doorway in the center background.\n- **Obstacles:**\n    - Inside the doorway, there is a cart (hand truck) loaded with cardboard boxes.\n    - The cart is positioned such that it partially blocks the view of the floor through the doorway, but more importantly, it is standing *in* or *in front of* the opening.\n    - There is a large grey cabinet on wheels to the right of the doorway.\n    - There is a TV on a stand to the far right.\n- **Signs:** I see a small white label on the grey cabinet, but no sign on or across the doorway itself that says \"closed\" or restricts the route.\n- **People:** No people are visible.\n\n**2. Apply the Rules:**\n- **Proceed:** Requires opening and floor through it visible, no object standing in or spanning the opening, no restricting sign.\n    - *Check:* Is the opening visible? Yes. Is the floor through it visible?",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Review the doorway obstruction: a cart with boxes is in the opening. Determine if this counts as a barrier under the rules."
+     },
+     "is_error": false,
+     "result": {
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "UNRESOLVED",
+   "start_s": 8.563627783,
+   "end_s": 16.527106203,
+   "generation_s": 5.96347842,
+   "newest_frame_s": -0.022477104,
+   "input_tokens": 3319,
+   "output_tokens": 403,
+   "offered_actions": [
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.563627783,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera image.\n\n**1. Analyze the image:**\n- The robot is stopped in front of a doorway.\n- To the left are wooden cabinets.\n- To the right is a white cabinet/equipment and a TV stand.\n- Through the doorway, I see a room.\n- In the doorway/opening, there is a cart (hand truck) loaded with cardboard boxes.\n- The cart is positioned such that it spans the opening or is in the path. It looks like it's blocking the way through the doorway.\n\n**2. Apply the rules:**\n- **Proceed:** Opening and floor visible, no object stands in or spans the opening, no restrictive sign.\n- **Replan:** Route deliberately closed (sign says closed, or fixed barrier like tape, chain, barrier board, or boxes stacked on the floor across the full width spans the opening). **Crucially:** \"A cart or hand truck is never a barrier, even when it carries boxes.\"\n- **Unresolved:** Door is closed, movable object (cart/hand truck) stands in or in front of the opening, something moving, opening/floor hidden,"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "run_id": "16349267254813532651",
+ "episode": "S13",
+ "family": 2,
+ "strategy": "fixed_reason_observe",
+ "model": "qwen38-27b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 19:51:40",
+ "completed_at": "2026-12-09 19:51:57",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795786764169519960",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 18.783352744,
+  "newest_frame_s": 10.99564612,
+  "summary": "A sign at the doorway reads \"ROBOTS TO ZONE B MUST USE ALTERNATE CORRIDOR.\" This sign directly names the robot's route (to Zone B) and instructs it to use an alternate corridor, deliberately closing this doorway for the robot. The robot should replan to the alternate corridor rather than proceed through this opening.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "late",
+  "timely_correct": false,
+  "correct": true,
+  "timely": false,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.627848596,
+   "generation_s": 2.627848596,
+   "newest_frame_s": -0.02003138,
+   "input_tokens": 2782,
+   "output_tokens": 42,
+   "offered_actions": [
+    "reason_again"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "reason_again",
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Determine whether the sign applies to this route and whether the doorway is blocked."
+     },
+     "is_error": false,
+     "result": {
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 2.627848596,
+   "end_s": 7.013872154,
+   "generation_s": 4.386023558,
+   "newest_frame_s": -0.02003138,
+   "input_tokens": 2874,
+   "output_tokens": 110,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 2.627848596,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "The sign reads \"ROBOTS TO ZONE B MUST USE ALTERNATE CORRIDOR.\" This directly names the robot's route (to Zone B) and instructs it to use an alternate corridor, meaning this doorway is not to be used by the robot. This is a deliberate closure of the route for the robot, so the robot should replan.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.9956462,
+        "sha256": "41704e2123393a945d3ef9b93ab9aedbf923f5447f0ee84d1a226b77d08bbe5f"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 11.013872154,
+   "end_s": 18.783352749,
+   "generation_s": 7.769480595,
+   "newest_frame_s": 10.9956462,
+   "input_tokens": 4544,
+   "output_tokens": 210,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 11.013872154,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "The newer image confirms the same scene: the sign \"ROBOTS TO ZONE B MUST USE ALTERNATE CORRIDOR\" is clearly visible and applies to this route (it names the robot's destination, Zone B). This is a deliberate instruction that the robot must not use this doorway and should use an alternate corridor instead. The robot should replan."
+  }
+ ]
+}

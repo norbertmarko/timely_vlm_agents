@@ -1,0 +1,94 @@
+{
+ "run_id": "233344332850825887",
+ "episode": "S21",
+ "family": 4,
+ "strategy": "adaptive",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 16:08:07",
+ "completed_at": "2026-12-09 16:08:11",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785578984721528",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 3.467789448,
+  "newest_frame_s": -0.015355,
+  "summary": "The route is deliberately closed as indicated by a sign reading \"ROUTE CLOSED\" on a utility cart located near the doorway.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.604818309,
+   "generation_s": 0.604818309,
+   "newest_frame_s": -0.015354885,
+   "input_tokens": 2600,
+   "output_tokens": 47,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Analyze the image to determine if the doorway is clear, if there are any signs restricting the route, and if any dynamic changes require a 4-second wait."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 604,
+       "last_step_ms": 604,
+       "remaining_ms": 17396
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 0.604818309,
+   "end_s": 3.467789484,
+   "generation_s": 2.862971175,
+   "newest_frame_s": -0.015354885,
+   "input_tokens": 2720,
+   "output_tokens": 464,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.604818309,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or ask for operator help at a doorway based on the provided image.\n\n**Analysis of the initial evidence (camera_color_image_raw_compressed):**\n1.  **Opening/Floor Visibility:** The doorway is visible, and the floor through it appears clear.\n2.  **Obstacles:** There is a white utility cart to the right of the doorway. This cart has a sign on it that reads \"ROUTE CLOSED\".\n3.  **Signs:** There is a sign on the utility cart that explicitly states \"ROUTE CLOSED\".\n4.  **Dynamic Changes:** No movement is apparent in the static image.\n\n**Applying the rules:**\n*   **Proceed:** Requires the opening and floor to be visible, no object in/spanning the opening, and no restricting sign. (Fails due to the sign).\n*   **Replan:** Replan when the route is deliberately closed: \"a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier... spans the opening.\"\n    *   The sign \"ROUTE CLOSED\" is on a utility cart, which is near the doorway. The rule states: \"A sign applies when it is on or across the doorway, or its text names the robot route or robots.\" The sign clearly names the route (\"ROUTE CLOSED\").\n    *   The cart itself is not explicitly listed as a barrier that causes replanning unless it spans the opening, but the sign is the definitive factor here.\n*   **Unresolved:** If none of the above, it's unresolved.\n\n**Conclusion:** The sign \"ROUTE CLOSED\" on the utility cart applies to the route, meaning the route is deliberately closed. Therefore, the robot should replan.\n\n**Action:** Submit `REPLAN_ROUTE`."
+  }
+ ]
+}

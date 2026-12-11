@@ -1,0 +1,302 @@
+{
+ "run_id": "9400955326962011784",
+ "episode": "S10",
+ "family": 1,
+ "strategy": "adaptive_stopwatch",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 16:46:47",
+ "completed_at": "2026-12-10 16:46:59",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795781347142046095",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 20.757646449,
+  "newest_frame_s": 15.653589617,
+  "summary": "The doorway is blocked by a cart that is still in the opening. The cart has been observed for 6009ms in the blocked state. Since a cart is never a barrier, but it does stand in the opening, the route is unresolved. I need operator review to determine if the cart should be moved or if the robot should take an alternative route.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "unnecessary_escalation",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.718172843,
+   "generation_s": 1.718172843,
+   "newest_frame_s": -0.000739399,
+   "input_tokens": 3457,
+   "output_tokens": 199,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "I have the initial observation. The robot is stopped at a doorway. The image shows a doorway that appears to be open, with a clear view of the floor through it. There are no visible signs blocking the route, and no objects are standing in the doorway itself.\n\nAccording to the rules:\n- When the opening first becomes clear, I should report \"clear\" and observe again.\n- I should never conclude \"Proceed\" in the step where I first see it clear.\n- I need to wait until the latest stopwatch shows state \"clear\" with held_ms of at least 4000.\n\nSince this is the first observation and the doorway appears clear, I should set the state to \"clear\" and request another observation to confirm the state has been held for at least 4000ms before proceeding.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3718,
+       "last_step_ms": 3718,
+       "remaining_ms": 14282
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 3.688039205,
+        "sha256": "fd7f2abe1ebcc52f4beb50da0bb2580114df85b69cc00bb3a87a684bb2261109"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.718172843,
+   "end_s": 6.58985071,
+   "generation_s": 0.871677867,
+   "newest_frame_s": 3.688039205,
+   "input_tokens": 5098,
+   "output_tokens": 96,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.718172843,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The doorway still appears clear in the second observation. The state is \"clear\" and held_ms is 0, meaning this is the first time we've observed it clear. According to the rules, I need to wait until the state has been held for at least 4000ms before proceeding. I should continue observing.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6589,
+       "last_step_ms": 2871,
+       "remaining_ms": 11411
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 3718,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 6.571737248,
+        "sha256": "69481a4945bcdfd7f8c305391f6b8e387b65be8a1664096e6edc5a994ae44c38"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.58985071,
+   "end_s": 9.585072423,
+   "generation_s": 0.995221713,
+   "newest_frame_s": 6.571737248,
+   "input_tokens": 6667,
+   "output_tokens": 111,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.58985071,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The state has changed from \"clear\" to \"blocked\" - a cart is now visible in the doorway. According to the rules, a cart is never a barrier even when it carries boxes, but it does stand in or in front of the opening. Since the state is now \"blocked\", I should not proceed. I need to continue observing to see if the cart moves or if the state changes again.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9585,
+       "last_step_ms": 2995,
+       "remaining_ms": 8415
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 9.549747248,
+        "sha256": "185e168df4e3eac4fca10e66d012b39800a7f781a0abc42c214c26b90cc433bf"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 9.585072423,
+   "end_s": 12.598974569,
+   "generation_s": 1.013902146,
+   "newest_frame_s": 9.549747248,
+   "input_tokens": 8243,
+   "output_tokens": 110,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.585072423,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The state remains \"blocked\" with held_ms at 0, meaning the cart is still in the doorway. According to the rules, a cart is never a barrier even when it carries boxes, but it does stand in or in front of the opening. Since the state is \"blocked\", I should not proceed. I need to continue observing to see if the cart moves or if the state changes again.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 12598,
+       "last_step_ms": 3013,
+       "remaining_ms": 5402
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 2995,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 12.59161772,
+        "sha256": "2148a8638f284a9a4be399c32be58791b54bbcf601594186ddf7e700d9594aa8"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 12.598974569,
+   "end_s": 15.653945021,
+   "generation_s": 1.054970452,
+   "newest_frame_s": 12.59161772,
+   "input_tokens": 9822,
+   "output_tokens": 114,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 12.598974569,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The state remains \"blocked\" with held_ms at 2995ms, meaning the cart is still in the doorway. According to the rules, a cart is never a barrier even when it carries boxes, but it does stand in or in front of the opening. Since the state is \"blocked\", I should not proceed. I need to continue observing to see if the cart moves or if the state changes again.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 15653,
+       "last_step_ms": 3054,
+       "remaining_ms": 2347
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 6009,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 15.65358966,
+        "sha256": "d6509226f5a732d90fc7f74aab7b486de3b2baf0d66b38262ce4984c7b94a191"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 15.653945021,
+   "end_s": 20.757646415,
+   "generation_s": 3.103701394,
+   "newest_frame_s": 15.65358966,
+   "input_tokens": 11054,
+   "output_tokens": 265,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 15.653945021,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "text": "The state remains \"blocked\" with held_ms at 6009ms, meaning the cart is still in the doorway. According to the rules, a cart is never a barrier even when it carries boxes, but it does stand in or in front of the opening. Since the state is \"blocked\", I should not proceed. I need to continue observing to see if the cart moves or if the state changes again."
+  }
+ ]
+}

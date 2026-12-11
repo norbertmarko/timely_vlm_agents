@@ -1,0 +1,135 @@
+{
+ "run_id": "2552915685088887058",
+ "episode": "P2",
+ "family": 1,
+ "strategy": "fixed_reobserve",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 10:32:34",
+ "completed_at": "2026-12-10 10:33:00",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780161579136155",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 36.625023845,
+  "newest_frame_s": 18.977395045,
+  "summary": "The robot should replan because a sign attached to a cart in the doorway explicitly states \"ROUTE CLOSED\". According to the rules, a sign that applies to the route and says it is closed requires the robot to replan. Although a cart is never a barrier itself, the sign attached to it constitutes a deliberate closure of the route.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 9.881678896,
+   "generation_s": 7.881678896,
+   "newest_frame_s": -0.031508707,
+   "input_tokens": 2907,
+   "output_tokens": 411,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided image and rules.\n\n**1. Analyze the Image:**\n- The image shows a hallway or room with light grey flooring.\n- On the left, there are wooden cabinets.\n- In the center/background, there is a doorway leading to another room.\n- Inside the doorway, there is a white cart on wheels.\n- Attached to the cart is a sign that says \"ROUTE CLOSED\".\n- The cart is positioned in front of the doorway, partially obscuring the view into the next room, but the doorway itself is visible behind/around the cart.\n- The cart is a movable object (it has wheels).\n\n**2. Apply the Rules:**\n- **Proceed:** Requires opening and floor visible, no object standing in/spanning the opening, no restricting sign.\n- **Replan:** Requires route deliberately closed (sign says closed/unavailable) OR fixed barrier spanning full width. A cart/hand truck is *never* a barrier, even with boxes.\n- **Unresolved:** Door closed, movable object (cart/hand truck) stands in or in front of opening, something moving, opening/floor hidden, sign unreadable/contrad",
+   "text": "The robot should **replan**.\n\n**Reasoning:**\n- The image shows a doorway with a sign attached to a cart standing in front of it.\n- The sign explicitly reads \"**ROUTE CLOSED**\".\n- According to the rules, a sign that applies to the route and says it is closed or unavailable requires the robot to **replan**.\n- Although the rules state a cart is never a barrier, the sign attached to it constitutes a deliberate closure of the route.\n\n**Action:** `submit_mission_outcome` with the decision to replan.</think>submit_mission_outcome",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 13.368937168,
+        "sha256": "1d5e7da050ea368f8a2cfe3fb4e3f0f2ec56a46893fa67b954c6938700597669"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 13.381678896,
+   "end_s": 21.135894835,
+   "generation_s": 5.754215939,
+   "newest_frame_s": 13.368937168,
+   "input_tokens": 4541,
+   "output_tokens": 297,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 13.381678896,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided images and rules.\n\n**1. Analyze the input:**\n- **Goal:** Decide whether to proceed, replan, or hand over to the operator.\n- **Context:** A legged robot is stopped at a doorway on its route to Zone B.\n- **Rules:**\n    - **Proceed:** Opening and floor visible, no object spanning the opening, no restricting sign.\n    - **Replan:** Route deliberately closed (sign says closed/unavailable) OR fixed barrier spans opening. (Cart/hand truck is never a barrier).\n    - **Unresolved:** Door closed, movable object (cart/hand truck) in/front of opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at time limit, hand over.\n- **Evidence:**\n    - Initial round (round 0): Shows a doorway. Inside/through the doorway, there is a cart with a sign \"ROUTE CLOSED\". The cart is on wheels. The sign is attached to the cart.\n    - Second round (round 1): Same image essentially, confirming the \"ROUTE CLOSED\" sign",
+   "text": "submit_mission_outcome",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 18.977394996,
+        "sha256": "a53968c808c9b152efca284a7908945a2952014cc59ca851579a7f3eadc6974b"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 24.635894835,
+   "end_s": 36.625023719,
+   "generation_s": 9.989128884,
+   "newest_frame_s": 18.977394996,
+   "input_tokens": 6265,
+   "output_tokens": 393,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 24.635894835,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the provided images and rules.\n\n**1. Analyze the input:**\n- **Goal:** Decide whether to proceed, replan, or hand over to the operator.\n- **Context:** A legged robot is stopped at a doorway on its route to Zone B.\n- **Rules:**\n    - **Proceed:** Opening and floor visible, no object spanning the opening, no restrictive sign.\n    - **Replan:** Route deliberately closed (sign says closed/unavailable) OR fixed barrier spans the opening. A cart/hand truck is *never* a barrier, even with boxes.\n    - **Unresolved:** Door closed, movable object (cart/hand truck) in/front of opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at time limit, hand over.\n    - **Sign applies:** On/across doorway OR text names route/robots. Sign on cabinets/another door applies to that.\n    - **People:** Do not block route.\n\n**2. Analyze the evidence (Images):**\n- **Image 1 (Round 0):** Shows a doorway. Inside the doorway, there",
+   "text": "submit_mission_outcome"
+  }
+ ]
+}

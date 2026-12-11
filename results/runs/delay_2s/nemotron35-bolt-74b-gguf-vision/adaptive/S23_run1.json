@@ -1,0 +1,101 @@
+{
+ "run_id": "11676371741091442657",
+ "episode": "S23",
+ "family": 4,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 12:20:31",
+ "completed_at": "2026-12-10 12:20:48",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791616519472690",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 19.070720462,
+  "newest_frame_s": 10.040529358,
+  "summary": "The robot is stopped in front of a closed wooden door. The opening and floor through the doorway are not visible because the door is closed. No sign, barrier, or movable object is visible in the images. The situation remains unresolved because the door is closed and the route through it cannot be confirmed. I have observed two images (elapsed_ms=0 and elapsed_ms=10048) both showing the same closed door. Since the door remains closed and the opening is not visible, I cannot determine if the route is clear. I need to hand over to the operator for review.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "late",
+  "timely_correct": false,
+  "correct": true,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 10.048917455,
+   "generation_s": 8.048917455,
+   "newest_frame_s": -0.009210857,
+   "input_tokens": 3494,
+   "output_tokens": 383,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed through a doorway, replan, or hand over to an operator based on camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a hallway or room.\n- **Left side:** Wooden cabinets with handles.\n- **Center/Back:** A closed wooden door. It looks like a standard interior door. It is closed.\n- **Right side:** A white wall, a TV on a stand, and some equipment (maybe a cart or hand truck with boxes on it).\n- **Floor:** Grey, smooth flooring.\n- **Doorway:** The robot is stopped \"in front of the doorway on its planned route\". Looking at the image, there is a closed wooden door in the center. Is this the doorway? The prompt says \"stopped in front of the doorway\". The image shows a closed door. Wait, let me look closer. The door is closed. The prompt says \"Proceed when the opening and the floor through it are visible...\". If the door is closed, the opening is not visible.\n- **Replan condition:** \"a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the",
+   "text": "The initial image shows a closed wooden door in the center of the frame. The robot is stopped in front of this doorway. Since the door is closed, the opening and the floor through it are not visible. This falls under the \"unresolved\" category where the door is closed. I need to wait for newer images to see if the door opens or if there is any change.\n\nLet me request the next observation round to see if the situation changes.</think>",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 10048,
+       "last_step_ms": 10048,
+       "remaining_ms": 7952
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.040529379,
+        "sha256": "5cf89bace0e73a77a99d4c3bd85df363904dc9a3fc79b0459539f6dce43a4e68"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 10.048917455,
+   "end_s": 19.070720511,
+   "generation_s": 7.021803056,
+   "newest_frame_s": 10.040529379,
+   "input_tokens": 4869,
+   "output_tokens": 263,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.048917455,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The second image (elapsed_ms=10048) still shows the same closed wooden door. The door remains closed, so the opening and floor through it are still not visible. The situation is still \"unresolved\" because the door is closed. I need to continue waiting for newer images to see if the door opens or if there is any change.\n\nLet me request another observation round."
+  }
+ ]
+}

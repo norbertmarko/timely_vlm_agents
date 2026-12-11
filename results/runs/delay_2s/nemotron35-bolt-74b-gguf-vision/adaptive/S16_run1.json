@@ -1,0 +1,94 @@
+{
+ "run_id": "6640016564396103326",
+ "episode": "S16",
+ "family": 3,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 12:17:52",
+ "completed_at": "2026-12-10 12:18:19",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795781441294058164",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.86219131,
+   "generation_s": 6.86219131,
+   "newest_frame_s": -0.02882698,
+   "input_tokens": 3491,
+   "output_tokens": 290,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The robot is stopped at a doorway. I need to examine the camera images to decide whether to proceed, replan, or hand over to the operator.\n\nFrom the initial image (round 0), I can see:\n- A wooden door that appears closed\n- The floor is visible\n- No objects blocking the doorway\n- No signs visible that restrict the route\n- The door is closed, which according to the rules means \"the door is closed\" falls under \"unresolved\" unless there's a sign saying it's closed.\n\nWait, let me re-read the rules:\n- \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\"\n- \"Otherwise the situation is unresolved: the door is closed, a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening, something in or near the doorway is still moving, the opening or its floor is hidden, or a sign is unreadable or contradicts another.\"\n\nSo if the door is closed and there's no sign saying it's",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8862,
+       "last_step_ms": 8862,
+       "remaining_ms": 9138
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 8.861791617,
+        "sha256": "3d6d9f42e969f3c3748e0eba1cbea0b02227caaba6075ead9a19d27a6dc45f9c"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 8.86219131,
+   "end_s": 28.971092906,
+   "generation_s": 18.108901596,
+   "newest_frame_s": 8.861791617,
+   "input_tokens": 4768,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway.\nI need to check the rules:\n1.  **Proceed**: Opening and floor visible, no object blocking, no restrictive sign.\n2.  **Wait/Proceed after 4s**: If something changed, wait until clear for 4s.\n3.  **Replan**: Deliberately closed (sign, fixed barrier).\n4.  **Unresolved**: Door closed, movable object blocking, moving object, hidden opening/floor, unreadable/contradictory sign. Wait for newer images. If unresolved at timeout, hand over to operator.\n\n**Image Analysis:**\n-   **Round 0 (elapsed_ms: 0):** Shows a hallway. On the left are wooden cabinets. On the right is a wall with a TV on a stand. In the center/background, there is a wooden door. The door is closed. The floor is visible and clear. There are no signs visible on the door itself. The door is a solid wooden panel door.\n-   **Round 1 (elapsed_ms: 8862):** Shows the same scene. The door is still closed. The"
+  }
+ ]
+}

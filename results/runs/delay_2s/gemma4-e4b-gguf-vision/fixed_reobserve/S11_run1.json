@@ -1,0 +1,130 @@
+{
+ "run_id": "6784152583926202924",
+ "episode": "S11",
+ "family": 2,
+ "strategy": "fixed_reobserve",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 14:32:54",
+ "completed_at": "2026-12-10 14:33:00",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785202288249344",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 16.36588544,
+  "newest_frame_s": 13.36655104,
+  "summary": "The doorway is open, the floor through it is visible, and there are no objects or signs restricting passage.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.410070951,
+   "generation_s": 0.410070951,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 2167,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 5.877038596,
+        "sha256": "01092e56f4007f8519a190fd46cdcf6e5b2b871dcaaa420f525f4953478c2820"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.910070951,
+   "end_s": 9.883841993,
+   "generation_s": 1.973771042,
+   "newest_frame_s": 5.877038596,
+   "input_tokens": 3180,
+   "output_tokens": 286,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 5.910070951,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the camera images.\nThe robot is stopped at a doorway on its planned route to Zone B.\n\n**Decision Criteria:**\n1.  **Proceed:** Opening and floor through it are visible, no object stands in or spans the opening, and no sign restricts it.\n2.  **Replan:** Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans the opening).\n3.  **Unresolved (Wait/Hand over):** Door is closed, movable object stands in/front of opening, something is moving, opening/floor is hidden, or sign is unreadable/contradictory.\n\n**Analysis of the current image (from round:1):**\n*   The doorway is visible.\n*   The floor through the doorway is visible.\n*   There are no visible objects (like carts or boxes) standing in or spanning the opening.\n*   There are no visible signs restricting the route that apply to the robot.\n*   The doorway appears to be open, leading into another area.\n\nBased on the criteria, the conditions for \"Proceed\" are met.\n\nTherefore, the robot should proceed.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 13.36655114,
+        "sha256": "e586f9ad4cba6a71333cdfd028263a270d964bc3df2204ced1d453b4adde1f7d"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 13.383841993,
+   "end_s": 16.365885546,
+   "generation_s": 0.982043553,
+   "newest_frame_s": 13.36655114,
+   "input_tokens": 4307,
+   "output_tokens": 76,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 13.383841993,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null
+  }
+ ]
+}

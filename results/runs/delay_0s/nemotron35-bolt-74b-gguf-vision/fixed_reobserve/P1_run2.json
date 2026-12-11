@@ -1,0 +1,87 @@
+{
+ "run_id": "8112173492812476177",
+ "episode": "P1",
+ "family": 1,
+ "strategy": "fixed_reobserve",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 2,
+ "started_at": "2026-12-09 11:37:17",
+ "completed_at": "2026-12-09 11:37:43",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795780271118605678",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.112972246,
+   "generation_s": 8.112972246,
+   "newest_frame_s": -0.024303599,
+   "input_tokens": 2907,
+   "output_tokens": 444,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n*   **Scene:** An indoor hallway or room.\n*   **Left side:** A large wooden cabinet or wardrobe with handles.\n*   **Center/Background:** A doorway leading into another room. The doorway is open.\n*   **Through the doorway:** I can see a wooden door further back, a white wall, and what looks like a small table or cart against the wall.\n*   **Right side:** A white wall with a light switch and a TV on a stand.\n*   **Floor:** Grey, speckled flooring.\n*   **Opening:** The doorway in the center is clearly visible. The floor through it is visible.\n*   **Obstructions:** There are no objects standing in or spanning the opening. The doorway is open.\n*   **Signs:** I see a light switch on the right wall, but no signs on or across the doorway. There are no signs restricting the route.\n*   **Movement:** The image is static. No visible movement.\n*   **Door status:** The doorway the robot is facing is open.\n\n**2. Apply Decision Rules:**\n*   **Pro",
+   "text": "Proceed\n\n**Reasoning:**\nThe camera image shows an open doorway. The opening and the floor through it are clearly visible. There are no objects standing in or spanning the opening (the doorway is clear). There are no signs on or across the doorway that restrict the route. Therefore, the conditions for proceeding are met.\n\n**Evidence:**\nThe initial round (observation ID: `camera_color_image_raw_compressed`, sample ID: `batch-GuJ5CgC5FEfBUwHrRjtP78Rh-3-24:0:26`) shows an open doorway with a clear path through it, no barriers, and no restrictive signs.\n\n**Action:**\nsubmit_mission_outcome with outcome `proceed`.</think>",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 11.581625828,
+        "sha256": "c42af85f242e4bad0f2a06763d8fbf5f5b6f04df70cebb372a118d5cd9dde815"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 11.612972246,
+   "end_s": 27.220850484,
+   "generation_s": 15.607878238,
+   "newest_frame_s": 11.581625828,
+   "input_tokens": 4557,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is at a doorway on its route to Zone B.\nI need to check the conditions for \"Proceed\", \"Replan\", or \"Unresolved/Hand over\".\n\n**Conditions for Proceed:**\n1. Opening and floor through it are visible.\n2. No object stands in or spans the opening.\n3. No sign that applies to this route restricts it.\n\n**Conditions for Replan:**\n1. Route is deliberately closed (sign says closed/unavailable OR fixed barrier spans full width).\n   - Note: A cart or hand truck is never a barrier.\n\n**Conditions for Unresolved (Wait or Hand over):**\n1. Door is closed.\n2. Movable object (cart/hand truck) stands in or in front of opening.\n3. Something is moving.\n4. Opening or floor is hidden.\n5. Sign is unreadable or contradicts another.\n\n**Analysis of Image 1 (Round 0):**\n- The image shows a hallway.\n- On the left, there are wooden cabinets.\n- In the center/background, there is an open doorway leading to another room.\n- The floor is visible and clear.\n- There are no objects"
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "run_id": "12475133683581471337",
+ "episode": "S15",
+ "family": 2,
+ "strategy": "adaptive_stopwatch",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 16:55:46",
+ "completed_at": "2026-12-10 16:55:50",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795787452090714331",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 6.732837157,
+  "newest_frame_s": 3.430115365,
+  "summary": "The doorway appears clear in the initial observation, but the instructions require waiting for a second observation before concluding \"Proceed\". Storage limit reached, preventing acquisition of additional evidence. Operator review needed to confirm the state of the doorway.",
+  "uncertainty": "Storage limit reached, preventing acquisition of additional evidence to confirm doorway state."
+ },
+ "score": {
+  "class": "unnecessary_escalation",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.451906669,
+   "generation_s": 1.451906669,
+   "newest_frame_s": -0.026202103,
+   "input_tokens": 3481,
+   "output_tokens": 181,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The robot has stopped at a doorway on its route to Zone B. The camera image shows a \"CLOSED\" sign on a cabinet to the left, but the doorway itself appears open and clear. There is a cart on wheels to the right, but it does not appear to be blocking the doorway.\n\nHowever, the instructions state that I should not conclude \"Proceed\" in the step where I first see the opening clear. Since this is the initial observation and I have only seen the opening once, I must request new observations to confirm the state of the doorway.\n\nI will request a new observation round to see if the state of the doorway has changed.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": true,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3451,
+       "last_step_ms": 3451,
+       "remaining_ms": 14549
+      },
+      "error": "Assessment media storage reached 1 GiB. Delete finished history before collecting more images.",
+      "ok": false,
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 3.451906669,
+   "end_s": 6.732837066,
+   "generation_s": 1.280930397,
+   "newest_frame_s": 3.430115309,
+   "input_tokens": 3753,
+   "output_tokens": 212,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.451906669,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "I have reached the storage limit and cannot collect more images. The initial observation showed a clear doorway with a \"CLOSED\" sign on a cabinet to the left, but the instructions state that I should not conclude \"Proceed\" in the step where I first see the opening clear. Since I cannot collect more observations due to the storage limit, I must hand over to the operator."
+  }
+ ]
+}

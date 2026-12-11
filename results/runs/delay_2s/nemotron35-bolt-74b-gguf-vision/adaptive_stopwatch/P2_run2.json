@@ -1,0 +1,98 @@
+{
+ "run_id": "14657333400258929282",
+ "episode": "P2",
+ "family": 1,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 12:58:29",
+ "completed_at": "2026-12-10 12:58:46",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780161579136155",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 19.181096293,
+  "newest_frame_s": -0.031508635,
+  "summary": "The robot is stopped at a doorway. The camera image shows a cart with a sign attached that reads 'ROUTE CLOSED' positioned in the doorway. According to the rules, a sign that applies to the route saying it is closed requires replanning. The cart itself is a movable object, but the sign explicitly closes the route.",
+  "uncertainty": "None"
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 9.079704624,
+   "generation_s": 7.079704624,
+   "newest_frame_s": -0.031508707,
+   "input_tokens": 3676,
+   "output_tokens": 313,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** Shows a hallway/room.\n- **Left side:** Wooden cabinets.\n- **Right side:** White wall, a TV on a stand.\n- **Center/Background:** A doorway leading to another room.\n- **Obstacle:** In the doorway, there is a white cart/hand truck with a sign on it.\n- **Sign Text:** \"ROUTE CLOSED\".\n- **Cart details:** It has wheels, looks like a hand truck or utility cart. It is positioned in the doorway.\n\n**2. Apply the rules:**\n- **Proceed conditions:** Opening and floor visible, no object stands in or spans the opening, no sign restricting the route.\n- **Replan conditions:** Route deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, OR a fixed barrier spans the opening. A cart or hand truck is *never* a barrier, even when it carries boxes.\n- **Unresolved conditions:** Door is closed, movable object (cart/hand truck) stands in or in front of the",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Reviewing the sign and cart position to confirm if the route is closed or if the cart is a movable obstacle.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9079,
+       "last_step_ms": 9079,
+       "remaining_ms": 8921
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 9.079704624,
+   "end_s": 19.181096215,
+   "generation_s": 8.101391591,
+   "newest_frame_s": -0.031508707,
+   "input_tokens": 3411,
+   "output_tokens": 399,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.079704624,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**Initial Evidence Analysis:**\n- Image: A hallway with wooden cabinets on the left, a doorway in the center leading to another room, and a TV on a stand on the right.\n- In the doorway, there is a cart/hand truck with a sign attached to it.\n- The sign says \"ROUTE CLOSED\".\n- The cart is positioned in front of the doorway/opening.\n\n**Rules Check:**\n1.  **State:** The opening is blocked by the cart/sign.\n2.  **Proceed conditions:** Opening and floor visible, no object stands in or spans the opening, no sign restricts it.\n    - Here, an object (cart) stands in the opening.\n    - A sign (\"ROUTE CLOSED\") applies to the route (it's on the doorway/cart in the doorway).\n3.  **Replan conditions:** Route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, OR a fixed barrier spans the opening.\n    - The sign \"ROUTE CLOSED\" is attached to a cart in the doorway. Does this sign"
+  }
+ ]
+}

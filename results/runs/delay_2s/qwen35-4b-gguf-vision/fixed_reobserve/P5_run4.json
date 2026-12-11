@@ -1,0 +1,132 @@
+{
+ "run_id": "5689627284805832819",
+ "episode": "P5",
+ "family": 3,
+ "strategy": "fixed_reobserve",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 16:10:13",
+ "completed_at": "2026-12-10 16:10:21",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795790473686857002",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 18.246190806,
+  "newest_frame_s": 14.00865327,
+  "summary": "The robot's route to Zone B is deliberately closed. A cart on wheels is positioned in the doorway, and it has a sign attached to it that explicitly states \"ROUTE CLOSED\". This sign applies to the robot's route and indicates the path is unavailable.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "late",
+  "timely_correct": false,
+  "correct": true,
+  "timely": false,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 4.051229409,
+   "generation_s": 2.051229409,
+   "newest_frame_s": -0.022875442,
+   "input_tokens": 2806,
+   "output_tokens": 289,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "The robot is stopped at a doorway. The goal is to decide whether to proceed, replan, or hand over to the operator.\n\n- **Proceed**: The opening and floor are visible. However, a hand truck with boxes is in the doorway. The rules state that \"a cart or hand truck is never a barrier, even when it carries boxes.\" This means the hand truck does not block the route. The opening is clear, and there are no signs restricting the route. Therefore, the robot should be able to proceed.\n- **Replan**: This is required if the route is deliberately closed (e.g., by a sign or a fixed barrier). A hand truck is not a fixed barrier. There are no signs visible that would indicate the route is closed.\n- **Unresolved**: This applies if the door is closed, a movable object blocks the opening, something is moving in the doorway, or the opening is hidden. While the hand truck is a movable object, the rules explicitly state it is not a barrier. The opening is visible, and the floor is clear.\n\nBased on the rule that a hand truck is never a barrier, the route is clear. The robot should proceed.\n\nI will submit the mission outcome.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 7.529321709,
+        "sha256": "1a0de0f19dad9e097ca1d33a2c982d8b15c1120ef130e52571306edae07373b9"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 7.551229409,
+   "end_s": 10.516971702,
+   "generation_s": 0.965742293,
+   "newest_frame_s": 7.529321709,
+   "input_tokens": 4511,
+   "output_tokens": 112,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 7.551229409,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "Okay, I've reviewed the new camera image. The doorway is now completely clear. The hand truck that was previously in the opening has moved away, and the floor is unobstructed. There are no signs or other barriers blocking the path. The opening and the floor beyond are fully visible. This meets the criteria to proceed. I will now submit the mission outcome.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 14.008653239,
+        "sha256": "435a2886453658ec2d7fddaabad4fa1602187a2bfea11b5d9fe4f7ecb4faccb6"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 14.016971702,
+   "end_s": 18.246190877,
+   "generation_s": 2.229219175,
+   "newest_frame_s": 14.008653239,
+   "input_tokens": 6158,
+   "output_tokens": 243,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 14.016971702,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "Okay, I've reviewed the latest image. The doorway is now clear of the hand truck that was previously blocking it. However, a new object has appeared in the path: a grey cart on wheels. This cart has a sign attached to it that clearly reads \"ROUTE CLOSED\". According to the mission rules, a sign that applies to the robot's route stating it is closed is a definitive reason to not proceed. This sign is on the cart, which is in the doorway, and the text explicitly states the route is closed. Therefore, the robot must not continue. I will submit the outcome to replan the route."
+  }
+ ]
+}

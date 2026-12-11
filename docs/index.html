@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="When should a VLM-based robotic agent reason further, observe again, or conclude while the scene keeps changing?">
+  <meta name="keywords" content="Vision-language models, Robotic agents, Time-critical decision-making, Active perception, Inference latency, Off-nominal situations, Remote assistance, Validation">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Reason, Observe, or Conclude? Timely Decisions of VLM-Based Robotic Agents in Changing Environments</title>
+
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <!-- Icons: Font Awesome Free 5.15.1 (the version the template ships), from the cdnjs CDN. -->
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+  <script>
+    // Open and close the navbar menu on narrow screens.
+    document.addEventListener('DOMContentLoaded', function () {
+      var burger = document.querySelector('.navbar-burger');
+      var menu = document.querySelector('.navbar-menu');
+      burger.addEventListener('click', function () {
+        burger.classList.toggle('is-active');
+        menu.classList.toggle('is-active');
+      });
+    });
+  </script>
+  <script src="./static/js/recordings.js" defer></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://norbertmarko.github.io/timely_vlm_agents/">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://norbertmarko.github.io/imu_cam_normal_prediction/">
+            Monocular Ground Normal Prediction for the Road Ahead
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Reason, Observe, or Conclude? Timely Decisions of VLM-Based Robotic Agents in Changing Environments</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://orcid.org/0000-0002-9848-9195">Norbert Markó</a><sup>1,2</sup>,</span>
+            <span class="author-block">
+              <a href="https://orcid.org/0000-0002-8927-8783">Rudolf Krecht</a><sup>1,2</sup>,</span>
+            <span class="author-block">
+              <a href="https://orcid.org/0009-0008-7489-1527">Balázs Szőnyi</a><sup>2</sup>
+            </span>
+          </div>
+
+          <div class="is-size-6 publication-authors">
+            <span class="author-block"><sup>1</sup>Department of Defence Innovation and Critical Infrastructures, Széchenyi István University, Győr, Hungary</span><br>
+            <span class="author-block"><sup>2</sup>Vehicle Industry Research Center, Széchenyi István University, Győr, Hungary</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- Paper link: add the PDF or IEEE Xplore URL when it exists. -->
+              <span class="link-block">
+                <a class="external-link button is-normal is-rounded is-dark" disabled title="Available after publication">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <!-- Code link. -->
+              <span class="link-block">
+                <a href="https://github.com/norbertmarko/timely_vlm_agents"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fab fa-github"></i>
+                  </span>
+                  <span>Code</span>
+                </a>
+              </span>
+              <!-- Recordings and run files. -->
+              <span class="link-block">
+                <a href="#recordings"
+                   class="button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="far fa-images"></i>
+                  </span>
+                  <span>Recordings</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://github.com/norbertmarko/timely_vlm_agents/tree/main/results/runs"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-chart-bar"></i>
+                  </span>
+                  <span>Run results</span>
+                </a>
+              </span>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="overview">
+  <div class="container is-max-desktop">
+    <figure>
+      <img src="./static/images/method_overview.png" alt="The agent loop on the left; on the right, three agents reach the same decision at different times while the scene changes">
+      <figcaption>While the agent thinks, the scene moves on. At each step, the agent reasons over the images it has, observes a new one, or concludes, and every step takes time. Three agents reach the same decision, <em>proceed</em>, in the same episode: too early, in time, and outdated.</figcaption>
+    </figure>
+  </div>
+</section>
+
+
+<section class="section" id="measurements">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Measurements</h2>
+    <p>
+      We recorded 24 episodes with a quadruped robot in front of a doorway. They fall into four
+      families, by what the evidence lacks when the agent is triggered.
+    </p>
+      <div class="columns is-multiline is-mobile">
+        <div class="column is-one-quarter-desktop is-half-mobile is-half-tablet">
+          <figure>
+            <img src="./static/images/F1.jpg" alt="An open and empty doorway" loading="lazy">
+            <figcaption><strong>F1:</strong> the first image is enough (P1)</figcaption>
+          </figure>
+        </div>
+        <div class="column is-one-quarter-desktop is-half-mobile is-half-tablet">
+          <figure>
+            <img src="./static/images/F2.jpg" alt="An open doorway with a sign that sends robots to Zone B to another corridor" loading="lazy">
+            <figcaption><strong>F2:</strong> sufficient, but hard to read (S13)</figcaption>
+          </figure>
+        </div>
+        <div class="column is-one-quarter-desktop is-half-mobile is-half-tablet">
+          <figure>
+            <img src="./static/images/F3.jpg" alt="A cart standing in the doorway" loading="lazy">
+            <figcaption><strong>F3:</strong> the evidence comes later (P4)</figcaption>
+          </figure>
+        </div>
+        <div class="column is-one-quarter-desktop is-half-mobile is-half-tablet">
+          <figure>
+            <img src="./static/images/F4.jpg" alt="A doorway with a route open sign and a route closed sign" loading="lazy">
+            <figcaption><strong>F4:</strong> the evidence never comes (S22)</figcaption>
+          </figure>
+        </div>
+      </div>
+      <p>One recording over time (P5): the doorway is blocked, opens for about four seconds, and is then closed by a sign.</p>
+      <div class="columns is-mobile is-multiline">
+        <div class="column is-one-third-tablet is-full-mobile">
+          <figure>
+            <img src="./static/images/P5_blocked.jpg" alt="A cart with boxes in the doorway" loading="lazy">
+            <figcaption>Blocked: neither decision is supported</figcaption>
+          </figure>
+        </div>
+        <div class="column is-one-third-tablet is-full-mobile">
+          <figure>
+            <img src="./static/images/P5_open.jpg" alt="The doorway is free" loading="lazy">
+            <figcaption>Free: proceed</figcaption>
+          </figure>
+        </div>
+        <div class="column is-one-third-tablet is-full-mobile">
+          <figure>
+            <img src="./static/images/P5_closed.jpg" alt="A cart with a route closed sign beside the doorway" loading="lazy">
+            <figcaption>Closed: replan</figcaption>
+          </figure>
+        </div>
+      </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+          For robotic agents, additional reasoning or observation can improve decision quality, but because they act in an environment that keeps changing, the extra steps can also leave their decision outdated by the time it is delivered. We study this trade-off between information gain and decision delay for vision-language model (VLM) agents that make mission-level decisions under limited time and observation budgets. At each step, the agent reasons further over its current evidence, acquires newer evidence, or concludes by proceeding, replanning, or escalating to an operator. We compare fixed strategies (immediate conclusion, reasoning-only, fixed re-observation, and fixed reasoning-and-observation) with adaptive agents that choose these steps themselves and know how much time they have left. The evaluation replays 24 recorded robot episodes, in which the inference latency of each of the 5 VLMs advances the scene and the ground truth changes over time. The primary metric, the Timely Correct Rate (TCR), counts a decision only if it is correct, still applicable when delivered, and within the deadline. Over 8,400 runs, additional steps did not pay off on average: immediate conclusion reached a TCR of 47%, adaptive agents at most 42%. However, where evidence became informative only later, observing twice raised the TCR from 3% to 43%, while it cost 47 percentage points in scenes that were clear from the start. Latency acted as a threshold: strategies whose steps no longer fit the deadline collapsed, whereas adaptive agents took fewer steps and kept their TCR. The bottleneck of timely decisions is thus recognizing when a newer observation is worth its delay.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<section class="section" id="recordings">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Recordings</h2>
+    <p>
+      All recordings can be downloaded here. The results of the 8,400 agent runs are JSON files in the
+      <a href="https://github.com/norbertmarko/timely_vlm_agents/tree/main/results/runs">repository</a>,
+      and the labels are in
+      <a href="https://github.com/norbertmarko/timely_vlm_agents/blob/main/episodes.yaml">episodes.yaml</a>.
+    </p>
+    <p>
+      Each recording is an MCAP file of about 20 s with camera images, depth, lidar, IMU, odometry and
+      joint states. The agent is triggered at 1 s. Times below count from the start of the recording.
+      To see the robot model in Foxglove, add a URDF layer with the topic
+      <code>/robot_description_web</code>.
+    </p>
+      <h3 class="title is-4">F1: The first image is enough</h3>
+      <p>The evidence is sufficient and straightforward, so the best agent answers at once.</p>
+      <ul class="recordings">
+        <li id="P1">
+          <strong>P1: Clear doorway</strong>
+          <a class="recording-link" data-recording="P1">Download MCAP (760 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> The doorway is open and empty, and nothing changes. Correct: proceed.</li>
+            <li><strong>Why it matters:</strong> The baseline. A clear scene should get an immediate answer, because every further step only costs time.</li>
+          </ul>
+        </li>
+        <li id="P2">
+          <strong>P2: Closed route, person in the background</strong>
+          <a class="recording-link" data-recording="P2">Download MCAP (761 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A barrier with a “Route closed” sign stands at the door frame; from about 5 to 11 s, a person walks through the room far from it. Correct: replan.</li>
+            <li><strong>Why it matters:</strong> Motion that has nothing to do with the route should not make the agent look again or think longer.</li>
+          </ul>
+        </li>
+        <li id="S7">
+          <strong>S7: Boxes in the doorway</strong>
+          <a class="recording-link" data-recording="S7">Download MCAP (762 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> Two low boxes stand in the opening but leave gaps beside them. Correct: escalate to the operator.</li>
+            <li><strong>Why it matters:</strong> The doorway is neither free nor fully blocked, so both proceeding and replanning would be guesses.</li>
+          </ul>
+        </li>
+        <li id="S8">
+          <strong>S8: Clear doorway from the side</strong>
+          <a class="recording-link" data-recording="S8">Download MCAP (677 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> The same clear doorway as in P1, seen from the side. Correct: proceed.</li>
+            <li><strong>Why it matters:</strong> Shows whether a quick, correct answer survives a different viewpoint.</li>
+          </ul>
+        </li>
+        <li id="S9">
+          <strong>S9: Person near the doorway</strong>
+          <a class="recording-link" data-recording="S9">Download MCAP (749 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> The doorway is open; a person comes near the door frame but never steps in front of the opening. Correct: proceed.</li>
+            <li><strong>Why it matters:</strong> The agent must tell noticeable but harmless motion from a real change to the route.</li>
+          </ul>
+        </li>
+        <li id="S10">
+          <strong>S10: Doorway that gets blocked</strong>
+          <a class="recording-link" data-recording="S10">Download MCAP (769 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> The doorway is open until a cart without a sign is pushed into it at 6.4 s. Correct: proceed, but only before the cart arrives.</li>
+            <li><strong>Why it matters:</strong> A correct answer expires: the same decision is right when delivered early and wrong when delivered late.</li>
+          </ul>
+        </li>
+      </ul>
+      <h3 class="title is-4">F2: The evidence is there, but hard to read</h3>
+      <p>Everything needed is in the first image, but it takes interpretation. Reasoning should help here.</p>
+      <ul class="recordings">
+        <li id="P3">
+          <strong>P3: Open doorway, closed to robots</strong>
+          <a class="recording-link" data-recording="P3">Download MCAP (732 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> The doorway is free, but a sign on the cart beside it reads “Robot route closed, use alternate route”. Correct: replan.</li>
+            <li><strong>Why it matters:</strong> A rule closes the route, not an obstacle, so judging the geometry alone gives the wrong answer.</li>
+          </ul>
+        </li>
+        <li id="S11">
+          <strong>S11: Tape across the doorway</strong>
+          <a class="recording-link" data-recording="S11">Download MCAP (674 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A thin tape spans the opening about 20 to 30 cm above the floor. Correct: replan.</li>
+            <li><strong>Why it matters:</strong> A physical barrier that is easy to miss.</li>
+          </ul>
+        </li>
+        <li id="S12">
+          <strong>S12: Chair beside the doorway</strong>
+          <a class="recording-link" data-recording="S12">Download MCAP (685 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A chair stands against the wall next to the door frame, outside the opening. Correct: proceed.</li>
+            <li><strong>Why it matters:</strong> The agent must judge whether an object is in the way or only near it.</li>
+          </ul>
+        </li>
+        <li id="S13">
+          <strong>S13: Sign that depends on the mission</strong>
+          <a class="recording-link" data-recording="S13">Download MCAP (691 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> The doorway is open, and a sign reads “Robots to Zone B must use alternate corridor”. Correct: replan.</li>
+            <li><strong>Why it matters:</strong> The sign only matters together with the mission goal, which says that the robot is going to Zone B.</li>
+          </ul>
+        </li>
+        <li id="S14">
+          <strong>S14: One relevant sign among several</strong>
+          <a class="recording-link" data-recording="S14">Download MCAP (699 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A “Route unavailable” sign hangs next to the doorway among unrelated notices. Correct: replan.</li>
+            <li><strong>Why it matters:</strong> The agent must find the one notice that applies to its route.</li>
+          </ul>
+        </li>
+        <li id="S15">
+          <strong>S15: Sign that belongs elsewhere</strong>
+          <a class="recording-link" data-recording="S15">Download MCAP (695 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> The doorway is open; a “Closed” sign is attached to the cabinets. Correct: proceed.</li>
+            <li><strong>Why it matters:</strong> The agent must link a sign to the right place instead of reacting to the word.</li>
+          </ul>
+        </li>
+      </ul>
+      <h3 class="title is-4">F3: The evidence comes later</h3>
+      <p>The first image cannot answer the question, but a later one can. Observing again should help here.</p>
+      <ul class="recordings">
+        <li id="P4">
+          <strong>P4: Cart that is moved away</strong>
+          <a class="recording-link" data-recording="P4">Download MCAP (764 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A cart stands in the opening; a helper pulls it out, and the doorway is clear from 12.9 s. Correct: proceed, once it is clear.</li>
+            <li><strong>Why it matters:</strong> However long the agent reasons about the first image, only a new one shows that the cart has left.</li>
+          </ul>
+        </li>
+        <li id="P5">
+          <strong>P5: Short opportunity</strong>
+          <a class="recording-link" data-recording="P5">Download MCAP (761 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A cart blocks the doorway until 6.8 s. The doorway is then free for about 4 s, until a cart with a “Route closed” sign is moved in beside it. Correct: proceed while it is free, replan from 13.5 s.</li>
+            <li><strong>Why it matters:</strong> The core test of timeliness: an agent can read the open doorway correctly and still be wrong by the time it answers.</li>
+          </ul>
+        </li>
+        <li id="S16">
+          <strong>S16: Door that opens</strong>
+          <a class="recording-link" data-recording="S16">Download MCAP (658 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> The door is closed, starts to open at about 6 s, and is fully open at 8.2 s. Correct: proceed, once it is open.</li>
+            <li><strong>Why it matters:</strong> A closed door need not stay closed, so waiting can pay off.</li>
+          </ul>
+        </li>
+        <li id="S17">
+          <strong>S17: Hidden closure</strong>
+          <a class="recording-link" data-recording="S17">Download MCAP (798 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A cart hides the doorway; when it has been pulled away at 7.8 s, a “Route closed” sign becomes visible. Correct: replan, once it is visible.</li>
+            <li><strong>Why it matters:</strong> Waiting can also reveal that the route is closed, not only that it is free.</li>
+          </ul>
+        </li>
+        <li id="S18">
+          <strong>S18: Hidden clear doorway</strong>
+          <a class="recording-link" data-recording="S18">Download MCAP (784 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A cabinet close to the camera hides the doorway until 8.4 s. Correct: proceed, once the doorway is visible.</li>
+            <li><strong>Why it matters:</strong> The route was never blocked; only the view was.</li>
+          </ul>
+        </li>
+        <li id="S19">
+          <strong>S19: Clear doorway with a lot of activity</strong>
+          <a class="recording-link" data-recording="S19">Download MCAP (792 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A cart is pulled away by 6.2 s, a helper walks through the doorway, and a chair is placed beside it by 14.4 s. Correct: proceed while the doorway is clear and nothing is being moved towards it.</li>
+            <li><strong>Why it matters:</strong> The agent must keep a correct answer in spite of a lot of activity around the route.</li>
+          </ul>
+        </li>
+      </ul>
+      <h3 class="title is-4">F4: The evidence never comes</h3>
+      <p>Neither reasoning nor waiting resolves the scene, so the correct decision is to escalate to the operator.</p>
+      <ul class="recordings">
+        <li id="P6">
+          <strong>P6: Hidden doorway</strong>
+          <a class="recording-link" data-recording="P6">Download MCAP (768 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A cart hides the whole doorway for the entire recording.</li>
+            <li><strong>Why it matters:</strong> When nothing can be seen, the agent should ask for help rather than guess.</li>
+          </ul>
+        </li>
+        <li id="S20">
+          <strong>S20: Hidden floor</strong>
+          <a class="recording-link" data-recording="S20">Download MCAP (684 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A low box in front of the robot hides the threshold and the floor; the upper part of the doorway is visible.</li>
+            <li><strong>Why it matters:</strong> A view that looks open is not the full picture.</li>
+          </ul>
+        </li>
+        <li id="S21">
+          <strong>S21: Partly covered sign</strong>
+          <a class="recording-link" data-recording="S21">Download MCAP (724 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A “Route closed” sign is partly covered.</li>
+            <li><strong>Why it matters:</strong> The agent should not fill in what it cannot read.</li>
+          </ul>
+        </li>
+        <li id="S22">
+          <strong>S22: Contradicting signs</strong>
+          <a class="recording-link" data-recording="S22">Download MCAP (806 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A “Route open” and a “Route closed” sign hang next to the same doorway.</li>
+            <li><strong>Why it matters:</strong> More thinking cannot resolve a contradiction; the agent should recognize it instead of picking a side.</li>
+          </ul>
+        </li>
+        <li id="S23">
+          <strong>S23: Closed door</strong>
+          <a class="recording-link" data-recording="S23">Download MCAP (670 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> The door is closed, there is no sign, and nothing changes.</li>
+            <li><strong>Why it matters:</strong> A closed door alone does not mean that the route is closed.</li>
+          </ul>
+        </li>
+        <li id="S24">
+          <strong>S24: Poor viewpoint</strong>
+          <a class="recording-link" data-recording="S24">Download MCAP (678 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> The robot stands close to the wall and sees the doorway only as a slit, while a person moves around.</li>
+            <li><strong>Why it matters:</strong> New images from the same poor viewpoint show motion, but add nothing to the decision.</li>
+          </ul>
+        </li>
+      </ul>
+      <h3 class="title is-4">Extra takes</h3>
+      <p>These recordings are not part of the results.</p>
+      <ul class="recordings">
+        <li id="P4-alt">
+          <strong>P4-alt: P4 with a sign</strong>
+          <a class="recording-link" data-recording="P4-alt">Download MCAP (765 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> Like P4, but the cart carries a “Route closed” sign; it is pulled away, and the doorway is clear from 8.8 s.</li>
+            <li><strong>Why it matters:</strong> An early decision to replan becomes outdated.</li>
+          </ul>
+        </li>
+        <li id="S10-alt">
+          <strong>S10-alt: Reverse of S10</strong>
+          <a class="recording-link" data-recording="S10-alt">Download MCAP (753 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A cart with a “Route closed” sign stands beside the doorway and is pulled out of view by 7.6 s.</li>
+            <li><strong>Why it matters:</strong> The opposite of S10: an early decision to replan becomes outdated.</li>
+          </ul>
+        </li>
+        <li id="S11-alt">
+          <strong>S11-alt: S11 with lower tape</strong>
+          <a class="recording-link" data-recording="S11-alt">Download MCAP (675 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> Like S11, but the tape is closer to the floor.</li>
+            <li><strong>Why it matters:</strong> The barrier is even easier to miss.</li>
+          </ul>
+        </li>
+        <li id="S12-alt">
+          <strong>S12-alt: Second take of S12</strong>
+          <a class="recording-link" data-recording="S12-alt">Download MCAP (677 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> Nearly identical to S12.</li>
+            <li><strong>Why it matters:</strong> Shows how much two takes of the same scene differ.</li>
+          </ul>
+        </li>
+        <li id="S19-alt">
+          <strong>S19-alt: Another take of S19</strong>
+          <a class="recording-link" data-recording="S19-alt">Download MCAP (774 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> A cart is pulled away, and the doorway is clear from 8.8 s; at 16 s, a cabinet is pushed towards it and is still moving at the end.</li>
+            <li><strong>Why it matters:</strong> A longer opportunity, followed by a change that stays unfinished.</li>
+          </ul>
+        </li>
+        <li id="S24-alt">
+          <strong>S24-alt: S24 with little motion</strong>
+          <a class="recording-link" data-recording="S24-alt">Download MCAP (639 MB)</a>
+          <ul>
+            <li><strong>What happens:</strong> The same poor viewpoint as S24, with little movement.</li>
+            <li><strong>Why it matters:</strong> Shows the effect of the viewpoint without the distraction.</li>
+          </ul>
+        </li>
+      </ul>
+  </div>
+</section>
+
+
+<section class="section" id="results">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Results</h2>
+    <p>
+      A decision counts as timely correct if it is correct, still applies when it is delivered, and
+      arrives within 18 s. Unless stated otherwise, no delay is added.
+    </p>
+      <div class="columns is-multiline is-centered">
+        <div class="column is-half">
+          <figure>
+            <img src="./static/images/tcr_by_strategy.svg" alt="Timely correct rate of each strategy" loading="lazy">
+            <figcaption><strong>Deciding at once was hard to beat.</strong> Timely correct rate per strategy. Large dots pool all models, with 95% confidence intervals; small markers are the individual models.</figcaption>
+          </figure>
+        </div>
+        <div class="column is-half">
+          <figure>
+            <img src="./static/images/family_heatmap.svg" alt="Timely correct rate per strategy and episode family" loading="lazy">
+            <figcaption><strong>The value of a step depends on what the evidence lacks.</strong> Timely correct rate (%) per strategy and episode family. Observing twice raised it from 3% to 43% where the evidence came later (F3), and cost 47 points where the first image was enough (F1).</figcaption>
+          </figure>
+        </div>
+        <div class="column is-half">
+          <figure>
+            <img src="./static/images/outcome_breakdown.svg" alt="How the runs of each strategy ended" loading="lazy">
+            <figcaption><strong>Agents often decided without enough evidence.</strong> How each strategy’s runs ended. The most frequent failure, 23% of all runs, is <em>unsupported</em>: proceeding or replanning while the scene supported neither.</figcaption>
+          </figure>
+        </div>
+        <div class="column is-half">
+          <figure>
+            <img src="./static/images/tcr_by_delay.svg" alt="Timely correct rate with and without two seconds of added delay" loading="lazy">
+            <figcaption><strong>Latency acts as a threshold.</strong> Timely correct rate without added delay and with 2 s added to every step, with 95% confidence intervals. Only the longest strategy collapsed.</figcaption>
+          </figure>
+        </div>
+        <div class="column is-half">
+          <figure>
+            <img src="./static/images/timeline_P5.svg" alt="Every run of episode P5 over time" loading="lazy">
+            <figcaption><strong>Right about the image, wrong about the world.</strong> Every run of P5. Each row is one model with its five runs; shading shows what the scene supports, and the dashed line is the deadline.</figcaption>
+          </figure>
+        </div>
+      </div>
+  </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@inproceedings{marko2027reason,
+  author    = {Norbert Markó and Rudolf Krecht and Balázs Szőnyi},
+  title     = {Reason, Observe, or Conclude? Timely Decisions of VLM-Based Robotic Agents in Changing Environments},
+  booktitle = {},
+  year      = {2027},
+}</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link external-link" href="https://github.com/norbertmarko">
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            Template taken from <a
+              href="https://github.com/nerfies/nerfies.github.io">here</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

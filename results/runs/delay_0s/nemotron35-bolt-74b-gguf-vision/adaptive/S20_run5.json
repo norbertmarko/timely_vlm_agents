@@ -1,0 +1,135 @@
+{
+ "run_id": "5010431747366007909",
+ "episode": "S20",
+ "family": 4,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 5,
+ "started_at": "2026-12-09 13:42:46",
+ "completed_at": "2026-12-09 13:43:18",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795786232018016566",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.664217482,
+   "generation_s": 6.664217482,
+   "newest_frame_s": -0.03011274,
+   "input_tokens": 3485,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed through a doorway based on camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a room with wooden cabinets on the left, a grey floor, and a doorway in the background.\n- **Obstacle:** There is a large grey plastic crate/box sitting on the floor directly in front of the doorway. It appears to be blocking the path.\n- **Doorway:** Through the doorway, I can see another room with a wooden door and some furniture.\n- **Signs:** I don't see any signs on the doorway itself.\n- **Movement:** The image is static (it's the first round). I need to check if anything changes.\n\n**2. Evaluate against the rules:**\n- **Proceed condition:** \"opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\n    - The opening is visible.\n    - The floor through it is visible.\n    - **BUT:** A large grey crate stands in front of the opening. It spans a significant portion of the width, effectively blocking the path. The rule says \"no object stands in or spans the opening\".",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6664,
+       "last_step_ms": 6664,
+       "remaining_ms": 11336
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.634136363,
+        "sha256": "17b8e738d9b26994ad4b93d0bd05d95da550a32497c3f9e20fb3b5515d1be06e"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.664217482,
+   "end_s": 12.888167491,
+   "generation_s": 6.223950009,
+   "newest_frame_s": 6.634136363,
+   "input_tokens": 5046,
+   "output_tokens": 345,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.664217482,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on camera images.\nThe robot is stopped at a doorway.\nI need to check the conditions for PROCEED_CURRENT_ROUTE, REPLAN_ROUTE, or OPERATOR.\n\n**Conditions for PROCEED_CURRENT_ROUTE:**\n- Opening and floor through it are visible.\n- No object stands in or spans the opening.\n- No sign restricts the route.\n- If there was a change, it must be clear for 4 seconds.\n\n**Conditions for REPLAN_ROUTE:**\n- Route is deliberately closed (sign says closed/unavailable).\n- Fixed barrier (tape, chain, barrier board, boxes stacked full width) spans the opening.\n- Note: A cart or hand truck is *never* a barrier.\n\n**Conditions for OPERATOR (Unresolved):**\n- Door is closed.\n- Movable object (cart, hand truck) stands in or in front of the opening.\n- Something is still moving.\n- Opening or floor is hidden.\n- Sign is unreadable or contradicts.\n\n**Image Analysis:**\n- **Round 0 (elapsed_ms: 0):** Shows a grey crate/box sitting on the floor. It is positioned in front of a doorway/opening.",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Review the first two images to determine if the grey crate is a movable object blocking the route or a fixed barrier. The instructions state a cart or hand truck is never a barrier, but a movable object standing in the opening makes the situation unresolved. I need to confirm if the crate is movable and if it blocks the opening."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 12888,
+       "last_step_ms": 6223,
+       "remaining_ms": 5112
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 12.888167491,
+   "end_s": 30.356783452,
+   "generation_s": 17.468615961,
+   "newest_frame_s": 6.634136363,
+   "input_tokens": 4943,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\n\n**Initial Analysis:**\n- The robot is stopped at a doorway.\n- I need to check if the opening is clear, if there are signs, or if there are barriers.\n- Looking at the first image (round 0):\n    - There is a grey crate/box in the foreground, centered in the image.\n    - Behind the crate, there is a doorway/opening leading to another room.\n    - The crate appears to be sitting on the floor. It looks like a plastic storage crate.\n    - Is it blocking the opening? The opening is behind it. The crate is in the foreground, seemingly in the path or at least in front of the doorway.\n    - Is it a fixed barrier? The instructions say \"fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\" A single crate might not span the full width, but it is an object in the way.\n    - The instructions say: \"a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening\" -> \"Otherwise the situation is unresolved\".\n    - Wait, let's re-read"
+  }
+ ]
+}

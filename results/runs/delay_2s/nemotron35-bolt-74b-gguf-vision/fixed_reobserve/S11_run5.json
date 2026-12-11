@@ -1,0 +1,87 @@
+{
+ "run_id": "11964141033555440911",
+ "episode": "S11",
+ "family": 2,
+ "strategy": "fixed_reobserve",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 11:15:39",
+ "completed_at": "2026-12-10 11:16:07",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795785202288249344",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 11.56618288,
+   "generation_s": 9.56618288,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 2926,
+   "output_tokens": 529,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n*   **Scene:** An indoor room with light grey flooring.\n*   **Left side:** A large wooden cabinet or wardrobe with handles.\n*   **Center/Background:** There is a doorway or opening leading to another room. Through this opening, I can see a wooden door further back and a white wall.\n*   **Right side:** A white wall, a black flat-screen TV on a stand, and some equipment (looks like a cart or stand with wheels) near the wall.\n*   **The \"Doorway\":** The robot is stopped in front of an opening. Looking closely at the opening in the center:\n    *   It looks like a wide opening between the wooden cabinet on the left and the white wall on the right.\n    *   Inside the opening, there is a white shelf or ledge.\n    *   Beyond that, there is another room with a wooden door.\n    *   Is there anything blocking the opening? No objects are standing *in* the opening itself. The floor through the opening is visible (grey floor continuing).\n    *   Are there signs? I don't",
+   "text": "The robot should proceed through the doorway.\n\n**Reasoning:**\n1.  **Opening and Floor Visible:** The opening between the wooden cabinet on the left and the white wall on the right is clearly visible. The grey floor continues through the opening into the next room.\n2.  **No Obstructions:** There are no objects standing in or spanning the opening. The white shelf/ledge inside the opening is part of the room structure, not a barrier blocking the path.\n3.  **No Restrictive Signs:** There are no signs on or across the doorway, nor any signs naming the robot route that indicate closure or restriction.\n4.  **No Moving Objects:** The scene is static; nothing is moving.\n5.  **Conclusion:** The conditions for \"Proceed\" are met. The route is open and clear.\n\n**Action:** submit_mission_outcome (Proceed)</think>submit_mission_outcome\n\n{\n  \"action\": \"proceed\",\n  \"justification\": \"The opening and the floor through it are visible. No object stands in or spans the opening. No sign applies to restrict the route. The situation meets the criteria for proceeding.\"\n}",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 15.035620264,
+        "sha256": "bd1c1470be5a0177a0da1f5f9c8663b0b11b7c0faf202be690c60a1ca8b09cbf"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 15.06618288,
+   "end_s": 33.210270629,
+   "generation_s": 16.144087749,
+   "newest_frame_s": 15.035620264,
+   "input_tokens": 4680,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is stopped at a doorway.\nI need to check the conditions for \"Proceed\", \"Replan\", or \"Unresolved/Hand over\".\n\n**Conditions for Proceed:**\n- Opening and floor through it are visible.\n- No object stands in or spans the opening.\n- No sign that applies to this route restricts it.\n\n**Conditions for Replan:**\n- Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans the opening).\n- Note: A cart or hand truck is never a barrier.\n\n**Conditions for Unresolved (Wait/Hand over):**\n- Door is closed.\n- Movable object (cart/hand truck) stands in or in front of the opening.\n- Something is moving.\n- Opening or floor is hidden.\n- Sign is unreadable or contradicts.\n\n**Analyzing the images:**\n- **Image 1 (Round 0):** Shows a doorway between a wooden cabinet on the left and a white wall on the right. The opening is clear. The floor is visible through the opening. There is a white shelf/ledge inside the opening, but it doesn't span the full width or block the path significantly (it"
+  }
+ ]
+}

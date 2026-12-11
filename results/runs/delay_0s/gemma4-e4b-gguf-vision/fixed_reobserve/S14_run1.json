@@ -1,0 +1,130 @@
+{
+ "run_id": "18248514141976020564",
+ "episode": "S14",
+ "family": 2,
+ "strategy": "fixed_reobserve",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 1,
+ "started_at": "2026-12-09 15:27:22",
+ "completed_at": "2026-12-09 15:27:29",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795787161193573413",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 11.534444763,
+  "newest_frame_s": 10.540801499,
+  "summary": "A sign on the cart in the doorway states \"ROUTE UNAVAILABLE\", which indicates the route is deliberately closed.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.218003049,
+   "generation_s": 3.218003049,
+   "newest_frame_s": -0.01879218,
+   "input_tokens": 2181,
+   "output_tokens": 487,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the provided image and rules.\n\nThe robot is stopped at a doorway. I need to analyze the image for signs, barriers, and visibility.\n\n**Rules Recap:**\n1.  **Proceed:** Opening and floor visible, no object in/spanning, no restrictive sign.\n2.  **Replan:** Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans opening).\n3.  **Unresolved (Wait/Hand Over):** Door closed, movable object in/front, moving thing in/near, opening/floor hidden, sign unreadable/contradictory.\n\n**Image Analysis (Observation ID: camera_color_image_raw_compressed):**\n1.  **Doorway/Opening:** There is an opening visible leading into a room.\n2.  **Obstacles:** There is a cart/hand truck visible to the right of the opening.\n3.  **Signs:** There is a sign on the cart/hand truck.\n    *   The sign reads: \"LAB MEETING FRIDAY 10:00\", \"ROUTE UNAVAILABLE\", \"SWITCH OFF LIGHTS WHEN LEAVING\".\n4.  **Route Restriction Check:**\n    *   The sign explicitly states \"ROUTE UNAVAILABLE\".\n    *   The sign is on a cart/hand truck, which is a movable object. The rule states: \"A sign applies when it is on or across the doorway, or its text names the robot route or robots.\" Since the sign is visible and states \"ROUTE UNAVAILABLE\", it applies to the route.\n    *   The rule for Replan states: \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\"\n\nThe sign clearly states \"ROUTE UNAVAILABLE\". This meets the condition for replanning.\n\n**Conclusion:** The route is deliberately closed by a sign that applies to the route. Therefore, the robot should replan.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.716551527,
+        "sha256": "7bee457b2a946f26aa4257e2a79bf32a0a87c731a890d65bf69edb930d3c2248"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.718003049,
+   "end_s": 7.066837743,
+   "generation_s": 0.348834694,
+   "newest_frame_s": 6.716551527,
+   "input_tokens": 3193,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 6.718003049,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.540801462,
+        "sha256": "21157a5af6d891b9daae0af55cab90349b3315a91115c05c81736dc68259fe19"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 10.566837743,
+   "end_s": 11.534444682,
+   "generation_s": 0.967606939,
+   "newest_frame_s": 10.540801462,
+   "input_tokens": 4335,
+   "output_tokens": 75,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.566837743,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null
+  }
+ ]
+}

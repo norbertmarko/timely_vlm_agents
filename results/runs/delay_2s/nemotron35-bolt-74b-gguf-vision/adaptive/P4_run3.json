@@ -1,0 +1,94 @@
+{
+ "run_id": "9831579812979113327",
+ "episode": "P4",
+ "family": 3,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 3,
+ "started_at": "2026-12-10 12:29:28",
+ "completed_at": "2026-12-10 12:29:54",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795781149532156798",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.673913125,
+   "generation_s": 6.673913125,
+   "newest_frame_s": -0.027075606,
+   "input_tokens": 3510,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Evidence Analysis:**\n- I have one image from round 0.\n- The image shows a doorway.\n- To the left are wooden cabinets.\n- To the right is a white wall and a TV on a stand.\n- Through the doorway, there is a white cart/hand truck with wheels. It has some cables or wires on top.\n- The floor through the doorway appears visible.\n- The cart is a movable object (hand truck/cart). The rules state: \"A cart or hand truck is never a barrier, even when it carries boxes.\" However, the rule for \"unresolved\" says: \"a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening\".\n- Let's re-read the rules carefully.\n    - **Proceed:** Opening and floor visible, no object stands in or spans the opening, no sign restricting.\n    - **Replan:** Sign says closed, or fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening. A cart or hand truck is never a barrier.\n   ",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8673,
+       "last_step_ms": 8673,
+       "remaining_ms": 9327
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 8.649737924,
+        "sha256": "8e62a11860afa3962fe65c0954523edd74e7afc6ed234cd5e050640afc1eae7b"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 8.673913125,
+   "end_s": 28.039748368,
+   "generation_s": 17.365835243,
+   "newest_frame_s": 8.649737924,
+   "input_tokens": 4783,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway.\nI need to follow the decision rules:\n1.  **Proceed**: Opening and floor visible, no object spanning it, no restrictive sign.\n2.  **Wait/Stability**: If something changed, wait 4 seconds (4000ms) for it to stay clear.\n3.  **Replan**: Deliberately closed (sign, fixed barrier across full width). Cart/hand truck is NOT a barrier.\n4.  **Unresolved**: Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at timeout, hand over.\n\n**Image 1 (Round 0, elapsed_ms=0):**\n- Shows a doorway.\n- To the left: wooden cabinets.\n- To the right: white wall, TV stand.\n- Through the doorway: A white cart/hand truck with wheels is visible. It is positioned somewhat centrally but seems to be to the side of the opening, not spanning the full width. Wait, looking closely at the first image, the cart is inside"
+  }
+ ]
+}

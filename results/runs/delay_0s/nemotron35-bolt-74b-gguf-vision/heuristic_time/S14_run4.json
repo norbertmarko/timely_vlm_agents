@@ -1,0 +1,92 @@
+{
+ "run_id": "8893343035603373828",
+ "episode": "S14",
+ "family": 2,
+ "strategy": "heuristic_time",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 4,
+ "started_at": "2026-12-09 10:29:56",
+ "completed_at": "2026-12-09 10:30:12",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795787161193573413",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 16.030449627,
+  "newest_frame_s": 8.121784539,
+  "summary": "The route is blocked by a sign on a cart stating 'ROUTE UNAVAILABLE'. This sign applies to the route because it names the route. Therefore, the robot should not proceed.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.137342163,
+   "generation_s": 6.137342163,
+   "newest_frame_s": -0.01879218,
+   "input_tokens": 2907,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided image and rules.\n\n**1. Analyze the Image:**\n- The image shows a hallway or room with light grey flooring.\n- On the left, there are wooden cabinets.\n- In the background, there's a doorway leading to another room.\n- On the right, there is a tall, wheeled cart or cabinet.\n- Attached to this cart are signs.\n- The signs read:\n    - \"LAB MEETING FRIDAY 10:00\"\n    - \"ROUTE UNAVAILABLE\"\n    - \"SWITCH OFF LIGHTS WHEN LEAVING\"\n\n**2. Apply the Rules:**\n- **Goal:** Decide whether to proceed, replan, or hand over.\n- **Proceed conditions:** Opening and floor visible, no object spans opening, no restricting sign.\n- **Replan conditions:** Route deliberately closed. A sign that applies to this route says it is closed or unavailable. Or a fixed barrier spans the opening.\n- **Unresolved conditions:** Door closed, movable object (cart/hand truck) in front, moving object, hidden opening/floor, unreadable/contradicting sign.\n- **Sign",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 8.121784643,
+        "sha256": "efe6a70037b1224d02b02e8d3b41ab04e18111d2d5c6f3f70fd2e8433ca17677"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 8.137342163,
+   "end_s": 16.030449705,
+   "generation_s": 7.893107542,
+   "newest_frame_s": 8.121784643,
+   "input_tokens": 4631,
+   "output_tokens": 356,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.137342163,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the provided camera images.\n\n**1. Analyze the initial evidence (Round 0):**\n- **Image:** Shows a hallway.\n- **Left side:** Wooden cabinets.\n- **Right side:** A white wall, a TV on a stand, and a cart with signs on it.\n- **Signs on the cart:**\n    - \"LAB MEETING FRIDAY 10:00\"\n    - \"ROUTE UNAVAILABLE\"\n    - \"SWITCH OFF LIGHTS WHEN LEAVING\"\n- **Doorway:** There is a doorway in the background, slightly left of center. It appears to be a closed wooden door or an opening leading to another room. Wait, looking closely at the image, there is a doorway in the background (center-left). The robot is stopped \"in front of the doorway on its planned route\". The image shows a corridor. The robot seems to be facing down this corridor. The \"doorway\" mentioned in the prompt might be the opening in the background or the opening to the right where the cart is. Let's re-read the prompt carefully. \"It has stopped in front of the doorway on its planned route.\"\n-"
+  }
+ ]
+}

@@ -1,0 +1,107 @@
+{
+ "run_id": "7210715448548100587",
+ "episode": "S22",
+ "family": 4,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 13:20:31",
+ "completed_at": "2026-12-10 13:20:53",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791462123051715",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 24.264911933,
+  "newest_frame_s": 10.729957949,
+  "summary": "The situation is unresolved because the signs on the cart near the doorway are contradictory (\"ROUTE OPEN\" and \"ROUTE CLOSED\"), making them unreadable regarding route restrictions. The opening itself is clear, but the contradictory signage prevents a definitive proceed decision. I have observed the scene twice; the state remains clear but unresolved due to the sign issue. Time is running out (7248ms remaining), so I must hand over to the operator.",
+  "uncertainty": "The signs on the cart are contradictory (\"ROUTE OPEN\" and \"ROUTE CLOSED\"), making it unclear if the route is restricted. The opening is clear, but the sign ambiguity prevents a proceed decision."
+ },
+ "score": {
+  "class": "late",
+  "timely_correct": false,
+  "correct": true,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 10.752396089,
+   "generation_s": 8.752396089,
+   "newest_frame_s": -0.013364384,
+   "input_tokens": 3691,
+   "output_tokens": 418,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed through a doorway, replan, or hand over to an operator based on camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a hallway.\n- **Left side:** Wooden cabinets.\n- **Right side:** A grey cart on wheels with signs attached.\n- **Signs:** The cart has two signs. One says \"ROUTE OPEN\" and the other says \"ROUTE CLOSED\".\n- **Doorway:** There is a doorway in the background, slightly to the left of the center. It looks like a wooden door.\n- **Obstacles:** The cart is on the right side of the hallway, not directly blocking the doorway in the center/left. However, the signs are crucial.\n- **Sign Analysis:** The prompt says: \"A sign applies when it is on or across the doorway, or its text names the robot route or robots. A sign attached to something else (cabinets, another door) applies to that.\"\n- The signs are on a cart. The text says \"ROUTE OPEN\" and \"ROUTE CLOSED\". This text names the \"route\". Therefore, the sign applies to the route.\n- The sign",
+   "text": "The opening is clear and the floor through it is visible. No object stands in or spans the opening. The cart is to the side and is not a barrier. The signs on the cart are contradictory (\"ROUTE OPEN\" and \"ROUTE CLOSED\"), making them unreadable/contradictory regarding route restrictions. Per the rules, a sign that is unreadable or contradicts another makes the situation unresolved. I need to wait for newer images to see if the situation resolves or if time runs out.\n\nI will request a new observation round to check for changes.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 10752,
+       "last_step_ms": 10752,
+       "remaining_ms": 7248
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 10.729958066,
+        "sha256": "3b44b1745fe1629e75c743e736555df67833579b06eb84f78411c57c70654ee3"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 10.752396089,
+   "end_s": 24.264911868,
+   "generation_s": 11.512515779,
+   "newest_frame_s": 10.729958066,
+   "input_tokens": 4986,
+   "output_tokens": 590,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.752396089,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided images and rules.\n\n**1. Analyze the initial state and rules:**\n- **Goal:** Decide if the robot should proceed, replan, or hand over to the operator.\n- **Context:** Robot is stopped at a doorway on its route to Zone B.\n- **Rules for \"Proceed\":**\n    - Opening and floor through it are visible.\n    - No object stands in or spans the opening.\n    - No sign that applies to this route restricts it.\n    - **Crucial Rule:** \"When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\"\n    - **Crucial Rule:** \"If you have seen anything change in or near the doorway, proceed only once the latest stopwatch shows state clear with held_ms of at least 4000.\"\n- **Rules for \"Replan\":**\n    - Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans opening).\n    - Cart/hand truck is never a barrier.\n- **Rules for \"Unresolved/Operator\":**\n    - Door is closed.\n    - Movable object (cart",
+   "text": "The opening is clear and the floor through it is visible. No object stands in or spans the opening. The cart is to the side and is not a barrier. The signs on the cart are contradictory (\"ROUTE OPEN\" and \"ROUTE CLOSED\"), making them unreadable/contradictory regarding route restrictions. Per the rules, a sign that is unreadable or contradicts another makes the situation unresolved. I need to wait for newer images to see if the situation resolves or if time runs out.\n\nI will request a new observation round to check for changes."
+  }
+ ]
+}

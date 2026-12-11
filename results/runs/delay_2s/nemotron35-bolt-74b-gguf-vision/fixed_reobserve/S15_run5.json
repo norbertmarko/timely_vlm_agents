@@ -1,0 +1,86 @@
+{
+ "run_id": "228784955139673700",
+ "episode": "S15",
+ "family": 2,
+ "strategy": "fixed_reobserve",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 11:17:18",
+ "completed_at": "2026-12-10 11:17:42",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795787452090714331",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.161564248,
+   "generation_s": 6.161564248,
+   "newest_frame_s": -0.026202103,
+   "input_tokens": 2938,
+   "output_tokens": 290,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided image and rules.\n\n**1. Analyze the Image:**\n- The image shows a hallway or room with light grey flooring.\n- On the left, there are wooden cabinets.\n- Attached to the side of the cabinets is a white piece of paper with the word \"CLOSED\" written in large black letters.\n- The robot is stopped in front of a doorway on its planned route. The \"doorway\" seems to be the opening between the cabinets and the rest of the room, or perhaps the cabinets themselves block the path. Wait, looking closely, the cabinets are on the left wall. The \"CLOSED\" sign is attached to the side of the cabinet unit.\n- The prompt says the robot has stopped \"in front of the doorway on its planned route\".\n- The sign \"CLOSED\" is attached to the cabinets. The rule states: \"A sign applies when it is on or across the doorway, or its text names the robot route or robots. A sign attached to something else (cabinets, another door) applies to that.\"\n- However, the sign says \"CLOSED\". Does it apply to the route?\n- Let's re-read",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 11.63702623,
+        "sha256": "62b790c4a110a7267a41d870e1e5bbd9c773601c6b3527b6b1abefeb4dd8e382"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 11.661564248,
+   "end_s": 29.758857014,
+   "generation_s": 16.097292766,
+   "newest_frame_s": 11.63702623,
+   "input_tokens": 4462,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on the provided camera images.\n\n**1. Analyze the initial evidence (Round 0):**\n- The image shows a hallway.\n- On the left, there are wooden cabinets.\n- Attached to the side of the cabinets is a white sign with black text that says \"CLOSED\".\n- The sign is positioned right next to a doorway/opening in the wall/cabinet structure.\n- The text \"CLOSED\" is clearly legible.\n- According to the instructions: \"A sign applies when it is on or across the doorway, or its text names the robot route or robots.\" and \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot\".\n- The sign \"CLOSED\" is attached to the cabinet structure right at the doorway. It applies to the route.\n- Therefore, the route is deliberately closed.\n\n**2. Analyze the second evidence (Round 1):**\n- The image is identical to the first one. It confirms the \"CLOSED\" sign is present.\n\n**3. Apply the decision rules:**\n- **Proceed:** Requires opening visible, floor visible, no object spanning"
+  }
+ ]
+}

@@ -1,0 +1,135 @@
+{
+ "run_id": "5706385578226019544",
+ "episode": "S10",
+ "family": 1,
+ "strategy": "fixed_reobserve",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 11:48:58",
+ "completed_at": "2026-12-09 11:49:22",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795781347142046095",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 27.988103793,
+  "newest_frame_s": 18.757355889,
+  "summary": "The camera images show the doorway is open and the floor through it is visible. There is a cart/hand truck in the background room, but the rules state a cart or hand truck is never a barrier. No signs restrict the route, and no fixed barrier spans the opening. The path is clear for the robot to continue.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.261923687,
+   "generation_s": 6.261923687,
+   "newest_frame_s": -0.000739399,
+   "input_tokens": 2912,
+   "output_tokens": 294,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n- **Scene:** An indoor hallway or room.\n- **Left side:** A large wooden cabinet or wardrobe with handles.\n- **Right side:** A white wall with a TV stand on wheels.\n- **Center/Background:** A doorway leading to another room.\n- **Doorway:** The doorway is open. I can see through it into another room with a wooden door and a white wall.\n- **Floor:** The floor is a light grey, speckled material (likely vinyl or linoleum).\n- **Obstacles:** There are no objects blocking the doorway. No signs are visible on or across the doorway. No people are moving.\n- **Signs:** There are no signs visible in the image.\n\n**2. Evaluate against the Rules:**\n- **Proceed condition:** \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\n    - Opening visible? Yes.\n    - Floor through it visible? Yes.\n    - No object stands in or spans the opening? Yes, the doorway is",
+   "text": "Proceed",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 9.741315202,
+        "sha256": "014a9cf0799b3782eed6a97732f0d82396b6aebd2285cca47f679caeed5c9a55"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 9.761923687,
+   "end_s": 15.26885032,
+   "generation_s": 5.506926633,
+   "newest_frame_s": 9.741315202,
+   "input_tokens": 4417,
+   "output_tokens": 294,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 9.761923687,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\n\n**1. Analyze the initial image (Round 0):**\n- The robot is stopped in front of a doorway.\n- To the left are wooden cabinets.\n- To the right is a white wall with a TV on a stand.\n- Through the doorway, I can see another room with a wooden door and a cart/hand truck.\n- The floor through the doorway is visible.\n- There are no signs blocking the doorway.\n- There is no fixed barrier spanning the full width of the opening. The cart is in the background, not blocking the opening itself.\n- The opening and floor through it are visible.\n- No object stands *in* or *spans* the opening. The cart is further back in the room.\n- No sign applies to this route restricting it.\n\n**2. Analyze the second image (Round 1):**\n- This is a slightly newer image (timestamp 1795781356883361297 vs 1795781347141306696).\n- The view is very similar.\n- The cart/hand truck is visible in",
+   "text": "Proceed",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 18.757355904,
+        "sha256": "9ca117389125eaf0466cdc8bf0798fe415b0a34629757c52c82a184855f97546"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 18.76885032,
+   "end_s": 27.988103843,
+   "generation_s": 9.219253523,
+   "newest_frame_s": 18.757355904,
+   "input_tokens": 6143,
+   "output_tokens": 387,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 18.76885032,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the camera images provided.\n\n**1. Analyze the Goal:**\nThe robot is travelling to Zone B and has stopped at a doorway. I need to decide if it should:\n- **PROCEED_CURRENT_ROUTE**: If the opening and floor are visible, no object blocks it, and no sign restricts it.\n- **REPLAN_ROUTE**: If the route is deliberately closed (sign says closed, fixed barrier spans opening). Note: A cart/hand truck is *never* a barrier.\n- **OPERATOR**: If unresolved (door closed, movable object blocks, something moving, opening/floor hidden, sign unreadable/contradictory).\n\n**2. Analyze the Evidence (Images):**\n- **Round 0:** Shows a doorway. To the left are wooden cabinets. To the right is a white wall with a TV on a stand. Through the doorway, there is another room with a wooden door and a cart/hand truck in the background. The floor is visible and clear in the foreground. The opening itself seems clear.\n- **Round 1:** Similar view. A cart/hand truck is visible through the doorway in the background room. It is",
+   "text": "Proceed"
+  }
+ ]
+}

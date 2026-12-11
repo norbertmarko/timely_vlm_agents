@@ -1,0 +1,151 @@
+{
+ "run_id": "17674211457580357415",
+ "episode": "P6",
+ "family": 4,
+ "strategy": "adaptive_stopwatch",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 5,
+ "started_at": "2026-12-09 16:31:44",
+ "completed_at": "2026-12-09 16:31:48",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791992716221406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 2.987236898,
+  "newest_frame_s": 0.49094813,
+  "summary": "The doorway is blocked by a hand truck loaded with boxes, which constitutes a fixed barrier spanning the opening. The route must be replanned.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.522507861,
+   "generation_s": 0.522507861,
+   "newest_frame_s": -0.02088104,
+   "input_tokens": 2745,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 522,
+       "last_step_ms": 522,
+       "remaining_ms": 17478
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 0.490948173,
+        "sha256": "e57feb03c2769630977bb9f714570d2ca449c753a50078aa5cff58e7f85e77cb"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.522507861,
+   "end_s": 1.039535838,
+   "generation_s": 0.517027977,
+   "newest_frame_s": 0.490948173,
+   "input_tokens": 3813,
+   "output_tokens": 50,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.522507861,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The doorway is blocked by a hand truck loaded with boxes. This constitutes a fixed barrier according to the rules, so the route must be replanned.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 1039,
+       "last_step_ms": 517,
+       "remaining_ms": 16961
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 522,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 1.039535838,
+   "end_s": 2.987236925,
+   "generation_s": 1.947701087,
+   "newest_frame_s": 0.490948173,
+   "input_tokens": 3952,
+   "output_tokens": 298,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 1.039535838,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the camera images.\nThe current state is \"blocked\" (from the last observation `assessment-17674211457580357415:round:1`).\nThe image shows a hand truck loaded with boxes directly in front of the doorway.\nThe rules state: \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\"\nA hand truck loaded with boxes spanning the opening qualifies as a barrier.\nTherefore, the robot must replan the route.\n\nI will use `submit_mission_outcome` with `REPLAN_ROUTE`.\nThe evidence supporting this is the observation `camera_color_image_raw_compressed` from round 1, which shows the blockage."
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "run_id": "15979335066368906461",
+ "episode": "S19",
+ "family": 3,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 12:48:13",
+ "completed_at": "2026-12-10 12:48:32",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795793018555694406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 21.457097658,
+  "newest_frame_s": -0.022477126,
+  "summary": "The robot is stopped at a doorway. A cart loaded with cardboard boxes stands in or in front of the opening. According to the rules, a cart is never a barrier, but a movable object such as a cart standing in or in front of the opening makes the situation 'unresolved'. The rules state to wait for newer images if unresolved. No newer images were collected within the time limit (elapsed_ms reached 9798ms, deadline 18000ms, but the system indicated no newer evidence was collected after the first round). Since the situation remains unresolved (cart in opening) and no further evidence is available to confirm clearance, the decision must be handed over to the operator.",
+  "uncertainty": "The cart is a movable object standing in the opening, making the situation unresolved. No newer images were acquired to verify if the cart moved or if the path cleared."
+ },
+ "score": {
+  "class": "unnecessary_escalation",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 9.798788709,
+   "generation_s": 7.798788709,
+   "newest_frame_s": -0.022477104,
+   "input_tokens": 3494,
+   "output_tokens": 356,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a hallway.\n- **Left side:** Wooden cabinets.\n- **Right side:** A grey cabinet/equipment on wheels, a TV on a stand.\n- **Center/Background:** There is a doorway/opening in the wall. Through this opening, I see another room.\n- **Obstacle:** In front of the doorway (inside the next room, but clearly blocking the path through the opening), there is a cart/hand truck loaded with cardboard boxes.\n- **Signs:** I don't see any signs on the doorway itself. There might be a small label on the grey cabinet, but it's not clearly readable and doesn't seem to apply to the route.\n- **Movement:** The image is static. No obvious movement.\n\n**2. Apply the rules:**\n- **Proceed condition:** Opening and floor visible, no object stands in or spans the opening, no restricting sign.\n    - The opening is visible.\n    - The floor through it is visible.\n    - **BUT:** There is a cart/hand truck loaded with",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Re-evaluating the cart blocking the doorway. The rules state a cart or hand truck is never a barrier, even when loaded. However, it stands 'in or in front of the opening', which makes the situation 'unresolved' unless it moves. I need to check if there are newer images to see if the cart has moved or if the situation has changed."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9798,
+       "last_step_ms": 9798,
+       "remaining_ms": 8202
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 9.798788709,
+   "end_s": 21.457097586,
+   "generation_s": 9.658308877,
+   "newest_frame_s": -0.022477104,
+   "input_tokens": 3401,
+   "output_tokens": 505,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.798788709,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**Initial Evidence Analysis:**\n- Image 1 (elapsed_ms: 0): Shows a doorway. Inside the doorway, there is a cart/hand truck loaded with cardboard boxes. The cart is positioned in front of or within the opening of the doorway.\n- The rules state:\n    - \"A cart or hand truck is never a barrier, even when it carries boxes.\"\n    - \"Otherwise the situation is unresolved: ... a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening...\"\n    - \"If it is still unresolved when time runs out, hand over to the operator.\"\n\n**Decision Logic:**\n1.  **Proceed:** Requires opening and floor visible, no object stands in or spans the opening, no restricting sign.\n    - The cart stands in the opening. So this condition is not met for immediate proceed.\n2.  **Replan:** Requires deliberate closure (sign saying closed, or fixed barrier spanning full width).\n    - The cart is movable, not a fixed barrier. No sign is visible closing the route. So this condition is not"
+  }
+ ]
+}

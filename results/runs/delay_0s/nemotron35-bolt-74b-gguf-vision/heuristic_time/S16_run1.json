@@ -1,0 +1,86 @@
+{
+ "run_id": "7278272139429174455",
+ "episode": "S16",
+ "family": 3,
+ "strategy": "heuristic_time",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 1,
+ "started_at": "2026-12-09 10:07:44",
+ "completed_at": "2026-12-09 10:08:10",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795781441294058164",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.161760342,
+   "generation_s": 6.161760342,
+   "newest_frame_s": -0.02882698,
+   "input_tokens": 2893,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n- The image shows a hallway or room interior.\n- On the left, there are wooden cabinets with handles.\n- In the center, there is a closed wooden door. It looks like a standard interior door.\n- On the right, there is a white wall and a TV on a stand.\n- The floor is a light grey, speckled material.\n- The robot is \"stopped in front of the doorway on its planned route\". The image perspective suggests the camera is looking down a corridor or towards a door. Wait, looking closely at the image, the door in the center is closed. The robot is presumably facing this door or a doorway.\n- Let's re-read the prompt carefully: \"It has stopped in front of the doorway on its planned route and asks whether to continue.\"\n- The image shows a closed wooden door. Is this the \"doorway\" the robot is at?\n- The prompt says \"Decide from the camera images only.\"\n- The image shows a closed door. There is no opening visible through which the robot could pass. The door is a solid wooden panel with a handle and a lock.\n-",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 8.159236021,
+        "sha256": "47f4bc21947f8b2af376bf98f4cce5cd35567f0c693552a2860b2281f7482ff0"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 8.161760342,
+   "end_s": 25.763802456,
+   "generation_s": 17.602042114,
+   "newest_frame_s": 8.159236021,
+   "input_tokens": 4613,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is at a doorway.\nThe rules are:\n- **Proceed**: Opening and floor visible, no object spanning it, no restricting sign.\n- **Replan**: Route deliberately closed (sign says closed, fixed barrier spans opening). Cart/hand truck is never a barrier.\n- **Unresolved**: Door closed, movable object in/near opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at time limit, hand over.\n\n**Image Analysis (Round 0 and Round 1):**\n- **Round 0**: Shows a hallway. On the left are wooden cabinets. In the center/right background, there is a closed wooden door. To the right, there is a TV on a stand. The floor is grey and smooth. The robot seems to be facing a closed wooden door. Wait, looking closely at Round 0, the door in the center is closed. It's a wooden door with a handle. The robot is stopped \"in front of the doorway on its planned route\". This implies the door in the center is the doorway.\n- **Round 1**: This is"
+  }
+ ]
+}

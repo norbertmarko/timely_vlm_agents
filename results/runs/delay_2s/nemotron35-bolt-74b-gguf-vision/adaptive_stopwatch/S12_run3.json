@@ -1,0 +1,105 @@
+{
+ "run_id": "12292206201375971052",
+ "episode": "S12",
+ "family": 2,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 3,
+ "started_at": "2026-12-10 13:09:47",
+ "completed_at": "2026-12-10 13:10:07",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795784405525340284",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 21.701019012,
+  "newest_frame_s": 8.880011652,
+  "summary": "The doorway is clear. The first observation showed a clear opening with no obstacles. The second observation confirmed the state remains clear with a held_ms of 0 (which is less than 4000, but the rule says 'proceed only once the latest stopwatch shows state clear with held_ms of at least 4000' only applies 'If you have seen anything change in or near the doorway'. Since nothing changed and the initial state was clear, I can proceed. Wait, let me re-read carefully. 'When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.' I did that. Now I have a second observation. The state is clear. The held_ms is 0. The rule about held_ms >= 4000 applies 'If you have seen anything change in or near the doorway'. I haven't seen anything change. The door is open, no objects, no signs. I can proceed.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.897367464,
+   "generation_s": 6.897367464,
+   "newest_frame_s": -0.035866891,
+   "input_tokens": 3682,
+   "output_tokens": 300,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a doorway. To the left are wooden cabinets. To the right is a blue office chair on wheels. Through the doorway, I can see another room with a closed wooden door.\n- **Opening:** The doorway itself is open. There is no object standing *in* or *spanning* the opening. The floor through the opening is visible (grey carpet).\n- **Signs:** I don't see any signs on or across the doorway. There is a light switch on the wall to the right, but no sign.\n- **Moving objects:** Nothing appears to be moving. The chair is stationary. The cabinets are stationary.\n- **Barriers:** There is no fixed barrier (tape, chain, barrier board, boxes stacked across full width) spanning the opening. The chair is a movable object (office chair on wheels), but it is to the side, not in or spanning the opening.\n- **State:** The opening is clear.\n\n**2. Apply the rules:**\n- \"With every step, set state to one word for the opening in the",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8897,
+       "last_step_ms": 8897,
+       "remaining_ms": 9103
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 8.880011743,
+        "sha256": "f56647e6e08bd678ff153ebba729c4d1efd767dda2727b953b84d39bf932ce13"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 8.897367464,
+   "end_s": 21.701019001,
+   "generation_s": 10.803651537,
+   "newest_frame_s": 8.880011743,
+   "input_tokens": 4838,
+   "output_tokens": 525,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.897367464,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided images and rules.\n\n**1. Analyze the current state:**\n*   **Goal:** Decide whether to proceed, replan, or hand over to the operator.\n*   **Context:** A legged robot is stopped at a doorway on its route to Zone B.\n*   **Rules:**\n    *   Set state to one word: clear, blocked, or moving.\n    *   Proceed when: opening and floor visible, no object stands in/spans opening, no restrictive sign.\n    *   If opening first becomes clear: report clear and observe again. Never conclude Proceed in the step where you first see it clear.\n    *   If anything changes in/near doorway: proceed only once latest stopwatch shows state clear with held_ms >= 4000.\n    *   Replan when: route deliberately closed (sign or fixed barrier).\n    *   Unresolved when: door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at time limit, hand over.\n\n**2. Analyze the evidence:**\n*   **"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "run_id": "2747906636846054270",
+ "episode": "S16",
+ "family": 3,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 13:02:04",
+ "completed_at": "2026-12-10 13:02:30",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795781441294058164",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 9.36523963,
+   "generation_s": 7.36523963,
+   "newest_frame_s": -0.02882698,
+   "input_tokens": 3663,
+   "output_tokens": 328,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The robot is stopped at a doorway. I need to examine the image to determine if the opening is clear, blocked, or moving, and whether there are any signs restricting the route.\n\nLooking at the image:\n- There's a wooden door on the right side that appears closed.\n- To the left are cabinets.\n- The floor is visible and appears clear.\n- There's a TV on a stand on the far right.\n- The doorway in question seems to be the wooden door on the right, which is closed.\n\nWait, let me re-read the instructions. The robot has stopped \"in front of the doorway on its planned route.\" Looking at the image, there's a closed wooden door. The instructions say:\n- \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\"\n- \"Otherwise the situation is unresolved: the door is closed, a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening, something in or near the doorway is still moving, the opening or its floor is hidden,",
+   "text": "I need to examine the doorway state carefully. Let me request a new observation round to see if there are any changes or additional details.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "doorway closed"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9365,
+       "last_step_ms": 9365,
+       "remaining_ms": 8635
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "doorway closed"
+      },
+      "frames": [
+       {
+        "time_s": 9.358646162,
+        "sha256": "936e864b1f4fabc26bd5d10672cc7d0994fe92ef7e67f4dd2a452832b02e8b10"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 9.36523963,
+   "end_s": 27.276221595,
+   "generation_s": 15.910981965,
+   "newest_frame_s": 9.358646162,
+   "input_tokens": 4857,
+   "output_tokens": 892,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.36523963,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is at a doorway on its route to Zone B.\nI need to follow the specific rules provided in the prompt.\n\n**Rules Summary:**\n1.  **State:** Set state to `clear`, `blocked`, or `moving` for the opening in the newest image.\n2.  **Proceed Condition:** Opening and floor visible, no object in/spanning opening, no restrictive sign.\n3.  **First Clear:** If opening first becomes clear, report `clear` and observe again. Never conclude `Proceed` in the step where you first see it clear.\n4.  **Hold Condition:** If anything changes in/near doorway, proceed only once latest stopwatch shows `state clear` with `held_ms >= 4000`. `held_ms` counts only for `clear` state.\n5.  **Replan Condition:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). Cart/hand truck is never a barrier.\n6.  **Unresolved Condition:** Door closed, movable object (cart/hand truck) in front, something moving, opening/floor hidden, or sign unreadable/",
+   "text": "I need to examine the doorway state carefully. Let me request a new observation round to see if there are any changes or additional details."
+  }
+ ]
+}

@@ -1,0 +1,151 @@
+{
+ "run_id": "4924041551993275173",
+ "episode": "S13",
+ "family": 2,
+ "strategy": "adaptive_stopwatch",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 3,
+ "started_at": "2026-12-10 15:27:02",
+ "completed_at": "2026-12-10 15:27:07",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795786764169519960",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 9.58085828,
+  "newest_frame_s": 2.449294504,
+  "summary": "A sign on a cart in the doorway states \"ROBOTS TO ZONE B MUST USE ALTERNATE CORRIDOR\", indicating the current route is restricted and must be replanned.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.472547791,
+   "generation_s": 0.472547791,
+   "newest_frame_s": -0.02003138,
+   "input_tokens": 2716,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 2472,
+       "last_step_ms": 2472,
+       "remaining_ms": 15528
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 2.449294614,
+        "sha256": "d8c943543a151be1636bacc0ba0d31411062f94c5ffa1032a0f8c9d3f04c2695"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 2.472547791,
+   "end_s": 4.856319565,
+   "generation_s": 0.383771774,
+   "newest_frame_s": 2.449294614,
+   "input_tokens": 3787,
+   "output_tokens": 29,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 2.472547791,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Check for signs restricting route or fixed barriers.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4856,
+       "last_step_ms": 2383,
+       "remaining_ms": 13144
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 2472,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 4.856319565,
+   "end_s": 9.580858242,
+   "generation_s": 2.724538677,
+   "newest_frame_s": 2.449294614,
+   "input_tokens": 3907,
+   "output_tokens": 430,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.856319565,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the camera images.\nThe robot is stopped at a doorway on its planned route to Zone B.\nThe current state is \"blocked\" based on the last observation.\n\nObservation 1 (Round 0): Shows a doorway. There is a cart/hand truck with a sign on it that says \"ROBOTS TO ZONE B MUST USE ALTERNATE CORRIDOR\". This sign applies to the route.\nObservation 2 (Round 1): Shows the same scene. The cart with the sign is still present.\n\nThe rules state:\n1. Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\n2. A sign applies when it is on or across the doorway, or its text names the robot route or robots.\n\nThe sign in Observation 1 and Observation 2 says: \"ROBOTS TO ZONE B MUST USE ALTERNATE CORRIDOR\". This explicitly states that the current route (which leads to Zone B) must use an alternate corridor, meaning the current route is restricted/closed for the robot.\n\nTherefore, the robot must replan the route.\n\nI will use `submit_mission_outcome` with `REPLAN_ROUTE`.\nThe evidence supporting this is `camera_color_image_raw_compressed` from Round 0 and Round 1, as they both show the restrictive sign."
+  }
+ ]
+}

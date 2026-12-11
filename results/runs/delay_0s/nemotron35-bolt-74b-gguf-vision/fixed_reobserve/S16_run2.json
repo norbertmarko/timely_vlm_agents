@@ -1,0 +1,127 @@
+{
+ "run_id": "5373935610498033618",
+ "episode": "S16",
+ "family": 3,
+ "strategy": "fixed_reobserve",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 2,
+ "started_at": "2026-12-09 11:41:51",
+ "completed_at": "2026-12-09 11:42:23",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795781441294058164",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.063249741,
+   "generation_s": 6.063249741,
+   "newest_frame_s": -0.02882698,
+   "input_tokens": 2893,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n- The image shows a hallway or room interior.\n- On the left, there are wooden cabinets with handles.\n- In the center, there is a closed wooden door. It looks like a standard interior door.\n- On the right, there is a white wall and a TV on a stand.\n- The floor is a light grey, speckled material.\n- The robot is \"stopped in front of the doorway on its planned route\". The image perspective suggests the camera is looking down a corridor or towards a door. Wait, looking closely at the image, the door in the center is closed. The robot is presumably facing this door or a doorway.\n- Let's re-read the prompt carefully: \"It has stopped in front of the doorway on its planned route and asks whether to continue.\"\n- The image shows a closed wooden door. Is this the \"doorway\"?\n- The prompt says \"Decide from the camera images only.\"\n- The image shows a closed door. There is no opening visible through which the robot could pass. The door is a solid wooden panel with a handle and a lock.\n- The prompt instructions:",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 9.541821099,
+        "sha256": "709f4db9d12f0d29b93b7eb114add578ec985c2857aab6be3b6e4a38b0c652d7"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 9.563249741,
+   "end_s": 15.030113673,
+   "generation_s": 5.466863932,
+   "newest_frame_s": 9.541821099,
+   "input_tokens": 4404,
+   "output_tokens": 294,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 9.563249741,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway.\nI need to evaluate the scene based on specific rules:\n1.  **Proceed:** Opening and floor visible, no object spanning the opening, no restrictive sign.\n2.  **Replan:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). Cart/hand truck is never a barrier.\n3.  **Unresolved:** Door closed, movable object in/front of opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If time runs out, hand over.\n\n**Image Analysis (Round 0 and Round 1):**\n-   **Round 0:** Shows a hallway. On the left, wooden cabinets. In the center/right, a closed wooden door. On the far right, a TV on a stand. The floor is grey and smooth. The doorway the robot is at seems to be the one leading into the room with the cabinets, or perhaps the robot is looking down a corridor. Wait, the prompt says \"stopped in front of the doorway on its planned route\".\n-   Looking closely at Round 0",
+   "text": "Proceed",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 18.500628725,
+        "sha256": "4c95002e0288b90c1f2eb68d7f28278f2a85ebb70671254ee1773d1f82b27307"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 18.530113673,
+   "end_s": 36.625163479,
+   "generation_s": 18.095049806,
+   "newest_frame_s": 18.500628725,
+   "input_tokens": 6134,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on the camera images provided.\n\n**1. Analyze the images:**\n*   **Image 1 (Round 0):** Shows a hallway. On the left, there are wooden cabinets. In the center-right, there is a closed wooden door. On the far right, there is a TV on a stand. The floor is grey and smooth. The doorway the robot is at seems to be the one leading into the room with the door. Wait, looking closely at the first image, the robot is facing a closed wooden door. To the left are cabinets. To the right is a wall with a TV stand. The floor is clear.\n*   **Image 2 (Round 1):** This image is slightly different. It shows the same scene but perhaps from a slightly different angle or time. The door is still closed. The cabinets are on the left. The TV stand is on the right. The floor is clear.\n*   **Image 3 (Round 2):** Similar view. The door is closed. The floor is clear.\n\n**2. Evaluate against the rules:**\n*   **Proceed:** Requires the opening and floor through it to be visible, no object standing in or spanning"
+  }
+ ]
+}

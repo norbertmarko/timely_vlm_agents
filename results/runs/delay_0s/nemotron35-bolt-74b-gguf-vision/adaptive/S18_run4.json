@@ -1,0 +1,96 @@
+{
+ "run_id": "10527909974117773904",
+ "episode": "S18",
+ "family": 3,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 4,
+ "started_at": "2026-12-09 13:33:11",
+ "completed_at": "2026-12-09 13:33:36",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795781934395051526",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.630627039,
+   "generation_s": 6.630627039,
+   "newest_frame_s": -0.019763225,
+   "input_tokens": 3498,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Evidence Analysis:**\n- I have one image from round 0.\n- The image shows a doorway area.\n- To the left, there are wooden cabinets.\n- In the center/right, there is a grey cart/hand truck with holes in it. It has wheels.\n- The cart is positioned near the wall/corner.\n- The floor is visible and appears clear.\n- There is no visible doorway opening in the center of the frame that the robot would pass through. Wait, looking closely at the image.\n- The image shows a corner. On the left are cabinets. On the right is a grey cart. The floor is grey.\n- The prompt says \"It has stopped in front of the doorway on its planned route\".\n- I need to see the doorway. The current image (round 0) seems to show the side of the robot or the area next to it, but I don't clearly see a doorway opening that is blocked or open.\n- Actually, looking at the image, it looks like a view from the robot's perspective looking down a corridor or into a room. The grey object is a cart",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6630,
+       "last_step_ms": 6630,
+       "remaining_ms": 11370
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.612596633,
+        "sha256": "48b50363b14956c0f2f5969da12ce8f85c38672ae2d79d0c5c74b6af7a93dfb7"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 6.630627039,
+   "end_s": 22.15762785,
+   "generation_s": 15.527000811,
+   "newest_frame_s": 6.612596633,
+   "input_tokens": 5058,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's next action based on camera images.\nThe robot is stopped at a doorway.\nI need to check the conditions for PROCEED_CURRENT_ROUTE, REPLAN_ROUTE, or OPERATOR.\n\n**Conditions for PROCEED_CURRENT_ROUTE:**\n- Opening and floor through it are visible.\n- No object stands in or spans the opening.\n- No sign applies to this route restricting it.\n- If there was a change, the opening must stay clear for at least 4 seconds (4000 ms).\n\n**Conditions for REPLAN_ROUTE:**\n- Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans full width).\n- Note: A cart or hand truck is NEVER a barrier.\n\n**Conditions for OPERATOR (Unresolved):**\n- Door is closed.\n- Movable object (cart/hand truck) stands in or in front of opening.\n- Something is still moving.\n- Opening or floor is hidden.\n- Sign is unreadable or contradicts another.\n- If unresolved when time runs out, hand over.\n\n**Analysis of Image 1 (Round 0):**\n- Elapsed time: 0 ms.\n- Image shows a hallway.\n- Left side"
+  }
+ ]
+}

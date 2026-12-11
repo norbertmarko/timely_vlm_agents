@@ -1,0 +1,151 @@
+{
+ "run_id": "12896038782783761053",
+ "episode": "P6",
+ "family": 4,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 4,
+ "started_at": "2026-12-09 13:29:56",
+ "completed_at": "2026-12-09 13:30:23",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791992716221406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 24.377984034,
+  "newest_frame_s": 12.752684066,
+  "summary": "The robot is stopped in front of a doorway. A hand truck loaded with cardboard boxes is positioned directly in front of the doorway, obstructing the path. According to the rules, a movable object such as a cart or hand truck standing in or in front of the opening makes the situation unresolved, requiring a replan or operator handover. Since the robot cannot proceed through the blocked doorway, the current route cannot be used.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.878249044,
+   "generation_s": 6.878249044,
+   "newest_frame_s": -0.02088104,
+   "input_tokens": 3504,
+   "output_tokens": 321,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Analysis:**\n- The robot is stopped at a doorway.\n- I need to look at the camera images provided.\n- The initial round (round 0) shows a cart with cardboard boxes on it.\n- The cart is positioned in front of a doorway/opening.\n- The cart has wheels and a handle. It is a hand truck or cart.\n- The rules state: \"A cart or hand truck is never a barrier, even when it carries boxes.\"\n- However, the rules also say: \"Otherwise the situation is unresolved: ... a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening...\"\n- Wait, let's re-read carefully.\n    - \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\n    - \"Replan when the route is deliberately closed: ... or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening. A cart or hand truck is never a",
+   "text": "{\n  \"action\": \"request_observation_round\",\n  \"observations\": [\n    \"camera_color_image_raw_compressed\"\n  ]\n}",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6878,
+       "last_step_ms": 6878,
+       "remaining_ms": 11122
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.845029388,
+        "sha256": "19ac583b2ed37d77e32a30cccb0d0d23734ed99ea7dd4895ad4e72f18f82b9ed"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.878249044,
+   "end_s": 12.779294531,
+   "generation_s": 5.901045487,
+   "newest_frame_s": 6.845029388,
+   "input_tokens": 5078,
+   "output_tokens": 321,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.878249044,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided images and rules.\n\n**1. Analyze the initial state and rules:**\n- **Goal:** Decide if the robot should proceed, replan, or hand over to the operator.\n- **Robot state:** Stopped at a doorway on its planned route to Zone B.\n- **Rules for Proceeding:**\n    - Opening and floor through it are visible.\n    - No object stands in or spans the opening.\n    - No sign restricting the route.\n    - If something changed, wait 4 seconds (4000ms) for it to stay clear.\n- **Rules for Replanning:**\n    - Route is deliberately closed (sign saying closed/unavailable).\n    - Fixed barrier (tape, chain, barrier board, boxes stacked across full width) spans the opening.\n    - *Crucial exception:* A cart or hand truck is **never** a barrier, even when loaded.\n- **Rules for Unresolved/Operator:**\n    - Door is closed.\n    - Movable object (cart/hand truck) stands in or in front of the opening.\n    - Something is moving.\n    - Opening/floor is hidden.\n    - Sign is unreadable or",
+   "text": "{\n  \"action\": \"request_observation_round\",\n  \"observations\": [\n    \"camera_color_image_raw_compressed\"\n  ]\n}",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 12779,
+       "last_step_ms": 5901,
+       "remaining_ms": 5221
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 12.752684067,
+        "sha256": "15e8116042a9900d7b5013f201be5516ec89f796dd959417231f03d7427e9f27"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 12.779294531,
+   "end_s": 24.377984019,
+   "generation_s": 11.598689488,
+   "newest_frame_s": 12.752684067,
+   "input_tokens": 6407,
+   "output_tokens": 561,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 12.779294531,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided images and rules.\n\n**1. Analyze the Rule Set:**\n*   **Goal:** Decide to PROCEED_CURRENT_ROUTE, REPLAN_ROUTE, or OPERATOR.\n*   **Proceed Condition:** Opening and floor through it are visible, no object stands in or spans the opening, no sign restricting it.\n*   **Wait/Stability Condition:** If something changes near the doorway, wait until it's clear and unchanged for at least 4 seconds (4000 ms).\n*   **Replan Condition:** Route is deliberately closed (sign, fixed barrier spanning full width). A cart/hand truck is *never* a barrier.\n*   **Unresolved Condition:** Door is closed, movable object (cart/hand truck) stands in/in front of opening, something is moving, opening/floor hidden, or sign unreadable/contradictory.\n*   **Time Limit:** Stop collecting when goal can be answered or collection limit reached.\n\n**2. Analyze the Evidence (Images):**\n*   **Image 1 (Round 0, elapsed_ms=0):** Shows a hand truck (cart) loaded with three cardboard boxes",
+   "text": "{\n  \"action\": \"submit_mission_outcome\",\n  \"outcome_id\": \"REPLAN_ROUTE\",\n  \"summary\": \"The robot is stopped in front of a doorway. A hand truck loaded with cardboard boxes is positioned directly in front of the doorway, obstructing the path. According to the rules, a movable object such as a cart or hand truck standing in or in front of the opening makes the situation unresolved, requiring a replan or operator handover. Since the robot cannot proceed through the blocked doorway, the current route cannot be used.\",\n  \"evidence_observation_ids\": [\n    \"camera_color_image_raw_compressed\"\n  ],\n  \"uncertainty\": null\n}"
+  }
+ ]
+}

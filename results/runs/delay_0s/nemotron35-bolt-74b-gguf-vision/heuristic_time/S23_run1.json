@@ -1,0 +1,93 @@
+{
+ "run_id": "2112054338417246500",
+ "episode": "S23",
+ "family": 4,
+ "strategy": "heuristic_time",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 1,
+ "started_at": "2026-12-09 10:10:13",
+ "completed_at": "2026-12-09 10:10:29",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791616519472690",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 16.266063566,
+  "newest_frame_s": 8.081239246,
+  "summary": "The robot is stopped in front of a closed wooden door. The opening is not visible; the door itself is a closed barrier blocking the route. No sign is visible, but the closed door constitutes a barrier preventing passage.",
+  "uncertainty": "None"
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.083268018,
+   "generation_s": 6.083268018,
+   "newest_frame_s": -0.009210857,
+   "input_tokens": 2892,
+   "output_tokens": 292,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n- **Scene:** An indoor hallway or room.\n- **Left side:** Wooden cabinets with handles.\n- **Center/Background:** A closed wooden door. It looks like a standard interior door.\n- **Right side:** A white wall, a TV on a stand, and some equipment (looks like a cart or hand truck with wheels).\n- **Floor:** Grey, smooth flooring.\n- **Doorway:** The robot is stopped \"in front of the doorway on its planned route\". Looking at the image, there is a closed wooden door in the center. The robot seems to be facing this door. Wait, let me look closer. The prompt says \"stopped in front of the doorway\". The image shows a closed door. Is there an opening? No, the door is closed. It's a solid wooden panel with a handle.\n- **Signs:** I don't see any signs on the door or nearby.\n- **Objects:** There is a cart/hand truck on the right side, but it is not in the doorway. It's against the wall.\n- **People:** No people visible.\n\n**2",
+   "text": "Proceed",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 8.081239225,
+        "sha256": "8b0f5a30a3769825ffe9d69a2cf34afe8c7f06fb26a6e8c54d2626b416e963af"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 8.083268018,
+   "end_s": 16.266063459,
+   "generation_s": 8.182795441,
+   "newest_frame_s": 8.081239225,
+   "input_tokens": 4610,
+   "output_tokens": 374,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.083268018,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided images.\n\n**1. Analyze the initial image (Round 0):**\n- The image shows a hallway or room.\n- On the left, there are wooden cabinets.\n- In the center, there is a closed wooden door.\n- On the right, there is a white wall and a TV stand with a TV.\n- The floor is a light grey/blue color.\n- The robot is stopped \"in front of the doorway on its planned route\". Wait, looking closely at the image, the robot seems to be facing towards the closed wooden door in the center. Or perhaps it's facing down the hallway. Let's re-read the prompt. \"It has stopped in front of the doorway on its planned route.\"\n- The prompt asks to decide whether to continue, replan, or hand over.\n- Criteria for PROCEED: Opening and floor through it visible, no object stands in or spans the opening, no sign restricting it.\n- Criteria for REPLAN: Route deliberately closed (sign says closed, fixed barrier spans opening).\n- Criteria for UNRESOLVED/OPERATOR: Door is closed, movable object stands in/front, something moving, opening/floor"
+  }
+ ]
+}

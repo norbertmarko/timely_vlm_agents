@@ -1,0 +1,91 @@
+{
+ "run_id": "11181753239161588065",
+ "episode": "S8",
+ "family": 1,
+ "strategy": "heuristic_time",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 14:13:56",
+ "completed_at": "2026-12-10 14:14:00",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795793841162461169",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 9.264900623,
+  "newest_frame_s": 6.380008975,
+  "summary": "The doorway is open, the floor through it is visible, and there are no objects or signs restricting passage.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 4.392524114,
+   "generation_s": 2.392524114,
+   "newest_frame_s": -0.030543237,
+   "input_tokens": 2161,
+   "output_tokens": 345,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the provided camera image, given its current location at a doorway on its planned route to Zone B.\n\nI need to apply the decision criteria:\n1.  **Proceed:** If the opening and the floor through it are visible, no object stands in or spans the opening, and no sign restricts it.\n2.  **Replan:** If the route is deliberately closed by a sign or a fixed barrier.\n3.  **Unresolved (Wait/Hand over):** Otherwise (door closed, movable object blocking, moving things, hidden opening, unreadable/contradictory sign).\n\n**Analysis of the image (observation_id: camera_color_image_raw_compressed):**\nThe image shows a hallway. The robot appears to be stopped at a doorway leading into another area.\n*   The doorway visible on the right side of the image appears to be open, or at least the passage seems clear.\n*   There are no visible signs restricting the route.\n*   There are no visible fixed barriers (tape, chain, barrier board, boxes) spanning the opening.\n*   There are no visible movable objects (carts, hand trucks) blocking the opening.\n*   The floor through the opening seems visible.\n\nBased on the visual evidence, the conditions for proceeding are met: the opening is visible, clear of objects/barriers, and there are no restrictive signs.\n\nTherefore, the robot should proceed.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.380008997,
+        "sha256": "b796407c72ad53b3b1c2f426fd1e7adb33dfb82e573ca1aab970a36c1cbb5cf1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 6.392524114,
+   "end_s": 9.264900518,
+   "generation_s": 0.872376404,
+   "newest_frame_s": 6.380008997,
+   "input_tokens": 3299,
+   "output_tokens": 76,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.392524114,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null
+  }
+ ]
+}

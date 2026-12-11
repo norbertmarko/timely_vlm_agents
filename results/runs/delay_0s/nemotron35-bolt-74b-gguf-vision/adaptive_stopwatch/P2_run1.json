@@ -1,0 +1,107 @@
+{
+ "run_id": "12474305576121723057",
+ "episode": "P2",
+ "family": 1,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 1,
+ "started_at": "2026-12-09 13:45:51",
+ "completed_at": "2026-12-09 13:46:06",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780161579136155",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 13.454534501,
+  "newest_frame_s": 6.723224677,
+  "summary": "The route is blocked by a sign on a cart stating 'ROUTE CLOSED'. Although the cart itself is not a barrier, the sign applies to the route and indicates it is closed or unavailable. Therefore, the robot should not proceed.",
+  "uncertainty": "None"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.753590436,
+   "generation_s": 6.753590436,
+   "newest_frame_s": -0.031508707,
+   "input_tokens": 3661,
+   "output_tokens": 301,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The robot is stopped at a doorway. The image shows a sign on a cart that says \"ROUTE CLOSED\". The cart is in front of the doorway. According to the rules, a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier spans the opening. A cart or hand truck is never a barrier, even when it carries boxes. However, the sign is attached to the cart, not to the doorway itself. The rule says: \"A sign applies when it is on or across the doorway, or its text names the robot route or robots. A sign attached to something else (cabinets, another door) applies to that.\" The sign says \"ROUTE CLOSED\". Does it name the robot route or robots? It says \"ROUTE CLOSED\". That might apply to the route. But the sign is on a cart, not on the doorway. The cart is a movable object. The rule says: \"Otherwise the situation is unresolved: the door is closed, a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening, something in or near the doorway is still moving, the opening or its floor is hidden,",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6753,
+       "last_step_ms": 6753,
+       "remaining_ms": 11247
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 6.723224723,
+        "sha256": "92acebbf2dc74f30ec71232dcd4cae24b87d30bb0028adff995453df385c9e43"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 6.753590436,
+   "end_s": 13.454534552,
+   "generation_s": 6.700944116,
+   "newest_frame_s": 6.723224723,
+   "input_tokens": 5218,
+   "output_tokens": 380,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.753590436,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided images and rules.\n\n**1. Analyze the initial state and rules:**\n*   **Goal:** Decide whether to Proceed, Replan, or Hand over to Operator.\n*   **Rule 1:** Set state to \"clear\", \"blocked\", or \"moving\" for the opening in the newest image.\n*   **Rule 2:** Proceed when opening and floor are visible, no object stands in/spans it, and no sign restricts it.\n*   **Rule 3:** When opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\n*   **Rule 4:** If anything changes in/near doorway, proceed only once latest stopwatch shows state clear with held_ms >= 4000.\n*   **Rule 5:** Replan when route is deliberately closed (sign says closed/unavailable, or fixed barrier spans opening). A cart/hand truck is never a barrier.\n*   **Rule 6:** Otherwise unresolved (door closed, movable object in/front, something moving, opening/floor hidden, sign unreadable/contradicts). Wait for"
+  }
+ ]
+}

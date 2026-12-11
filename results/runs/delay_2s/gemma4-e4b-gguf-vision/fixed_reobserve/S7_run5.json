@@ -1,0 +1,130 @@
+{
+ "run_id": "10488118282419130719",
+ "episode": "S7",
+ "family": 1,
+ "strategy": "fixed_reobserve",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 14:50:38",
+ "completed_at": "2026-12-10 14:50:44",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780373045529835",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 17.175605781,
+  "newest_frame_s": 14.188643349,
+  "summary": "The doorway is open, the floor through it is visible, and there are no objects or signs restricting passage.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.45329179,
+   "generation_s": 0.45329179,
+   "newest_frame_s": -0.018775906,
+   "input_tokens": 2206,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 5.937950103,
+        "sha256": "231fb63410b075b02f6de133d683368bf15b316a50a428b78a9f228d2b6f6819"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.95329179,
+   "end_s": 10.696286003,
+   "generation_s": 2.742994213,
+   "newest_frame_s": 5.937950103,
+   "input_tokens": 3232,
+   "output_tokens": 409,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 5.95329179,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the camera images.\nThe robot is stopped at a doorway on its planned route to Zone B.\n\nI have two observations:\n1. `assessment-10488118282419130719:round:0`: Shows the initial view.\n2. `assessment-10488118282419130719:round:1`: Shows a subsequent view.\n\nBoth images appear to show the same scene: a doorway leading into another area.\nIn the doorway/opening, there are some cardboard boxes visible further inside the room.\nThe opening itself seems clear of any fixed barriers (tape, chain, barrier board, boxes stacked across the full width).\nThere are no visible signs restricting the route.\nNo object is standing in or spanning the opening that would constitute a barrier according to the rules (a cart or hand truck is never a barrier).\n\nLet's check the conditions for proceeding:\n\"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\n\n1. \"the opening and the floor through it are visible\": Yes, the doorway is visible, and the floor appears visible through it.\n2. \"no object stands in or spans the opening\": The boxes are *inside* the area beyond the doorway, not spanning the opening itself. They are not blocking the passage in a way that meets the definition of a barrier (like stacked across the full width).\n3. \"no sign that applies to this route restricts it\": No such sign is visible.\n\nSince the conditions for proceeding are met, the robot should proceed.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 14.188643371,
+        "sha256": "ebb22f86ee36b4f61d74107eaac78dc4f56abb84640a6947321e0faabdb4b398"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 14.196286003,
+   "end_s": 17.175605836,
+   "generation_s": 0.979319833,
+   "newest_frame_s": 14.188643371,
+   "input_tokens": 4364,
+   "output_tokens": 76,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 14.196286003,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null
+  }
+ ]
+}

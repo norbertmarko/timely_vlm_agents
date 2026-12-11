@@ -1,0 +1,99 @@
+{
+ "run_id": "802535200328898751",
+ "episode": "S19",
+ "family": 3,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 13:03:08",
+ "completed_at": "2026-12-10 13:03:35",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795793018555694406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.891234895,
+   "generation_s": 6.891234895,
+   "newest_frame_s": -0.022477104,
+   "input_tokens": 3653,
+   "output_tokens": 302,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed through a doorway based on camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a hallway.\n    - Left side: Wooden cabinets.\n    - Center/Background: A doorway leading to another room.\n    - Inside the doorway/room: There is a cart (hand truck) loaded with cardboard boxes. The cart is positioned in front of a closed door or further into the room, but it seems to be obstructing the path through the doorway or at least standing in the area where the robot would need to pass.\n    - Right side: A tall grey cabinet/equipment on wheels, and a TV stand.\n- **State determination:** The prompt asks me to set the state to \"clear\", \"blocked\", or \"moving\".\n    - Is the opening clear? No. There is a cart with boxes in the doorway area.\n    - Is it blocked? The cart is a movable object (hand truck) standing in or in front of the opening. The rules say: \"a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening\" -> situation is unresolved.\n    - Is it moving? No",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8891,
+       "last_step_ms": 8891,
+       "remaining_ms": 9109
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 8.864847035,
+        "sha256": "2f414f6d2690320df969c751c92c757e47105698645ad22e258782ca469eca40"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 8.891234895,
+   "end_s": 28.692201373,
+   "generation_s": 17.800966478,
+   "newest_frame_s": 8.864847035,
+   "input_tokens": 4826,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's next action based on the provided images and rules.\n\n**1. Analyze the initial state and rules:**\n*   **Goal:** Decide if the robot should proceed through the doorway, replan, or hand over to the operator.\n*   **Robot State:** Stopped in front of a doorway.\n*   **Rules for \"Proceed\":**\n    *   Opening and floor through it are visible.\n    *   No object stands in or spans the opening.\n    *   No sign restricts the route.\n    *   If the opening *first* becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\n    *   If anything changes in/near doorway, proceed only once the latest stopwatch shows state `clear` with `held_ms >= 4000`.\n*   **Rules for \"Replan\":**\n    *   Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans full width).\n    *   A cart or hand truck is *never* a barrier, even with boxes.\n*   **Rules for \"Unresolved\" (leading to Operator if time runs out):**\n    *   Door is closed"
+  }
+ ]
+}

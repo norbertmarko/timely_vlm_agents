@@ -1,0 +1,92 @@
+{
+ "run_id": "4053714449744963104",
+ "episode": "P6",
+ "family": 4,
+ "strategy": "heuristic_time",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 2,
+ "started_at": "2026-12-09 10:13:19",
+ "completed_at": "2026-12-09 10:13:36",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791992716221406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 16.421727522,
+  "newest_frame_s": 7.85228573,
+  "summary": "The camera images show a doorway with the floor visible. A hand truck loaded with cardboard boxes is present near the doorway, but the rules explicitly state that a cart or hand truck is never a barrier, even when loaded. There are no signs restricting the route, and no fixed barriers spanning the opening. Therefore, the route is clear for the robot to proceed.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 5.882970962,
+   "generation_s": 5.882970962,
+   "newest_frame_s": -0.02088104,
+   "input_tokens": 2912,
+   "output_tokens": 290,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n- **Scene:** An indoor hallway or room with light-colored cabinets on the left and a white wall on the right.\n- **Object:** A metal hand truck (cart) is positioned in the center-right of the frame.\n- **Contents of Cart:** There are three cardboard boxes stacked on the cart. Two are side-by-side on the bottom, and one is stacked on top of the left one.\n- **Doorway:** There is a doorway visible in the background, slightly to the right of the center. It appears to be an open doorway leading into another room or hallway.\n- **Obstruction:** The hand truck with boxes is positioned *in front of* the doorway. It is not *spanning* the full width of the opening, but it is standing *in* or *in front of* the opening. The prompt says \"no object stands in or spans the opening\" for proceeding. It also says for replanning: \"a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\"\n- **Signs:** I don't see any signs on",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 7.852285756,
+        "sha256": "e6ef8e93cb1e2b3e59086f0ee77c00a7700f7a5bfd6c654cee943786caaee086"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 7.882970962,
+   "end_s": 16.421727591,
+   "generation_s": 8.538756629,
+   "newest_frame_s": 7.852285756,
+   "input_tokens": 4625,
+   "output_tokens": 391,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 7.882970962,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the provided camera images.\n\n**1. Analyze the images:**\n- **Image 1 (Round 0):** Shows a hallway. On the left are wooden cabinets. In the center-right, there is a metal hand truck (cart) loaded with three cardboard boxes. The cart is positioned near a doorway or opening in the background. The floor is visible. There are no signs visible on the doorway itself. The cart is a movable object.\n- **Image 2 (Round 1):** This is a slightly different angle or moment. It shows the same scene: wooden cabinets on the left, a metal hand truck with three cardboard boxes in the center, and a doorway/opening in the background. The cart is clearly visible. The floor is visible. No signs are visible restricting the route.\n\n**2. Apply the decision rules:**\n- **Proceed:** Requires opening and floor visible, no object standing in/spanning the opening, no restrictive sign.\n- **Replan:** Requires a sign saying closed/unavailable, or a fixed barrier (tape, chain, barrier board, boxes stacked on floor across full width) spanning the opening. A cart or hand truck is *never* a barrier."
+  }
+ ]
+}

@@ -1,0 +1,94 @@
+{
+ "run_id": "1741777569888232618",
+ "episode": "S7",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 3,
+ "started_at": "2026-12-10 15:14:38",
+ "completed_at": "2026-12-10 15:14:42",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780373045529835",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 7.029792277,
+  "newest_frame_s": -0.018775787,
+  "summary": "The doorway to Zone B is visible, and there are no signs restricting passage or fixed barriers spanning the opening. Some boxes are visible inside the doorway area, but they do not constitute a barrier across the full width of the opening.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.547465426,
+   "generation_s": 0.547465426,
+   "newest_frame_s": -0.018775906,
+   "input_tokens": 2634,
+   "output_tokens": 44,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Analyze the initial image to determine if the doorway is clear, if there are any signs restricting passage, or if any dynamic changes need to be monitored."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 2547,
+       "last_step_ms": 2547,
+       "remaining_ms": 15453
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 2.547465426,
+   "end_s": 7.029792308,
+   "generation_s": 2.482326882,
+   "newest_frame_s": -0.018775906,
+   "input_tokens": 2753,
+   "output_tokens": 394,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 2.547465426,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or ask for operator help at a doorway leading to Zone B.\nI have one initial image (`camera_color_image_raw_compressed`).\nThe rules for proceeding are:\n1. The opening and the floor through it are visible.\n2. No object stands in or spans the opening.\n3. No sign restricts the route.\n\nIf there were changes, I'd need to wait 4 seconds (4000 ms) after the opening was first clear.\n\nLooking at the image:\n1. The doorway is visible.\n2. There are some cardboard boxes visible *through* the doorway, further inside the room, but they do not appear to be spanning the opening or blocking the path immediately. They are inside the area beyond the threshold.\n3. There are no visible signs restricting the route.\n\nThe boxes are inside the doorway area, but they do not constitute a fixed barrier spanning the opening as defined (tape, chain, barrier board, or boxes stacked on the floor across the full width). They look like items placed inside the room.\n\nSince the opening is visible, nothing is spanning the opening, and there are no signs, I should proceed based on the initial assessment, assuming the boxes inside do not constitute a blockage that requires replanning.\n\nI will use `PROCEED_CURRENT_ROUTE`."
+  }
+ ]
+}

@@ -1,0 +1,208 @@
+{
+ "run_id": "12320203458426262188",
+ "episode": "S8",
+ "family": 1,
+ "strategy": "adaptive_stopwatch",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 16:54:24",
+ "completed_at": "2026-12-10 16:54:31",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795793841162461169",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 12.599890191,
+  "newest_frame_s": 9.271208207,
+  "summary": "The doorway has been observed to be clear for 6415 ms, which exceeds the required 4000 ms threshold. The opening and floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it. The robot should proceed through the doorway.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.629813413,
+   "generation_s": 1.629813413,
+   "newest_frame_s": -0.030543237,
+   "input_tokens": 3432,
+   "output_tokens": 204,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "I have the initial observation. The robot has stopped at a doorway. The image shows a doorway that appears to be open, with a clear view of the floor through it. There are no visible signs blocking the route, and no objects are standing in the doorway.\n\nAccording to the rules:\n- When the opening first becomes clear, I should report \"clear\" and observe again.\n- I should never conclude \"Proceed\" in the step where I first see it clear.\n- I need to wait for newer images to confirm the state.\n\nSince this is the first observation and the doorway appears clear, I should request a new observation round to confirm the state. I'll set the state to \"clear\" since the doorway appears open and unobstructed.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3629,
+       "last_step_ms": 3629,
+       "remaining_ms": 14371
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 3.599907485,
+        "sha256": "d491526117bacb4f228f670d39bfc284a67e2126334fef201b725a1c9942b53e"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.629813413,
+   "end_s": 6.415445718,
+   "generation_s": 0.785632305,
+   "newest_frame_s": 3.599907485,
+   "input_tokens": 5108,
+   "output_tokens": 78,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.629813413,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The doorway is still clear. I need to continue observing to confirm the state has been held for at least 4000 ms before proceeding.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6415,
+       "last_step_ms": 2785,
+       "remaining_ms": 11585
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 3629,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 6.380008997,
+        "sha256": "b796407c72ad53b3b1c2f426fd1e7adb33dfb82e573ca1aab970a36c1cbb5cf1"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.415445718,
+   "end_s": 9.293161986,
+   "generation_s": 0.877716268,
+   "newest_frame_s": 6.380008997,
+   "input_tokens": 6641,
+   "output_tokens": 92,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.415445718,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The doorway is still clear, and the state has been held for 3629 ms. I need to continue observing to confirm the state has been held for at least 4000 ms before proceeding.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": true,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9293,
+       "last_step_ms": 2877,
+       "remaining_ms": 8707
+      },
+      "error": "Assessment media storage reached 1 GiB. Delete finished history before collecting more images.",
+      "ok": false,
+      "stopwatch": {
+       "held_ms": 6415,
+       "state": "clear"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 9.293161986,
+   "end_s": 12.599890316,
+   "generation_s": 1.30672833,
+   "newest_frame_s": 9.271208146,
+   "input_tokens": 6826,
+   "output_tokens": 207,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.293161986,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "text": "The state has been held for 6415 ms, which is more than the required 4000 ms. The doorway has been clear for the required duration. I can now conclude that the robot should proceed through the doorway."
+  }
+ ]
+}

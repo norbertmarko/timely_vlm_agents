@@ -1,0 +1,81 @@
+{
+ "run_id": "1979543093298892757",
+ "episode": "P6",
+ "family": 4,
+ "strategy": "reason_only",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 10:12:07",
+ "completed_at": "2026-12-10 10:12:30",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795791992716221406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 9.064007727,
+   "generation_s": 7.064007727,
+   "newest_frame_s": -0.02088104,
+   "input_tokens": 3249,
+   "output_tokens": 354,
+   "offered_actions": [
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed, replan, or hand over to an operator based on a camera image.\n\n**1. Analyze the Image:**\n- The image shows a doorway or opening in a wall/partition.\n- In front of the opening, there is a metal hand truck (cart) loaded with three cardboard boxes.\n- The boxes are stacked: one on top, two on the bottom.\n- The hand truck is positioned such that it blocks the path through the doorway. The opening is behind the cart.\n- To the left, there are wooden cabinets.\n- To the right, there is a wall with a TV/monitor on a stand.\n- The floor is visible and clear around the cart, but the cart itself is an obstacle.\n\n**2. Apply the Rules:**\n- **Proceed:** Requires opening and floor visible, no object standing in or spanning the opening, no restrictive sign.\n- **Replan:** Requires route deliberately closed (sign saying closed/unavailable) OR fixed barrier (tape, chain, barrier board, boxes stacked on floor across full width) spanning the opening. Crucially: \"A cart or hand truck is never a barrier, even when it carries boxes.\"\n- **Unresolved:**",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Reviewing the rule regarding carts/hand trucks. The image shows a hand truck with boxes in front of the doorway. The rules explicitly state a cart or hand truck is never a barrier, even when loaded. Therefore, this does not trigger a REPLAN condition based on barriers. I need to check if the opening itself is visible and clear of other obstacles."
+     },
+     "is_error": false,
+     "result": {
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 9.064007727,
+   "end_s": 25.553765218,
+   "generation_s": 14.489757491,
+   "newest_frame_s": -0.02088104,
+   "input_tokens": 3384,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the provided image and rules.\n\n**1. Analyze the Image:**\n- The image shows a doorway or opening in a wall/cabinet area.\n- In front of the opening, there is a hand truck (cart) loaded with three cardboard boxes.\n- The hand truck is positioned such that it is in front of the doorway.\n- The floor through the opening is not clearly visible because the hand truck and boxes are blocking the view of the threshold and the immediate floor beyond.\n- There are no signs visible in the image that apply to the route.\n- There are no fixed barriers like tape, chain, or stacked boxes across the full width of the opening *other than* the hand truck itself.\n- The hand truck is a movable object.\n\n**2. Analyze the Rules:**\n- **Proceed:** Opening and floor through it are visible, no object stands in or spans the opening, no restrictive sign.\n- **Replan:** Route is deliberately closed (sign says closed, or fixed barrier spans full width). A cart or hand truck is *never* a barrier, even when it carries boxes.\n- **Unresolved:** Door is closed"
+  }
+ ]
+}

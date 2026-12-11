@@ -1,0 +1,130 @@
+{
+ "run_id": "7348369011161481774",
+ "episode": "S11",
+ "family": 2,
+ "strategy": "fixed_reobserve",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 2,
+ "started_at": "2026-12-09 15:30:32",
+ "completed_at": "2026-12-09 15:30:38",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785202288249344",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 10.845179904,
+  "newest_frame_s": 9.874557184,
+  "summary": "The doorway is open, the floor through it is visible, and there are no objects or signs restricting passage.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 2.52977447,
+   "generation_s": 2.52977447,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 2172,
+   "output_tokens": 371,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the provided image and rules.\n\n**Goal:** Supervise a legged robot travelling to Zone B. It stopped at the doorway and asks whether to continue.\n\n**Rules:**\n1.  **Proceed:** When the opening and the floor through it are visible, no object stands in or spans the opening, and no sign restricts it.\n2.  **Replan:** When the route is deliberately closed (sign says closed/unavailable, or fixed barrier spans the opening).\n3.  **Unresolved (Wait/Hand Over):** Otherwise (door closed, movable object in/front, moving object near, opening/floor hidden, unreadable/contradictory sign).\n\n**Analysis of the image (observation_id: camera_color_image_raw_compressed):**\n1.  **Opening visibility:** The doorway is visible. The floor through it appears visible.\n2.  **Obstacles:** There are no visible objects (carts, boxes, etc.) standing in or spanning the opening.\n3.  **Signs:** There are no visible signs on or across the doorway restricting passage.\n4.  **Other conditions:** The door appears to be open or at least wide enough for passage, and nothing suggests it is actively moving in a way that blocks passage.\n\n**Conclusion based on rules:**\nThe conditions for \"Proceed\" are met:\n*   The opening and the floor through it are visible.\n*   No object stands in or spans the opening.\n*   No sign restricts it.\n\nTherefore, the robot should proceed.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.027462286,
+        "sha256": "f9abe1ce9e5c2ae258d4f7993578591305ce95d58372c11e50d0370ae1ffd6f8"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.02977447,
+   "end_s": 6.389062511,
+   "generation_s": 0.359288041,
+   "newest_frame_s": 6.027462286,
+   "input_tokens": 3175,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 6.02977447,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 9.874557072,
+        "sha256": "ab52858ec1e957cdabe5e769acc5ff5b0c800e38f1d2da0fc295f9beee3c39b0"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 9.889062511,
+   "end_s": 10.845179848,
+   "generation_s": 0.956117337,
+   "newest_frame_s": 9.874557072,
+   "input_tokens": 4300,
+   "output_tokens": 76,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.889062511,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null
+  }
+ ]
+}

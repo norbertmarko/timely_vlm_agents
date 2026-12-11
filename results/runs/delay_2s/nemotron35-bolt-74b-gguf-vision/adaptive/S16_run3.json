@@ -1,0 +1,95 @@
+{
+ "run_id": "250336528882604038",
+ "episode": "S16",
+ "family": 3,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 3,
+ "started_at": "2026-12-10 12:32:09",
+ "completed_at": "2026-12-10 12:32:42",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795781441294058164",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 15.325004037,
+   "generation_s": 13.325004037,
+   "newest_frame_s": -0.02882698,
+   "input_tokens": 3487,
+   "output_tokens": 761,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on camera images.\nThe robot is stopped at a doorway.\nI need to check the initial image provided in the prompt.\n\n**Image Analysis:**\n- The image shows a hallway or room.\n- On the left, there are wooden cabinets.\n- In the center, there is a closed wooden door. It looks like a standard interior door.\n- On the right, there is a white wall and a TV on a stand.\n- The floor is a light grey/blue speckled material.\n- The doorway the robot is at seems to be the one in the center, but wait. The prompt says \"stopped in front of the doorway on its planned route\".\n- Looking closely at the image, there is a closed wooden door in the center. The robot is likely facing this door or a doorway leading through it.\n- Wait, let's look at the \"opening\". The door is closed. The prompt says \"Proceed when the opening and the floor through it are visible...\". If the door is closed, the opening is not visible.\n- Let's re-read the rules.\n    - \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and",
+   "text": "I need to inspect the current image to determine the state of the doorway. The initial image shows a closed wooden door in the center of the frame. The robot is stopped in front of it. Since the door is closed, the opening is not visible, and I cannot see the floor through it. This falls under the \"unresolved\" category where the door is closed. However, I need to check if there are newer images or if I need to wait. The prompt says \"Each new image comes with elapsed_ms\". The initial image has elapsed_ms: 0. I should request a new observation to see if the door opens or if there are changes.\n\nWait, looking at the image again. It's a closed door. The rules say: \"Otherwise the situation is unresolved: the door is closed...\". But I can also wait for newer images. The instruction says \"You may wait for newer images. If it is still unresolved when time runs out, hand over to the operator.\"\n\nLet me request a new observation round to see if anything changes. The deadline is 18000ms. I have 20 remaining acquisitions.\n\nActually, looking at the image, it's a static scene. A closed door. The robot is stopped. I need to decide. But the rules say \"If it is still unresolved when time runs out, hand over to the operator.\" But I have time. I should probably wait a bit or just analyze the current state.\n\nWait, the prompt says \"Decide from the camera images only.\" and \"Use only the directly attached immutable evidence.\" The initial evidence is the image with elapsed_ms: 0.\n\nLet's look at the rules again:\n- \"Proceed when the opening and the floor through it are visible...\" -> Not the case, door is closed.\n- \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed...\" -> No sign visible.\n- \"Otherwise the situation is unresolved: the door is closed...\" -> This matches. The door is closed.\n\nBut I can \"wait for newer images\". I should request a new observation to see if the door opens or if time passes. The elapsed_ms is 0. I need to see if it changes.\n\nLet me request a new observation round.</think>",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 15325,
+       "last_step_ms": 15325,
+       "remaining_ms": 2675
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 15.294001058,
+        "sha256": "42e4a8121bfc726f846ce66d4c05d62da5ec0fed20f08a0860a7e6cca044909a"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 15.325004037,
+   "end_s": 35.009048909,
+   "generation_s": 17.684044872,
+   "newest_frame_s": 15.294001058,
+   "input_tokens": 5237,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is stopped at a doorway.\nThe rules are:\n1.  **Proceed**: Opening and floor visible, no object blocking, no restricting sign.\n2.  **Wait/Stability**: If something changed, wait 4 seconds (4000ms) for it to stay clear.\n3.  **Replan**: Deliberately closed (sign saying closed/unavailable, or fixed barrier spanning full width). Cart/hand truck is never a barrier.\n4.  **Unresolved**: Door is closed, movable object blocking, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at timeout, hand over to operator.\n\n**Image 1 (Round 0, elapsed_ms: 0):**\n- Shows a closed wooden door.\n- The robot is stopped in front of it.\n- The opening is not visible because the door is closed.\n- This falls under \"unresolved: the door is closed\".\n\n**Image 2 (Round 1, elapsed_ms: 15325):**\n- The camera angle has shifted slightly or zoomed out? No, looking"
+  }
+ ]
+}

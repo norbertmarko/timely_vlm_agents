@@ -1,0 +1,86 @@
+{
+ "run_id": "2683127857134635966",
+ "episode": "S23",
+ "family": 4,
+ "strategy": "heuristic_time",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 09:33:42",
+ "completed_at": "2026-12-10 09:34:08",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795791616519472690",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.217689019,
+   "generation_s": 6.217689019,
+   "newest_frame_s": -0.009210857,
+   "input_tokens": 2902,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n*   **Scene:** An indoor hallway or room.\n*   **Left side:** Wooden cabinets with handles.\n*   **Center/Background:** A closed wooden door. It looks like a standard interior door.\n*   **Right side:** A white wall, a TV on a stand, and some equipment (looks like a cart or hand truck with wheels).\n*   **Floor:** Grey, speckled flooring.\n*   **The \"Doorway\":** The prompt says the robot has stopped \"in front of the doorway on its planned route\". Looking at the image, there is a closed wooden door in the center. There isn't an open doorway visible. The robot seems to be facing this closed door.\n*   **Obstacles/Barriers:**\n    *   The door itself is closed.\n    *   There is no sign visible on the door or nearby that indicates it's closed for the robot (like a \"Do Not Enter\" sign).\n    *   There is no fixed barrier (tape, chain, boxes stacked across full width) spanning an opening because the opening itself is a closed door.\n   ",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.215646558,
+        "sha256": "9700dc38bd6d22e66af967f9c0fa0c88ca784d1a294b8d92840a6a38aa82d1d9"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 10.217689019,
+   "end_s": 29.508542647,
+   "generation_s": 17.290853628,
+   "newest_frame_s": 10.215646558,
+   "input_tokens": 4626,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is at a doorway.\nThe rules are:\n- **Proceed**: Opening and floor visible, no object spanning the opening, no restrictive sign.\n- **Replan**: Route deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). A cart/hand truck is never a barrier.\n- **Unresolved**: Door closed, movable object in/front of opening, something moving, opening/floor hidden, or sign unreadable/contradictory. Wait for newer images. If still unresolved at time limit, hand over to operator.\n\nLet's look at the images provided.\nImage 1 (Round 0): Shows a hallway. On the left are wooden cabinets. In the center/right is a closed wooden door. On the far right is a TV on a stand. The floor is grey. The door is closed. There is no opening visible through the door. The door itself is the barrier. Wait, the prompt says \"stopped in front of the doorway on its planned route\". The image shows a closed door. Is this the doorway the robot needs to pass through?\nThe prompt says \"stopped in front of the doorway\"."
+  }
+ ]
+}

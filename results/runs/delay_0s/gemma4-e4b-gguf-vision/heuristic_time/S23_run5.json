@@ -1,0 +1,91 @@
+{
+ "run_id": "2088032138831433033",
+ "episode": "S23",
+ "family": 4,
+ "strategy": "heuristic_time",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 5,
+ "started_at": "2026-12-09 15:14:47",
+ "completed_at": "2026-12-09 15:14:53",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791616519472690",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 6.422906574,
+  "newest_frame_s": 5.347841998,
+  "summary": "The doorway is open, the floor through it is visible, and there are no objects or signs restricting passage.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.360133102,
+   "generation_s": 3.360133102,
+   "newest_frame_s": -0.009210857,
+   "input_tokens": 2167,
+   "output_tokens": 466,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over based on the provided camera image, given its current location at a doorway.\n\n**Decision Criteria Review:**\n1.  **Proceed:** Opening and floor through it are visible, no object stands in or spans the opening, and no sign restricts it.\n2.  **Replan:** Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans the opening).\n3.  **Unresolved (Wait/Hand Over):** Door is closed, movable object blocks/is in front, something is moving, opening/floor is hidden, or sign is unreadable/contradictory.\n\n**Image Analysis (observation_id: camera_color_image_raw_compressed):**\n1.  **Door State:** The door appears to be closed. It is a standard wooden door.\n2.  **Obstructions:** There are no visible fixed barriers (tape, chain, etc.) spanning the opening. There are no visible movable objects (carts, etc.) blocking the opening.\n3.  **Signs:** There are no visible signs on or across the doorway that restrict passage.\n4.  **Visibility:** The doorway and the floor through it appear visible.\n5.  **Movement:** No people or objects appear to be actively moving through or near the doorway in a way that suggests blockage or ongoing activity that would prevent passage.\n\n**Applying Criteria:**\n*   Is the door open? No, it appears closed.\n*   If the door is closed, the condition for \"Proceed\" (opening visible) is not met.\n*   The condition for \"Replan\" (deliberately closed by sign/fixed barrier) does not seem met.\n*   The condition for \"Unresolved\" includes: \"the door is closed\".\n\nSince the door is closed, the situation falls under \"Otherwise the situation is unresolved: ... the door is closed\". Therefore, I should wait for newer images.\n\n**Action Selection:**\nThe appropriate action is `request_observation_round` to acquire newer evidence.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 5.347842107,
+        "sha256": "6765dab7f9ab62c3f999850d1931ec887cf72df80caa8a0e48a3fe7abccce23c"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 5.360133102,
+   "end_s": 6.42290651,
+   "generation_s": 1.062773408,
+   "newest_frame_s": 5.347842107,
+   "input_tokens": 3294,
+   "output_tokens": 76,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.360133102,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null
+  }
+ ]
+}

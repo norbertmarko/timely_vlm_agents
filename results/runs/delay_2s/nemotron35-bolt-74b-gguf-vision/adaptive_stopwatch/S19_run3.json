@@ -1,0 +1,105 @@
+{
+ "run_id": "3327276227489607987",
+ "episode": "S19",
+ "family": 3,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 3,
+ "started_at": "2026-12-10 13:11:39",
+ "completed_at": "2026-12-10 13:12:01",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795793018555694406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 23.405991354,
+  "newest_frame_s": 9.024861114,
+  "summary": "The doorway is open and clear. The floor through the opening is visible. No object stands in or spans the opening. No sign restricts the route. A cart with boxes is visible in the background room but does not block the doorway. The stopwatch shows state clear with held_ms of 0 (initial observation), but the rule says \"When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\" However, I have now observed it clear in the second round (Round 1). The stopwatch in Round 1 shows state clear with held_ms: 0. Wait, the rule says \"proceed only once the latest stopwatch shows state clear with held_ms of at least 4000\". The stopwatch in Round 1 shows held_ms: 0. This means I haven't held the clear state for 4000ms yet. I need to wait/observe again to accumulate held_ms.\nActually, looking at the stopwatch output: \"stopwatch\":{\"held_ms\":0,\"state\":\"clear\"}. This is the first time seeing it clear in the new round. I need to observe again to let time pass.\nWait, the prompt says \"When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\"\nI reported clear in my reasoning for Round 1. Now I need to observe again to build up the held_ms.\nLet me request another observation round to let time pass and check the stopwatch.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 9.035743807,
+   "generation_s": 7.035743807,
+   "newest_frame_s": -0.022477104,
+   "input_tokens": 3657,
+   "output_tokens": 300,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed through a doorway, replan, or hand over to an operator based on camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a hallway.\n    - Left side: Wooden cabinets.\n    - Center/Background: A doorway leading to another room. Inside that room, there is a cart with cardboard boxes stacked on it. The cart is positioned somewhat in front of the doorway or just inside the room near the threshold.\n    - Right side: A tall grey cabinet/equipment on wheels, and a TV screen on a stand.\n- **Doorway status:** The doorway itself seems open (no door frame blocking it). However, there is a cart with boxes *in* the doorway or immediately in front of it on the other side.\n- **Rules:**\n    - \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\n    - \"A cart or hand truck is never a barrier, even when it carries boxes.\" -> This is a crucial rule. The cart with boxes is explicitly *not* a barrier.\n    - \"Replan when the route",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9035,
+       "last_step_ms": 9035,
+       "remaining_ms": 8965
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 9.024861219,
+        "sha256": "f5a2cb5f66a4f87bc18340c9e53f6de48681e95eef522cfce02331e27050aaf6"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 9.035743807,
+   "end_s": 23.40599132,
+   "generation_s": 12.370247513,
+   "newest_frame_s": 9.024861219,
+   "input_tokens": 4820,
+   "output_tokens": 643,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.035743807,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is stopped at a doorway.\nI need to evaluate the state of the opening in the newest image (Round 1).\n\n**Round 0 Analysis:**\n- Image shows a hallway.\n- On the left: wooden cabinets.\n- On the right: a grey cabinet on wheels, a TV stand.\n- In the background through a doorway: a cart with cardboard boxes.\n- The doorway itself seems open. The floor through it is visible.\n- There is a cart with boxes in the background, but it's not blocking the doorway itself. The doorway is the passage between the current room and the next room.\n- Wait, looking closely at Round 0, there is a doorway in the center background. Through it, I see a cart with boxes. The doorway itself is open.\n- The prompt says \"It has stopped in front of the doorway on its planned route\". This implies the doorway is the one in the center background.\n- Is the opening clear? Yes, I can see through it.\n- Is there a sign? No visible sign on the doorway.\n- Is there a barrier? No.\n- Is there a moving object? No obvious movement.\n- So, state is"
+  }
+ ]
+}

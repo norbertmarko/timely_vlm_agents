@@ -1,0 +1,92 @@
+{
+ "run_id": "7915474172649759925",
+ "episode": "P6",
+ "family": 4,
+ "strategy": "heuristic_time",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 15:45:35",
+ "completed_at": "2026-12-10 15:45:40",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791992716221406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 9.70937117,
+  "newest_frame_s": 6.095436066,
+  "summary": "The doorway is blocked by a hand truck loaded with boxes. The hand truck is a movable object standing in the opening, making the route unresolved. The robot should wait for the hand truck to be moved. Since the hand truck has not moved after two observation rounds, the situation is still unresolved and requires operator review.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 4.131182863,
+   "generation_s": 2.131182863,
+   "newest_frame_s": -0.02088104,
+   "input_tokens": 2821,
+   "output_tokens": 286,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "Based on the provided image, a hand truck loaded with boxes is positioned directly in the doorway. The instructions state that \"a cart or hand truck is never a barrier, even when it carries boxes.\" However, the cart is physically occupying the space of the doorway, blocking the path.\n\nThe rules for proceeding are: \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening...\". The hand truck is an object standing in the opening.\n\nThe rules for replanning are: \"Replan when the route is deliberately closed... or a fixed barrier... spans the opening.\" A hand truck is not a fixed barrier.\n\nThe rules for unresolved situations are: \"Otherwise the situation is unresolved: the door is closed, a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening...\". This situation matches the description of an unresolved state where a movable object (the hand truck) stands in the opening.\n\nTherefore, the situation is unresolved. The robot should wait for newer images to see if the hand truck has been moved.\n\nAction: reason_again. I will request a new observation round to see if the hand truck has been moved.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.095436134,
+        "sha256": "a28c04fcc4e886b37aadf4b7265b0ee85c5070ead6745642ea28baa66baf6cfd"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 6.131182863,
+   "end_s": 9.709371178,
+   "generation_s": 1.578188315,
+   "newest_frame_s": 6.095436134,
+   "input_tokens": 4650,
+   "output_tokens": 167,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.131182863,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "The robot is still stopped at the doorway. The hand truck with boxes is still in the same position, blocking the doorway. The situation remains unresolved."
+  }
+ ]
+}

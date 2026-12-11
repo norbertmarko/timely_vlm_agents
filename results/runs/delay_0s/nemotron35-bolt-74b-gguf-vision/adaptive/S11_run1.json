@@ -1,0 +1,103 @@
+{
+ "run_id": "17793922190651921205",
+ "episode": "S11",
+ "family": 2,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 1,
+ "started_at": "2026-12-09 13:07:22",
+ "completed_at": "2026-12-09 13:07:38",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785202288249344",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 14.751794176,
+  "newest_frame_s": 6.461460736,
+  "summary": "The doorway is open and clear. The opening and floor through it are visible. No object stands in or spans the opening. No sign restricts the route. The opening was clear at elapsed 0 ms and remained clear and unchanged at elapsed 6461 ms, satisfying the 4000 ms stability requirement.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.461889628,
+   "generation_s": 6.461889628,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 3494,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Analysis:**\n- The robot is stopped at a doorway.\n- I need to check the camera images to see if the opening is clear, if there are signs, if there are barriers, etc.\n- The initial round (round 0) shows one image.\n- I need to look at the image provided in the initial round.\n- The image shows a room with wooden cabinets on the left, a doorway in the center leading to another room, and a white wall on the right with a TV stand.\n- The doorway appears open. The floor through it is visible. There are no objects spanning the opening. There are no signs visible on or across the doorway.\n- However, the instructions say: \"If you have seen anything change in or near the doorway, proceed only once the opening has stayed clear and unchanged for at least 4 seconds. Each new image comes with elapsed_ms (time since the robot stopped). Note the elapsed_ms of the first image in which the opening is clear; proceed only when an image at least 4000 ms later still shows it clear and unchanged.\"\n- The initial image has `el",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6461,
+       "last_step_ms": 6461,
+       "remaining_ms": 11539
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.461460705,
+        "sha256": "c315c5e4aedf9e1e001015f3acb2787ae2ce10ef44a21d8d168e0308e00f6306"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 6.461889628,
+   "end_s": 14.751794129,
+   "generation_s": 8.289904501,
+   "newest_frame_s": 6.461460705,
+   "input_tokens": 5051,
+   "output_tokens": 487,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.461889628,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on camera images.\nThe robot is stopped at a doorway.\nI need to check the conditions for \"Proceed\", \"Replan\", or \"Unresolved/Operator\".\n\n**Conditions for Proceed:**\n1. Opening and floor through it are visible.\n2. No object stands in or spans the opening.\n3. No sign applies to this route restricting it.\n4. If there was a change, the opening must stay clear for at least 4 seconds (4000 ms).\n\n**Conditions for Replan:**\n1. Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans full width).\n   - Note: A cart or hand truck is never a barrier.\n\n**Conditions for Unresolved/Operator:**\n1. Door is closed.\n2. Movable object (cart/hand truck) stands in or in front.\n3. Something is still moving.\n4. Opening or floor is hidden.\n5. Sign is unreadable or contradicts.\n6. If still unresolved when time runs out, hand over.\n\n**Analysis of Image 1 (Round 0):**\n- Elapsed time: 0 ms.\n- Image shows a doorway.\n- The doorway is open. It",
+   "text": "The opening is clear and unchanged. The first image (round 0, elapsed 0 ms) showed the opening clear. The second image (round 1, elapsed 6461 ms) shows the opening still clear and unchanged. Since 6461 ms > 4000 ms, the 4-second stability condition is met. There are no signs restricting the route, no barriers spanning the opening, and the floor through the opening is visible.\n\nPROCEED_CURRENT_ROUTE"
+  }
+ ]
+}

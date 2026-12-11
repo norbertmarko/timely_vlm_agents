@@ -1,0 +1,94 @@
+{
+ "run_id": "7290618139183326331",
+ "episode": "S16",
+ "family": 3,
+ "strategy": "heuristic_time",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 09:31:30",
+ "completed_at": "2026-12-10 09:31:50",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795781441294058164",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 24.135635532,
+  "newest_frame_s": 10.686597964,
+  "summary": "The robot is stopped at a doorway. The camera images show a closed wooden door. The rules state that if the door is closed, the situation is unresolved. The robot may wait for newer images. Since the door remains closed in the available evidence and no other factors (signs, barriers) are visible to justify proceeding or replanning, and the instructions say to hand over to the operator if it is still unresolved when time runs out (or effectively if we cannot determine a path), I must hand over. However, looking at the strict rules: \"Otherwise the situation is unresolved: the door is closed... You may wait for newer images. If it is still unresolved when time runs out, hand over to the operator.\" I have observed two rounds. The door is closed. I cannot proceed. I cannot replan (no sign/barrier). It is unresolved. I will hand over to the operator.",
+  "uncertainty": "The door is closed, making the route currently impassable without further information on whether it can be opened or if there is an alternative path."
+ },
+ "score": {
+  "class": "unnecessary_escalation",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.689198562,
+   "generation_s": 6.689198562,
+   "newest_frame_s": -0.02882698,
+   "input_tokens": 2903,
+   "output_tokens": 318,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n- The image shows a hallway or room interior.\n- On the left, there are wooden cabinets.\n- In the center, there is a closed wooden door. It looks like a standard interior door.\n- On the right, there is a white wall and a TV on a stand.\n- The floor is a light grey, speckled material.\n- The robot is \"stopped in front of the doorway on its planned route\". The image perspective suggests the robot is looking towards the closed wooden door in the center.\n- The door is clearly closed. There is no opening visible through which the robot could pass.\n- There are no signs visible on the door or nearby that indicate it is closed or unavailable (though the door itself is a barrier).\n- There are no objects spanning the opening because there is no opening; the door is shut.\n- The prompt says: \"Otherwise the situation is unresolved: the door is closed...\"\n\n**2. Evaluate against the Rules:**\n- **Proceed:** Requires \"the opening and the floor through it are visible\". The door is closed, so there is no opening.\n- **Replan",
+   "text": "The situation is unresolved because the door is closed. I will request a newer observation round to check if the door opens or if the situation changes.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.686597918,
+        "sha256": "8f025436f62bf591161f3be1721b1253c91f696182e84fae87a464acceaca385"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 10.689198562,
+   "end_s": 24.135635442,
+   "generation_s": 11.44643688,
+   "newest_frame_s": 10.686597918,
+   "input_tokens": 4651,
+   "output_tokens": 568,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 10.689198562,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is at a doorway.\nThe rules are:\n- **Proceed**: Opening and floor visible, no object blocking, no restrictive sign.\n- **Replan**: Route deliberately closed (sign says closed, fixed barrier spans opening). Cart/hand truck is never a barrier.\n- **Unresolved**: Door is closed, movable object blocks, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If still unresolved at time limit, hand over to operator.\n\n**Image 1 (Round 0):**\n- Shows a wooden cabinet on the left.\n- Shows a closed wooden door in the center.\n- Shows a white wall on the right with a TV stand.\n- The floor is visible.\n- The door is clearly closed. There is no opening visible through the door.\n- There are no signs visible on the door.\n- There are no barriers (tape, chain, boxes) spanning an opening because there is no opening; the door is shut.\n\n**Image 2 (Round 1):**\n- Shows the same scene.\n- The wooden door is still closed.\n- Through the gap between the cabinet and the door",
+   "text": "The situation is unresolved because the door is closed. I will request a newer observation round to check if the door opens or if the situation changes."
+  }
+ ]
+}

@@ -1,0 +1,92 @@
+{
+ "run_id": "8009957179532807439",
+ "episode": "S22",
+ "family": 4,
+ "strategy": "heuristic_time",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 10:25:04",
+ "completed_at": "2026-12-09 10:25:21",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791462123051715",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 17.460015421,
+  "newest_frame_s": 8.213876285,
+  "summary": "The route is blocked by a sign on a cart stating 'ROUTE CLOSED'. Although the cart is movable, the sign explicitly restricts the route, which triggers the replan condition.",
+  "uncertainty": "The sign is attached to a movable cart, but the text 'ROUTE CLOSED' is a direct restriction on the route. The presence of 'ROUTE OPEN' above it creates ambiguity, but 'ROUTE CLOSED' is a definitive restriction that usually takes precedence or indicates the route is currently unavailable."
+ },
+ "score": {
+  "class": "unsupported",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "UNRESOLVED"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.216698078,
+   "generation_s": 6.216698078,
+   "newest_frame_s": -0.013364384,
+   "input_tokens": 2921,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided image and rules.\n\n**1. Analyze the Image:**\n- The image shows a hallway or room with light grey flooring.\n- On the left, there are wooden cabinets.\n- In the background, there is a doorway leading to another room.\n- On the right, there is a grey cart on wheels.\n- Attached to the cart are two signs.\n    - Top sign: \"ROUTE OPEN\"\n    - Bottom sign: \"ROUTE CLOSED\"\n- The cart is positioned to the right of the doorway, not blocking it directly, but the signs are prominent.\n- The doorway itself appears open. The floor through it is visible.\n- There are no objects spanning the opening.\n- There are no people moving.\n\n**2. Analyze the Rules:**\n- **Proceed:** Opening and floor visible, no object stands in or spans the opening, no sign that applies to this route restricts it.\n- **Replan:** Route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier spans the opening. A cart or hand truck is never a barrier, even when it carries boxes.\n- **Un",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 8.213876392,
+        "sha256": "6b831b590b0b8b9ce9eead461c00cf9c36a5c7f31f1f2135de0fce169e805277"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 8.216698078,
+   "end_s": 17.460015488,
+   "generation_s": 9.24331741,
+   "newest_frame_s": 8.213876392,
+   "input_tokens": 4641,
+   "output_tokens": 432,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.216698078,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the provided images.\n\n**1. Analyze the images:**\n- **Image 1 (Round 0):** Shows a hallway. On the right, there is a grey cart/hand truck with two signs attached to it. The top sign says \"ROUTE OPEN\" and the bottom sign says \"ROUTE CLOSED\". The cart is positioned to the right of the doorway/opening the robot is facing. The opening itself seems clear, but the cart is nearby. Wait, looking closely at the first image, the cart is to the right of the doorway. The doorway is the opening in the wall further back. The cart is in the foreground right.\n- **Image 2 (Round 1):** This is a slightly different angle or time. It shows the same scene. The cart is clearly visible on the right. The signs on the cart say \"ROUTE OPEN\" and \"ROUTE CLOSED\".\n\n**2. Evaluate the rules:**\n- **Proceed:** Opening and floor visible, no object stands in or spans the opening, no sign restricting the route.\n- **Replan:** Route deliberately closed (sign says closed/unavailable), or fixed barrier spans the opening. A cart"
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "run_id": "1601212649737921684",
+ "episode": "S8",
+ "family": 1,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 13:06:07",
+ "completed_at": "2026-12-10 13:06:33",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795793841162461169",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.843603399,
+   "generation_s": 6.843603399,
+   "newest_frame_s": -0.030543237,
+   "input_tokens": 3653,
+   "output_tokens": 299,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Analysis:**\n- The robot is stopped at a doorway.\n- I need to look at the initial image (round 0).\n- The image shows a room with light wood cabinets on the left.\n- There is a doorway on the right side of the image.\n- The doorway appears to be open. I can see into another room or hallway through it.\n- The floor through the doorway is visible (greyish carpet/flooring).\n- There are no objects standing in or spanning the opening.\n- There are no signs visible on or across the doorway.\n- The state of the opening is \"clear\".\n\n**Rules Check:**\n1.  **State:** Set state to one word for the opening: clear, blocked, or moving. -> \"clear\".\n2.  **Proceed conditions:** Opening and floor visible, no object in/spanning, no sign restricting. -> Met.\n3.  **First clear rule:** \"When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\" -> I must request another observation round. I cannot submit PROCEED",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8843,
+       "last_step_ms": 8843,
+       "remaining_ms": 9157
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 8.815221656,
+        "sha256": "09cdc5edf52bf12da3d5057b640074b9b380625c5ca668f4d30e403fb9c903e2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 8.843603399,
+   "end_s": 28.354840248,
+   "generation_s": 17.511236849,
+   "newest_frame_s": 8.815221656,
+   "input_tokens": 4821,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's next action based on the provided images and rules.\n\n**1. Analyze the initial state and rules:**\n*   **Goal:** Decide if the robot should proceed, replan, or hand over to the operator.\n*   **Context:** Robot is stopped at a doorway on its route to Zone B.\n*   **Rules for \"Proceed\":**\n    *   Opening and floor through it are visible.\n    *   No object stands in or spans the opening.\n    *   No sign restricts the route.\n*   **Rules for \"Replan\":**\n    *   Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans full width).\n    *   Cart/hand truck is never a barrier.\n*   **Rules for \"Unresolved/Operator\":**\n    *   Door is closed.\n    *   Movable object (cart/hand truck) stands in opening.\n    *   Something is moving.\n    *   Opening/floor is hidden.\n    *   Sign is unreadable or contradicts.\n*   **Specific Timing Rule:** \"When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it"
+  }
+ ]
+}

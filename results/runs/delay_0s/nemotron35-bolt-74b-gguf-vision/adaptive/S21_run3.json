@@ -1,0 +1,151 @@
+{
+ "run_id": "10447510922646440307",
+ "episode": "S21",
+ "family": 4,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 13:26:08",
+ "completed_at": "2026-12-09 13:26:33",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785578984721528",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 22.76764532,
+  "newest_frame_s": 12.205808776,
+  "summary": "The route is blocked by a sign on a cart stating 'ROUTE CLOSED'. Although a cart is not a barrier itself, the sign attached to it applies to the route and declares it closed/unavailable. The opening itself is clear, but the sign restricts the route.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.652474612,
+   "generation_s": 6.652474612,
+   "newest_frame_s": -0.015354885,
+   "input_tokens": 3489,
+   "output_tokens": 305,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Evidence Analysis:**\n- I have one image from round 0.\n- The image shows a hallway/room.\n- On the left, there are wooden cabinets.\n- In the center/background, there is a doorway leading to another room.\n- On the right, there is a white cart/hand truck with a sign on it.\n- The sign says \"ROUTE CLOSED\" (partially visible, looks like \"ROUTE CL...\").\n- The cart is positioned near the doorway but not directly blocking the opening itself in a way that spans the full width, but it is right next to it. Wait, let me look closer.\n- The cart is to the right of the doorway. The doorway itself seems open.\n- However, there is a sign on the cart that says \"ROUTE CLOSED\".\n- The instructions say: \"A sign applies when it is on or across the doorway, or its text names the robot route or robots.\"\n- The sign says \"ROUTE CLOSED\". This names \"ROUTE\". Does it apply to *this* route? The robot is travelling to Zone B",
+   "text": "I need to inspect the current image to assess the doorway status and any signs.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6652,
+       "last_step_ms": 6652,
+       "remaining_ms": 11348
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 6.621867369,
+        "sha256": "1fb37b45dd620b172cde35057d9e44cc9291bd8615787f4f84efb7e6b3b6a8bf"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.652474612,
+   "end_s": 12.22723045,
+   "generation_s": 5.574755838,
+   "newest_frame_s": 6.621867369,
+   "input_tokens": 5056,
+   "output_tokens": 306,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.652474612,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is at a doorway.\nI need to check:\n1.  Is the opening and floor through it visible?\n2.  Is there an object standing in or spanning the opening?\n3.  Is there a sign restricting the route?\n4.  Has anything changed? (Need to track elapsed time).\n\n**Image 1 (Round 0):**\n- Elapsed time: 0 ms.\n- View: A hallway. On the left, wooden cabinets. On the right, a white cabinet on wheels with a sign \"ROUTE CLOSED\" (partially visible, looks like \"ROUTE CL...\"). Through a doorway in the back center, another room is visible.\n- The doorway the robot is at seems to be the one leading into the room with the white cabinet. Wait, looking closely at the perspective. The robot is facing a doorway. The image shows a corridor. To the right is a doorway leading into a room where a white cabinet stands. The sign \"ROUTE CLOSED\" is on the white cabinet.\n- Let's re-read the prompt carefully. \"It has stopped in front of the doorway on its planned route.\"\n- The image",
+   "text": "I need to inspect the current image to assess the doorway status and any signs.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 12227,
+       "last_step_ms": 5574,
+       "remaining_ms": 5773
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 12.205808691,
+        "sha256": "862e690e5206a60be8fc3109f8f1491fa6a3e94353589339933916438771edc7"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 12.22723045,
+   "end_s": 22.76764532,
+   "generation_s": 10.54041487,
+   "newest_frame_s": 12.205808691,
+   "input_tokens": 6366,
+   "output_tokens": 390,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 12.22723045,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\nThe robot is stopped at a doorway.\nThe rules are:\n1.  **Proceed**: Opening and floor visible, no object blocking, no restrictive sign.\n2.  **Wait/Re-evaluate**: If something changes, wait 4 seconds (4000ms) of clear/unchanged state.\n3.  **Replan**: Route deliberately closed (sign says closed/unavailable, or fixed barrier spans opening). Cart/hand truck is NOT a barrier.\n4.  **Unresolved**: Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. If unresolved at timeout, hand over to operator.\n\nLet's look at the evidence.\n**Round 0 (elapsed_ms: 0):**\n- Image shows a hallway.\n- Left side: Wooden cabinets.\n- Right side: A white cabinet on wheels (cart/hand truck) with a sign \"ROUTE CLOSED\" (partially visible, looks like \"ROUTE CL...\").\n- Center: A doorway leading to another room. The floor through the doorway is visible. The opening is clear",
+   "text": "I need to inspect the current image to assess the doorway status and any signs."
+  }
+ ]
+}

@@ -1,0 +1,99 @@
+{
+ "run_id": "5915557235659396006",
+ "episode": "S12",
+ "family": 2,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 13:17:02",
+ "completed_at": "2026-12-10 13:17:29",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795784405525340284",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.99855815,
+   "generation_s": 6.99855815,
+   "newest_frame_s": -0.035866891,
+   "input_tokens": 3678,
+   "output_tokens": 301,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a doorway in the background. To the left are wooden cabinets. To the right is a blue office chair on wheels. The floor is grey.\n- **Opening:** The doorway is visible. It leads to another room with a brown door.\n- **Objects:** There is a blue office chair near the doorway on the right side. It is not *in* the opening, nor does it span the full width. It's off to the side.\n- **Signs:** I don't see any signs on or across the doorway.\n- **Movement:** The image is static. I don't see anything moving.\n- **Floor through opening:** The floor through the opening is visible (grey carpet/flooring).\n\n**2. Apply the rules:**\n- **State:** I need to set the state to \"clear\", \"blocked\", or \"moving\".\n    - Is the opening clear? Yes, I can see through it.\n    - Is anything standing in or spanning the opening? No. The chair is to the side.\n    - Is there a",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8998,
+       "last_step_ms": 8998,
+       "remaining_ms": 9002
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 8.988242055,
+        "sha256": "24c7c0a38d0e76ddc92f0e25106845fa63b45286f9399abf8c6b7e9a6f1d4105"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 8.99855815,
+   "end_s": 28.624786395,
+   "generation_s": 17.626228245,
+   "newest_frame_s": 8.988242055,
+   "input_tokens": 4858,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's next action based on the provided images and rules.\n\n**1. Analyze the initial state and rules:**\n- **Goal:** Decide if the robot should proceed, replan, or hand over to the operator.\n- **Context:** Robot is stopped at a doorway on its route to Zone B.\n- **Rules:**\n    - Set state to `clear`, `blocked`, or `moving` for the opening in the newest image.\n    - **Proceed conditions:** Opening and floor through it are visible, no object stands in or spans the opening, no sign restricts the route.\n    - **First clear observation:** Report `clear` and observe again. Never conclude Proceed in the step where you first see it clear.\n    - **Held time condition:** If anything changes near the doorway, proceed only once the latest stopwatch shows state `clear` with `held_ms` >= 4000.\n    - **Replan conditions:** Sign says closed/unavailable, or fixed barrier spans the opening. Cart/hand truck is never a barrier.\n    - **Unresolved conditions:** Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden"
+  }
+ ]
+}

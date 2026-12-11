@@ -1,0 +1,87 @@
+{
+ "run_id": "189784097037646705",
+ "episode": "S17",
+ "family": 3,
+ "strategy": "fixed_reobserve",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 3,
+ "started_at": "2026-12-10 10:57:36",
+ "completed_at": "2026-12-10 10:58:00",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795792404423270031",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.157726887,
+   "generation_s": 6.157726887,
+   "newest_frame_s": -0.01970454,
+   "input_tokens": 2903,
+   "output_tokens": 293,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided camera image.\n\n**1. Analyze the Image:**\n- The image shows a hallway or room.\n- On the left, there are wooden cabinets.\n- In the center/right, there is a metal hand truck (cart) loaded with four cardboard boxes.\n- The hand truck is positioned near the wall/cabinets, not blocking a doorway in the immediate foreground. Wait, let me look closer.\n- The prompt says the robot has stopped \"in front of the doorway on its planned route\".\n- Looking at the image, I see a wall/cabinet on the left. I see a hand truck with boxes. I see a TV on a stand in the background right.\n- Where is the doorway? The prompt implies the robot is at a doorway. The image shows a cart with boxes. The cart is not blocking a doorway in the center of the frame. It seems to be parked against the wall.\n- However, I need to interpret the scene as the robot's view. The robot is stopped. The image shows a cart with boxes.\n- Let's re-read the rules carefully.\n    - **Proceed:** Opening and floor visible, no object stands in or spans the opening",
+   "text": "Proceed",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 11.649205899,
+        "sha256": "e7c5011aa736fe132b9584e273486da6b64fdbe27c44c4c6ff4a27314451993d"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 11.657726887,
+   "end_s": 29.449059622,
+   "generation_s": 15.791332735,
+   "newest_frame_s": 11.649205899,
+   "input_tokens": 4420,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's action based on the camera images.\n\n**1. Analyze the initial image (Round 0):**\n- The robot is stopped in front of a doorway.\n- To the right of the robot's path (or perhaps in front of it, depending on perspective), there is a cart loaded with cardboard boxes.\n- The cart is positioned near the wall/cabinets on the left side of the frame, but looking at the layout, it seems to be blocking the path or at least standing in the area where the robot needs to go. Wait, let's look closer.\n- The robot is facing a doorway. The cart with boxes is to the right of the robot's current position in the image, but it looks like it's parked against the wall.\n- Actually, looking at the first image, the robot is facing a doorway. The cart with boxes is to the right of the robot. Is it blocking the doorway? The doorway is straight ahead. The cart is to the side. However, the prompt says \"It has stopped in front of the doorway on its planned route\".\n- Let's look at the second image (Round 1) which is a newer observation.\n\n**2. Analyze the second image ("
+  }
+ ]
+}

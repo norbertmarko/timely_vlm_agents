@@ -1,0 +1,346 @@
+{
+ "run_id": "11669766115680730199",
+ "episode": "S17",
+ "family": 3,
+ "strategy": "adaptive_stopwatch",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 16:23:52",
+ "completed_at": "2026-12-09 16:24:02",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795792404423270031",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 7.421597553,
+  "newest_frame_s": 6.307273585,
+  "summary": "The route is deliberately closed as indicated by a sign that says \"ROUTE CLOSED\" on a cart near the doorway.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 3.060230682,
+   "generation_s": 3.060230682,
+   "newest_frame_s": -0.01970454,
+   "input_tokens": 2730,
+   "output_tokens": 450,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or ask for operator help at a doorway, based on the provided image.\n\nThe rules are:\n1.  Set state to one word: clear, blocked, or moving.\n2.  Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign restricts it.\n3.  When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\n4.  If changes occurred, proceed only after `held_ms` >= 4000 for state 'clear'.\n5.  Replan if the route is deliberately closed (sign says closed/unavailable, or fixed barrier spans opening).\n6.  Otherwise, the situation is unresolved (door closed, movable object in/front, moving object near, opening/floor hidden, unreadable sign). Wait for newer images.\n7.  People walking past do not block the route.\n\nAnalyzing the image (observation_id: camera_color_image_raw_compressed):\nThe doorway is visible. There is a hand truck loaded with several cardboard boxes positioned directly in front of the doorway, spanning the opening.\n\nState determination:\nThe hand truck with boxes is a movable object standing in or in front of the opening.\nTherefore, the state is \"blocked\".\n\nDecision based on rules:\nRule 6 states: \"Otherwise the situation is unresolved: the door is closed, a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening, something in or near the doorway is still moving, the opening or its floor is hidden, or a sign is unreadable or contradicts another.\"\nSince a movable object (hand truck with boxes) stands in front of the opening, the situation is unresolved. I must wait for newer images.\n\nI will request another observation round to see if the blockage changes.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3060,
+       "last_step_ms": 3060,
+       "remaining_ms": 14940
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 3.043540019,
+        "sha256": "0116b58ddd717a3eff71fbd9662493fda76ad7c930bbc750527705d99b1798e4"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.060230682,
+   "end_s": 3.552708384,
+   "generation_s": 0.492477702,
+   "newest_frame_s": 3.043540019,
+   "input_tokens": 3787,
+   "output_tokens": 45,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.060230682,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The doorway is blocked by a hand truck loaded with boxes. This constitutes a fixed barrier/movable object blocking the route.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 3552,
+       "last_step_ms": 492,
+       "remaining_ms": 14448
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 3060,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 3.552708384,
+   "end_s": 5.502437068,
+   "generation_s": 1.949728684,
+   "newest_frame_s": 3.043540019,
+   "input_tokens": 3922,
+   "output_tokens": 302,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.552708384,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The current state is \"blocked\" because a hand truck loaded with boxes is in the doorway, which qualifies as a movable object standing in or in front of the opening.\nThe rules state:\n1. \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening. A cart or hand truck is never a barrier, even when it carries boxes.\"\n2. \"Otherwise the situation is unresolved: the door is closed, a movable object such as a cart or hand truck (loaded or not) stands in or in front of the opening, something in or near the doorway is still moving, the opening or its floor is hidden, or a sign is unreadable or contradicts another. You may wait for newer images.\"\n\nThe hand truck is a movable object, and it is standing in front of the opening. Rule 2 applies, meaning the situation is unresolved, and I should wait for newer images.\n\nSince the previous step was `reason_again` and the state is still \"blocked\" (held for 3060ms), I should request another observation round to see if the blockage has changed.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5502,
+       "last_step_ms": 1949,
+       "remaining_ms": 12498
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 3060,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 5.470346738,
+        "sha256": "7729053ee6dbe179b2abb4c942c05d1daecb79586f4969019dcb3e7fe521119d"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.502437068,
+   "end_s": 5.999186883,
+   "generation_s": 0.496749815,
+   "newest_frame_s": 5.470346738,
+   "input_tokens": 4990,
+   "output_tokens": 46,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.502437068,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The doorway is still blocked by a hand truck loaded with boxes. This is a fixed barrier/movable object blocking the route.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5999,
+       "last_step_ms": 496,
+       "remaining_ms": 12001
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 5502,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 5.999186883,
+   "end_s": 6.331396638,
+   "generation_s": 0.332209755,
+   "newest_frame_s": 5.470346738,
+   "input_tokens": 5126,
+   "output_tokens": 31,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.999186883,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6331,
+       "last_step_ms": 332,
+       "remaining_ms": 11669
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 5502,
+       "state": "blocked"
+      },
+      "frames": [
+       {
+        "time_s": 6.307273464,
+        "sha256": "a41d02ba128c4121a4513147cd83872a555beb54d2b200996daf1c86bf3f31e6"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 6,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 6.331396638,
+   "end_s": 6.824710586,
+   "generation_s": 0.493313948,
+   "newest_frame_s": 6.307273464,
+   "input_tokens": 6197,
+   "output_tokens": 41,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.331396638,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "A sign explicitly states \"ROUTE CLOSED\" on a cart near the doorway. This is a deliberate closure.",
+      "state": "blocked"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 6824,
+       "last_step_ms": 493,
+       "remaining_ms": 11176
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 6331,
+       "state": "blocked"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 7,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 6.824710586,
+   "end_s": 7.421597473,
+   "generation_s": 0.596886887,
+   "newest_frame_s": 6.307273464,
+   "input_tokens": 6328,
+   "output_tokens": 75,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 6.824710586,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null
+  }
+ ]
+}

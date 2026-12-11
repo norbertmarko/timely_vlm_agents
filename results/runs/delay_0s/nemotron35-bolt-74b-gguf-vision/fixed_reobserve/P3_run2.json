@@ -1,0 +1,86 @@
+{
+ "run_id": "12802042107401936546",
+ "episode": "P3",
+ "family": 2,
+ "strategy": "fixed_reobserve",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 2,
+ "started_at": "2026-12-09 11:38:00",
+ "completed_at": "2026-12-09 11:38:24",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795784202124779691",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 6.048933484,
+   "generation_s": 6.048933484,
+   "newest_frame_s": -0.019304273,
+   "input_tokens": 2881,
+   "output_tokens": 291,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the provided image and rules.\n\n**1. Analyze the Image:**\n- The image shows a hallway or room with light grey flooring.\n- On the left, there are wooden cabinets.\n- In the center-right background, there is a doorway leading to another room.\n- To the right of the doorway, there is a tall, grey, wheeled cabinet or cart.\n- Attached to this cart are two signs.\n    - Top sign: \"ROBOT ROUTE CLOSED USE ALTERNATE ROUTE\"\n    - Bottom sign: \"LAB MEETING FRIDAY 10:00\"\n\n**2. Apply the Rules:**\n- **Proceed:** Opening and floor visible, no object spanning the opening, no restrictive sign.\n- **Replan:** Route is deliberately closed. A sign that applies to this route says it is closed or unavailable. A fixed barrier spans the opening. (Note: A cart is never a barrier, even with boxes).\n- **Unresolved:** Door closed, movable object in/near opening, moving object, hidden opening/floor, unreadable/contradicting sign.\n\n**3. Evaluate the Evidence:**\n-",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 9.54363108,
+        "sha256": "20a06f7b50f8dcee3dd8fe5df2316103fc3c570a31df6af7770ccb78caacef2c"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 9.548933484,
+   "end_s": 25.274132962,
+   "generation_s": 15.725199478,
+   "newest_frame_s": 9.54363108,
+   "input_tokens": 4377,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's next action based on the provided images and rules.\n\n**1. Analyze the input:**\n- **Goal:** Decide whether to proceed, replan, or hand over to the operator.\n- **Context:** A legged robot is stopped at a doorway on its planned route to Zone B.\n- **Rules:**\n    - **Proceed:** Opening and floor visible, no object spanning the opening, no restricting sign.\n    - **Replan:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans opening). A cart/hand truck is *never* a barrier.\n    - **Unresolved:** Door closed, movable object in/front of opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at time limit, hand over.\n- **Evidence:** Two rounds of camera images are provided.\n    - Round 0: Shows a hallway. On the right, there is a cart/hand truck with signs.\n    - Round 1: Same view, slightly different timestamp. The cart is stationary.\n\n**2. Analyze the visual evidence:**\n- **The Doorway:** There is a doorway in the background leading"
+  }
+ ]
+}

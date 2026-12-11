@@ -1,0 +1,100 @@
+{
+ "run_id": "16927607499366376305",
+ "episode": "P6",
+ "family": 4,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 4,
+ "started_at": "2026-12-10 13:15:58",
+ "completed_at": "2026-12-10 13:16:25",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795791992716221406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 9.575504052,
+   "generation_s": 7.575504052,
+   "newest_frame_s": -0.02088104,
+   "input_tokens": 3686,
+   "output_tokens": 343,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a legged robot should proceed through a doorway, replan, or hand over to an operator based on camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a cart with three cardboard boxes on it. The cart is positioned in front of a doorway/opening.\n- **Location:** The cart is blocking the opening. It's a metal hand truck/cart with wheels.\n- **Obstacle:** The cart with boxes is standing in or in front of the opening.\n- **Rules:**\n    - \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\n    - \"A cart or hand truck is never a barrier, even when it carries boxes.\" -> This is a crucial rule. It says a cart/hand truck is *never* a barrier.\n    - \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\"\n    - \"Otherwise the situation is unresolved:",
+   "text": "I need to inspect the doorway area more closely to determine if the cart is actually blocking the path or if there is a clear opening beside/through it, and to check for any signs.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "doorway opening and cart position"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9575,
+       "last_step_ms": 9575,
+       "remaining_ms": 8425
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "doorway opening and cart position"
+      },
+      "frames": [
+       {
+        "time_s": 9.535894184,
+        "sha256": "8485ae5115a9bdf8942e21c77c437a7f4e4827958a50361c998ce20a38305252"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 9.575504052,
+   "end_s": 29.220263025,
+   "generation_s": 17.644758973,
+   "newest_frame_s": 9.535894184,
+   "input_tokens": 4914,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the current state:**\n- The robot is stopped at a doorway.\n- There is a cart with cardboard boxes on it.\n- The cart is positioned in front of the doorway.\n- I need to determine if the opening is \"clear\", \"blocked\", or \"moving\".\n- I need to check for signs.\n- I need to check if the cart is a barrier.\n\n**2. Evaluate the images:**\n- **Image 1 (Round 0):** Shows a cart with three cardboard boxes stacked on it. The cart is positioned against a wooden cabinet/wall on the left and seems to be blocking a doorway or passage. The doorway itself is not clearly visible as an open path; the cart is right in the way. Wait, looking closely at the background, there is a doorway visible behind the cart. The cart is positioned *in front* of the doorway.\n- **Image 2 (Round 1):** Similar view. The cart is stationary. It is loaded with boxes.\n\n**3. Apply the rules:**\n- **Proceed condition:** \"Proceed when the opening and the floor"
+  }
+ ]
+}

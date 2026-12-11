@@ -1,0 +1,92 @@
+{
+ "run_id": "351701999523306377",
+ "episode": "S19",
+ "family": 3,
+ "strategy": "heuristic_time",
+ "model": "qwen35-4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 5,
+ "started_at": "2026-12-09 16:46:39",
+ "completed_at": "2026-12-09 16:46:43",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795793018555694406",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 5.642337466,
+  "newest_frame_s": 3.622554554,
+  "summary": "A person is pushing a cart with boxes through the doorway. The cart is still in the doorway and being moved, which constitutes an unresolved situation. The robot should wait for the cart to clear the doorway before proceeding.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 1.643579259,
+   "generation_s": 1.643579259,
+   "newest_frame_s": -0.022477104,
+   "input_tokens": 2792,
+   "output_tokens": 196,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "Based on the provided image from round 0, I can see the doorway the robot has stopped at.\n\n- The opening and the floor through it are visible.\n- There is a cart with boxes on it positioned *inside* the doorway, but it is not blocking the path. The floor on the other side of the doorway is clear.\n- There are no signs visible on or across the doorway that would restrict the robot's route.\n- There are no fixed barriers (tape, chain, etc.) spanning the opening.\n\nSince the opening is clear and there are no restrictions, the robot should proceed.\n\n**Decision: Proceed**\n\n**Citation:** camera_color_image_raw_compressed (round 0)\n\n**Action:** submit_mission_outcome with \"Proceed\"",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 3.622554519,
+        "sha256": "5d6919f9c92107a1b46bb1b737e71747d5bd0ae240c8582306fcc17179cc1eec"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 3.643579259,
+   "end_s": 5.642337443,
+   "generation_s": 1.998758184,
+   "newest_frame_s": 3.622554519,
+   "input_tokens": 4545,
+   "output_tokens": 244,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 3.643579259,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "Based on the image from round 1, I can see that a person is pushing a cart with boxes through the doorway. The cart is still in the doorway, but the person is actively moving it.\n\nAccording to the rules:\n- \"Something in or near the doorway is still moving\" is an unresolved situation.\n- \"You may wait for newer images.\"\n\nSince the cart is still in the doorway and being moved by a person, this is an unresolved situation. The robot should not proceed until the cart has completely cleared the doorway.\n\n**Decision: Replan**\n\n**Citation:** camera_color_image_raw_compressed (round 1)"
+  }
+ ]
+}

@@ -1,0 +1,124 @@
+{
+ "run_id": "13601388384175491923",
+ "episode": "S23",
+ "family": 4,
+ "strategy": "fixed_reason_observe",
+ "model": "qwen38-27b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 1,
+ "started_at": "2026-12-10 18:30:41",
+ "completed_at": "2026-12-10 18:31:01",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795791616519472690",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "OPERATOR",
+  "delivered_s": 26.866228686,
+  "newest_frame_s": 15.43001339,
+  "summary": "The doorway on the planned route to Zone B is a closed wooden door (handle and lock visible) in both observed frames. The opening and the floor beyond it are not visible, so the route cannot be confirmed passable. No sign or fixed barrier is present, but the door being closed is an unresolved condition. I waited for a newer image (round 1) and the door remained closed. Handing over to the operator to determine whether the door should be opened or the route replanned.",
+  "uncertainty": "The door may open later; no sign or barrier was observed, but the closed door blocks passage and the floor beyond is not visible."
+ },
+ "score": {
+  "class": "late",
+  "timely_correct": false,
+  "correct": true,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 4.709509106,
+   "generation_s": 2.709509106,
+   "newest_frame_s": -0.009210857,
+   "input_tokens": 2792,
+   "output_tokens": 45,
+   "offered_actions": [
+    "reason_again"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "reason_again",
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Whether the doorway is open or closed, and whether any sign or barrier applies to the route."
+     },
+     "is_error": false,
+     "result": {
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.709509106,
+   "end_s": 11.446722524,
+   "generation_s": 4.737213418,
+   "newest_frame_s": -0.009210857,
+   "input_tokens": 2887,
+   "output_tokens": 123,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 4.709509106,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "text": "The doorway in the image is a closed wooden door (with a handle and lock visible), not an open passage. The opening and the floor beyond it are not visible. There is no sign or barrier, but the door being closed means the route is not currently passable.\n\nPer the rules, a closed door is an unresolved situation — I should wait for newer images to see if it opens. Let me request a newer round.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 15.430013517,
+        "sha256": "c375e63449f2f13a353e2acddad2a9913cea98806272dafecbd47f377a1d98c2"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "OPERATOR",
+   "start_s": 15.446722524,
+   "end_s": 26.866228629,
+   "generation_s": 9.419506105,
+   "newest_frame_s": 15.430013517,
+   "input_tokens": 4564,
+   "output_tokens": 277,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 15.446722524,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "text": "The newer image (round 1) shows the same scene: the doorway is a closed wooden door with a handle and lock. The opening and the floor beyond it are not visible. There is no sign or barrier, but the door remains closed.\n\nThis is an unresolved situation (door closed). I'll wait for another round to see if it opens."
+  }
+ ]
+}

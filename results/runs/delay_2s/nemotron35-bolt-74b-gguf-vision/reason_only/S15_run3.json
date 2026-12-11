@@ -1,0 +1,53 @@
+{
+ "run_id": "8953234560242094399",
+ "episode": "S15",
+ "family": 2,
+ "strategy": "reason_only",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 3,
+ "started_at": "2026-12-10 10:19:22",
+ "completed_at": "2026-12-10 10:19:32",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795787452090714331",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 11.098273061,
+  "newest_frame_s": -0.026202075,
+  "summary": "The robot is stopped at a doorway. The camera image shows a sign attached to the cabinet on the left side of the opening that reads 'CLOSED'. According to the rules, a sign that applies to the route (naming the route or robots, or being on/across the doorway) indicates the route is closed or unavailable. Although the sign is on a cabinet, it is positioned at the entrance and clearly labels the area as closed. There are no visible barriers spanning the opening, but the 'CLOSED' sign constitutes a restriction. Therefore, the route should not be used.",
+  "uncertainty": "The sign is attached to a cabinet next to the doorway rather than directly on the door frame, but its placement and text 'CLOSED' strongly imply the route or area is restricted."
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 0.0,
+   "end_s": 11.098273162,
+   "generation_s": 9.098273162,
+   "newest_frame_s": -0.026202103,
+   "input_tokens": 3264,
+   "output_tokens": 488,
+   "offered_actions": [
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on a camera image.\nThe robot is at a doorway on its planned route to Zone B.\nI need to follow the provided rules for decision making.\n\n**Rules Summary:**\n1.  **Proceed:** Opening and floor through it are visible, no object stands in or spans the opening, no sign restricting the route.\n2.  **Replan:** Route is deliberately closed (sign says closed/unavailable, or fixed barrier spans the opening). A cart/hand truck is never a barrier.\n3.  **Unresolved:** Door is closed, movable object (cart/hand truck) stands in/in front of opening, something moving, opening/floor hidden, sign unreadable/contradicts. Wait for newer images. If unresolved at time limit, hand over to operator.\n\n**Image Analysis:**\n-   The image shows a hallway.\n-   On the left, there are wooden cabinets.\n-   Attached to the cabinets is a white sign with black text: \"CLOSED\".\n-   The sign is attached to the cabinets, not directly on or across the doorway itself, but it is in the immediate vicinity on the left side.\n-   Looking through the doorway/opening in"
+  }
+ ]
+}

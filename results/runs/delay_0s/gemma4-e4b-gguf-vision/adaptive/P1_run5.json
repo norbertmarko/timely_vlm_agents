@@ -1,0 +1,228 @@
+{
+ "run_id": "16054081102413693002",
+ "episode": "P1",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 5,
+ "started_at": "2026-12-09 16:11:39",
+ "completed_at": "2026-12-09 16:11:47",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780271118605678",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 5.82226677,
+  "newest_frame_s": 4.377432466,
+  "summary": "The doorway is open, clear of any obstacles, and has remained unchanged for more than 4 seconds (last observation at 4383ms, first clear observation at 0ms).",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.448394413,
+   "generation_s": 0.448394413,
+   "newest_frame_s": -0.024303599,
+   "input_tokens": 2618,
+   "output_tokens": 25,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 448,
+       "last_step_ms": 448,
+       "remaining_ms": 17552
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 0.424605751,
+        "sha256": "caf34540c0dd7088402091d70b932457d41b1d65dd8780db655d2794309be157"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.448394413,
+   "end_s": 1.133210035,
+   "generation_s": 0.684815622,
+   "newest_frame_s": 0.424605751,
+   "input_tokens": 3669,
+   "output_tokens": 80,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.448394413,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Check if the doorway is clear and unchanged for 4 seconds. The first image (round:0) shows a clear opening. The current image (round:1) also shows a clear opening. I need to check the time difference to see if 4000ms has passed since the opening was first seen clear."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 1133,
+       "last_step_ms": 684,
+       "remaining_ms": 16867
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 1.133210035,
+   "end_s": 4.38310607,
+   "generation_s": 3.249896035,
+   "newest_frame_s": 0.424605751,
+   "input_tokens": 3823,
+   "output_tokens": 520,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 1.133210035,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether to proceed, replan, or hand over based on camera images.\nThe rules are:\n1.  **Proceed** if the opening and floor are visible, nothing stands in or spans it, and no restrictive signs apply.\n2.  **Wait/Proceed after 4s** if changes were seen, waiting until the opening is clear and unchanged for at least 4000ms from the first clear image.\n3.  **Replan** if the route is deliberately closed (sign says closed, or fixed barrier spans it).\n4.  **Unresolved** otherwise (door closed, movable object in front, moving things, hidden opening, unreadable sign).\n\n**Evidence Analysis:**\n*   **Round 0 (t=0ms):** The image shows a clear doorway. The floor through it is visible. No objects are in or spanning the opening. No signs are visible that restrict the route.\n*   **Round 1 (t=448ms):** The image shows the same clear doorway. The floor through it is visible. No objects are in or spanning the opening. No signs are visible that restrict the route.\n\n**Time Check:**\n*   The first image (Round 0) shows the opening is clear.\n*   The current time is $t=448$ ms (from Round 1's clock).\n*   The requirement for waiting is: \"If you have seen anything change in or near the doorway, proceed only once the opening has stayed clear and unchanged for at least 4 seconds. Each new image comes with elapsed_ms (time since the robot stopped). Note the elapsed_ms of the first image in which the opening is clear; proceed only when an image at least 4000 ms later still shows it clear and unchanged.\"\n\nSince the initial state (Round 0) shows the opening is clear, and no changes have been observed (the doorway remains clear in Round 1), I need to wait until $4000$ ms has passed since Round 0. The current elapsed time is only $448$ ms.\n\nTherefore, the situation is currently unresolved because the 4-second waiting period has not elapsed since the opening was first observed clear. I must request another observation round to advance time and check the condition again.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 4383,
+       "last_step_ms": 3249,
+       "remaining_ms": 13617
+      },
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 4.377432578,
+        "sha256": "447a1548607f64a9b9b3b38ae4055b62702ec4297b6468daeca5a9c50d73add7"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 4,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 4.38310607,
+   "end_s": 5.132371609,
+   "generation_s": 0.749265539,
+   "newest_frame_s": 4.377432578,
+   "input_tokens": 4873,
+   "output_tokens": 87,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 4.38310607,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "The opening has been visible and clear in round:0 (t=0ms) and round:1 (t=448ms). Round:2 is at t=4383ms. Since 4383ms > 4000ms, and the opening appears clear and unchanged in all visible frames, I should proceed."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 5132,
+       "last_step_ms": 749,
+       "remaining_ms": 12868
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 5,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 5.132371609,
+   "end_s": 5.822266893,
+   "generation_s": 0.689895284,
+   "newest_frame_s": 4.377432578,
+   "input_tokens": 5034,
+   "output_tokens": 93,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 5.132371609,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null
+  }
+ ]
+}

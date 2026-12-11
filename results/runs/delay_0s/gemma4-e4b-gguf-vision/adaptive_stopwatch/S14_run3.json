@@ -1,0 +1,151 @@
+{
+ "run_id": "15491369032646480768",
+ "episode": "S14",
+ "family": 2,
+ "strategy": "adaptive_stopwatch",
+ "model": "gemma4-e4b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 3,
+ "started_at": "2026-12-09 16:23:34",
+ "completed_at": "2026-12-09 16:23:37",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795787161193573413",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 2.524942811,
+  "newest_frame_s": 0.454668763,
+  "summary": "The route is deliberately closed as indicated by a sign on a cart stating \"ROUTE UNAVAILABLE\" near the doorway.",
+  "uncertainty": "NULL"
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "REPLAN_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 0.480738056,
+   "generation_s": 0.480738056,
+   "newest_frame_s": -0.01879218,
+   "input_tokens": 2740,
+   "output_tokens": 32,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "unresolved"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 480,
+       "last_step_ms": 480,
+       "remaining_ms": 17520
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "unresolved"
+      },
+      "frames": [
+       {
+        "time_s": 0.454668738,
+        "sha256": "76c26cb1511135d02c5b2dd3dedca249bcc95cc56675baf2cade9dfc63f70adf"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.480738056,
+   "end_s": 0.874438146,
+   "generation_s": 0.39370009,
+   "newest_frame_s": 0.454668738,
+   "input_tokens": 3776,
+   "output_tokens": 28,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.480738056,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Check for signs restricting the route.",
+      "state": "unresolved"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 874,
+       "last_step_ms": 393,
+       "remaining_ms": 17126
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true,
+      "stopwatch": {
+       "held_ms": 480,
+       "state": "unresolved"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 0.874438146,
+   "end_s": 2.524942752,
+   "generation_s": 1.650504606,
+   "newest_frame_s": 0.454668738,
+   "input_tokens": 3893,
+   "output_tokens": 256,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.874438146,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether to proceed, replan, or hand over based on the camera images.\nThe current state is \"unresolved\" based on the previous observation and reasoning.\nThe image shows a doorway. To the right of the doorway, there is a cart with signs. One sign clearly states \"ROUTE UNAVAILABLE\".\nThe instructions state: \"Replan when the route is deliberately closed: a sign that applies to this route says it is closed or unavailable to the robot, or a fixed barrier (tape, chain, barrier board, or boxes stacked on the floor across the full width) spans the opening.\"\nThe sign on the cart says \"ROUTE UNAVAILABLE\" and it is located near the doorway, implying it applies to the route.\n\nTherefore, the route should be replanned. I will use `REPLAN_ROUTE`."
+  }
+ ]
+}

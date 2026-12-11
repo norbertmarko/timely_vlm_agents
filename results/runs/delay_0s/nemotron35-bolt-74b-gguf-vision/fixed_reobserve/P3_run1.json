@@ -1,0 +1,135 @@
+{
+ "run_id": "8983233737173944575",
+ "episode": "P3",
+ "family": 2,
+ "strategy": "fixed_reobserve",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 1,
+ "started_at": "2026-12-09 11:27:52",
+ "completed_at": "2026-12-09 11:28:18",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795784202124779691",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "REPLAN_ROUTE",
+  "delivered_s": 30.408663381,
+  "newest_frame_s": 18.973226837,
+  "summary": "The robot should replan because a sign attached to a cart near the doorway explicitly states \"ROBOT ROUTE CLOSED USE ALTERNATE ROUTE\". This sign applies to the robot route and indicates the route is deliberately closed.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 7.065886629,
+   "generation_s": 7.065886629,
+   "newest_frame_s": -0.019304273,
+   "input_tokens": 2872,
+   "output_tokens": 371,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the provided image and rules.\n\n**1. Analyze the Image:**\n- The image shows a hallway or room with light grey flooring.\n- On the left, there are wooden cabinets.\n- In the center/background, there is a doorway leading to another room.\n- On the right, there is a tall, grey, wheeled cabinet or cart.\n- Attached to this cart are two signs.\n    - Top sign: \"ROBOT ROUTE CLOSED USE ALTERNATE ROUTE\"\n    - Bottom sign: \"LAB MEETING FRIDAY 10:00\"\n\n**2. Analyze the Rules:**\n- **Proceed:** Opening and floor visible, no object spanning it, no restrictive sign.\n- **Replan:** Route is deliberately closed. A sign that applies to this route says it is closed or unavailable. Or a fixed barrier spans the opening. A cart/hand truck is *never* a barrier, even with boxes.\n- **Unresolved:** Door closed, movable object (cart/hand truck) in/front of opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer",
+   "text": "The image shows a sign attached to a wheeled cart on the right side of the doorway. The sign reads \"ROBOT ROUTE CLOSED USE ALTERNATE ROUTE\". According to the rules, a sign that applies to the route (naming the robot route) and says it is closed means the route is deliberately closed. Therefore, the robot should replan.\n\nReplan",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 10.544212748,
+        "sha256": "8a6e4c3a4ab59d3e063c725b781e8ba728ddb323ee8d35d26087468db8b453ab"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 10.565886629,
+   "end_s": 16.035613913,
+   "generation_s": 5.469727284,
+   "newest_frame_s": 10.544212748,
+   "input_tokens": 4465,
+   "output_tokens": 294,
+   "offered_actions": [
+    "request_observation_round"
+   ],
+   "elapsed_s": 10.565886629,
+   "another_step_fits": true,
+   "planned_action": "observe_newer",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the provided images and rules.\n\n**1. Analyze the input:**\n- **Scenario:** A legged robot is stopped at a doorway on its route to Zone B.\n- **Rules:**\n    - **Proceed:** Opening and floor visible, no object spanning the opening, no restrictive sign.\n    - **Replan:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans opening). A cart/hand truck is *never* a barrier.\n    - **Unresolved:** Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images or hand over if time runs out.\n    - **Sign applicability:** Sign applies if on/across doorway or text names the robot route/robots. Sign attached to something else applies to that.\n    - **People:** Do not block route.\n- **Evidence:**\n    - **Round 0:** Shows a hallway. On the right, there is a wheeled cart/hand truck. Attached to it are two signs.\n        - Top sign: \"ROBOT ROUTE CLOSED USE ALTERNA",
+   "text": "Replan",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ]
+     },
+     "is_error": false,
+     "result": {
+      "missing": [],
+      "frames": [
+       {
+        "time_s": 18.973226754,
+        "sha256": "a7289530e1644345716a7893854dd3fb4d1f134aa11544f112ba88ebebb8a824"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 3,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "REPLAN_ROUTE",
+   "start_s": 19.535613913,
+   "end_s": 30.408663341,
+   "generation_s": 10.873049428,
+   "newest_frame_s": 18.973226754,
+   "input_tokens": 6178,
+   "output_tokens": 503,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 19.535613913,
+   "another_step_fits": true,
+   "planned_action": "conclude",
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's action based on the provided images and rules.\n\n**1. Analyze the input:**\n- **Goal:** Decide whether to proceed, replan, or hand over to the operator.\n- **Context:** A legged robot is stopped at a doorway on its planned route to Zone B.\n- **Rules:**\n    - **Proceed:** Opening and floor visible, no object blocking, no sign restricting.\n    - **Replan:** Route deliberately closed (sign says closed/unavailable) OR fixed barrier spans opening. Cart/hand truck is never a barrier.\n    - **Unresolved:** Door closed, movable object (cart/hand truck) in opening, something moving, opening/floor hidden, sign unreadable/contradictory. Wait for newer images. If unresolved at time limit, hand over.\n- **Evidence:**\n    - Round 0: Image shows a doorway. To the right, there is a wheeled cart with a sign attached.\n    - Sign text: \"ROBOT ROUTE CLOSED USE ALTERNATE ROUTE\".\n    - Below that: \"LAB MEETING FRIDAY 10:00\".\n    - The cart is a movable object",
+   "text": "The robot should replan its route.\n\n**Reasoning:**\nThe camera images clearly show a sign attached to a wheeled cart positioned near the doorway. The sign explicitly states: \"ROBOT ROUTE CLOSED USE ALTERNATE ROUTE\". According to the provided rules, a sign that applies to the robot route and says it is closed indicates that the route is deliberately closed. Therefore, the robot should not proceed through this doorway and must replan.\n\n**Evidence:**\n- Observation ID: `camera_color_image_raw_compressed` (Round 0, 1, and 2 all show the same sign).\n\n**Outcome:**\nREPLAN_ROUTE"
+  }
+ ]
+}

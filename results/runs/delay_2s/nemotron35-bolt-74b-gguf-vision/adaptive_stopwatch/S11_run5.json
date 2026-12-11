@@ -1,0 +1,105 @@
+{
+ "run_id": "18004695681498022646",
+ "episode": "S11",
+ "family": 2,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 13:24:45",
+ "completed_at": "2026-12-10 13:25:03",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795785202288249344",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 20.132860416,
+  "newest_frame_s": 8.765330432,
+  "summary": "The doorway is clear and unobstructed. The opening and the floor through it are visible. No objects stand in or span the opening. No signs restrict the route. The latest observation (round 1) shows state 'clear' with held_ms of 0, but since this is the first time seeing it clear after the initial stop, and the rules state to observe again when it first becomes clear, I have now observed it again and it remains clear. The environment is static and safe for passage.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 8.796589459,
+   "generation_s": 6.796589459,
+   "newest_frame_s": -0.019362985,
+   "input_tokens": 3686,
+   "output_tokens": 299,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on the camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a room with light grey flooring. On the left, there are wooden cabinets. In the center, there is a doorway/opening leading to another room. Through the doorway, I can see a brown door and a white wall. On the right, there is a white wall, a TV screen, and some equipment on a stand.\n- **State:** The opening is visible. The floor through it is visible. There are no objects standing in or spanning the opening. There are no signs visible on or across the doorway. The doorway itself is open (it's an opening in a wall partition).\n- **Action:** The instructions say: \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\n- **Constraint:** \"When the opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\"\n\nSo, I need to:\n1.  Set state to \"clear\".\n2.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "clear"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 8796,
+       "last_step_ms": 8796,
+       "remaining_ms": 9204
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "clear"
+      },
+      "frames": [
+       {
+        "time_s": 8.765330511,
+        "sha256": "234e6f0b6456d7528f8995a6eeb6c938c5a1a8d97581c5c46fc010345388334f"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 8.796589459,
+   "end_s": 20.132860452,
+   "generation_s": 9.336270993,
+   "newest_frame_s": 8.765330511,
+   "input_tokens": 4873,
+   "output_tokens": 434,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 8.796589459,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide the robot's next action based on the camera images.\nThe robot is at a doorway on its route to Zone B.\nI need to follow the specific rules provided in the prompt.\n\n**Rules Summary:**\n1.  **State Setting:** With every step, set state to one word for the opening in the newest image: `clear`, `blocked`, or `moving`.\n2.  **Proceed Condition:** Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\n3.  **First Clear Rule:** When the opening first becomes clear, report `clear` and observe again. Never conclude `Proceed` in the step where you first see it clear.\n4.  **Hold Time Rule:** If you have seen anything change in or near the doorway, proceed only once the latest stopwatch shows state `clear` with `held_ms` of at least 4000. `held_ms` counts only the state shown next to it; a blocked or moving time never counts as clear.\n5.  **Replan Condition:** Replan when the route is deliberately closed: a sign that applies to this"
+  }
+ ]
+}

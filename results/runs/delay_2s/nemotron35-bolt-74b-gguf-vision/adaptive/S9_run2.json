@@ -1,0 +1,95 @@
+{
+ "run_id": "216185471689506213",
+ "episode": "S9",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 2,
+ "started_at": "2026-12-10 12:28:30",
+ "completed_at": "2026-12-10 12:28:47",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780648794770352",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 19.452802896,
+  "newest_frame_s": -0.021504176,
+  "summary": "The doorway is open, the floor through it is visible, no object stands in or spans the opening, and no sign restricts the route. The cart on the right is not a barrier.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "wrong",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "reason",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 9.064292155,
+   "generation_s": 7.064292155,
+   "newest_frame_s": -0.021504112,
+   "input_tokens": 3486,
+   "output_tokens": 313,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Evidence Analysis:**\n- I have one image from round 0.\n- The image shows a hallway.\n- On the left, there are wooden cabinets.\n- In the center/background, there is a doorway leading to another room.\n- The doorway appears open. I can see through it into another room with a wooden door further back.\n- The floor through the opening is visible (grey flooring).\n- There are no objects standing in or spanning the opening.\n- There are no signs visible on or across the doorway.\n- There is a TV on a stand on the right, but it's not blocking the doorway.\n- There is a cart/hand truck on the far right, but it's not in the doorway.\n- The robot has stopped at the doorway.\n\n**Decision Criteria:**\n- **Proceed:** Opening and floor through it visible, no object in/spanning opening, no sign restricting route.\n- **Replan:** Sign says closed/unavailable, or fixed barrier spans opening. (Cart/hand truck is never a barrier).\n- **Unresolved:** Door closed, movable object in opening, something moving, opening",
+   "text": "I will first examine the initial image to assess the doorway status.",
+   "tools": [
+    {
+     "tool": "reason_again",
+     "arguments": {
+      "focus": "Review the initial image to determine if the doorway is open, clear of obstacles, and free of restricting signs."
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9064,
+       "last_step_ms": 9064,
+       "remaining_ms": 8936
+      },
+      "message": "Continue reviewing the same immutable observations. No newer evidence was collected.",
+      "ok": true
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 9.064292155,
+   "end_s": 19.452802961,
+   "generation_s": 8.388510806,
+   "newest_frame_s": -0.021504112,
+   "input_tokens": 3351,
+   "output_tokens": 426,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 9.064292155,
+   "another_step_fits": false,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\nThe initial image shows:\n- A doorway on the right side of the image.\n- The doorway appears to be open.\n- Through the doorway, I can see another room with a wooden door and some equipment.\n- The floor through the doorway is visible.\n- There are no objects standing in or spanning the opening.\n- There are no signs visible that apply to this route restricting it.\n- There is a cart/hand truck on the right side of the image, but it is not in the doorway or spanning the opening. The rules state \"A cart or hand truck is never a barrier, even when it carries boxes.\" and \"People walking past or through the doorway do not block the route.\" The cart is stationary and to the side.\n\nWait, I need to check the timing. The initial image has elapsed_ms: 0. The rules say:\n- \"If you have seen anything change in or near the doorway, proceed only once the opening has stayed clear and unchanged for at least 4 seconds. Each new image comes with elapsed_ms (time since the robot stopped). Note the elapsed_ms of the first image in which the opening",
+   "text": "Based on the initial image, the doorway is open, the floor through it is visible, no object stands in or spans the opening, and there are no signs restricting the route. The cart on the right is not in the doorway and is never considered a barrier. The situation is clear and unchanged.\n\nI will submit the mission outcome to proceed."
+  }
+ ]
+}

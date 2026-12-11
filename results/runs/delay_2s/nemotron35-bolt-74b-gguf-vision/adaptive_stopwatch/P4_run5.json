@@ -1,0 +1,100 @@
+{
+ "run_id": "3956818232783194382",
+ "episode": "P4",
+ "family": 3,
+ "strategy": "adaptive_stopwatch",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 2.0,
+ "repeat": 5,
+ "started_at": "2026-12-10 13:23:20",
+ "completed_at": "2026-12-10 13:23:48",
+ "status": "failed_safe",
+ "terminal_reason": "invalid_decision",
+ "trigger_ns": "1795781149532156798",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": null,
+ "score": {
+  "class": "no_decision",
+  "timely_correct": false,
+  "correct": false,
+  "timely": false,
+  "label_at_delivery": null
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "observe",
+   "status": "completed",
+   "outcome": null,
+   "start_s": 0.0,
+   "end_s": 9.782309738,
+   "generation_s": 7.782309738,
+   "newest_frame_s": -0.027075606,
+   "input_tokens": 3682,
+   "output_tokens": 334,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether a robot should proceed through a doorway based on camera images.\n\n**1. Analyze the initial evidence:**\n- **Image:** I see a doorway in the background.\n- **Opening:** The doorway itself appears open. It's a rectangular opening in a wall.\n- **Floor through it:** The floor through the doorway is visible. It looks like a continuation of the grey floor.\n- **Objects in/near opening:** There is a white cart or hand truck with wheels standing just inside the doorway/opening. It has a pegboard-like surface and some cables or tubes on top. It is positioned centrally in the opening.\n- **Signs:** I don't see any signs on or across the doorway. There's a light switch on the wall to the right, but that's not a sign restricting the route.\n- **Movement:** The image is static. I can't see movement, but the presence of the cart is the key factor.\n\n**2. Apply the rules:**\n- **Proceed conditions:** \"Proceed when the opening and the floor through it are visible, no object stands in or spans the opening, and no sign that applies to this route restricts it.\"\n    - Opening visible? Yes.\n    - Floor",
+   "text": "I need to inspect the doorway area more closely to determine if the cart is blocking the opening or just standing nearby, and to check for any signs.",
+   "tools": [
+    {
+     "tool": "request_observation_round",
+     "arguments": {
+      "observations": [
+       "camera_color_image_raw_compressed"
+      ],
+      "state": "doorway opening with cart inside"
+     },
+     "is_error": false,
+     "result": {
+      "clock": {
+       "deadline_ms": 18000,
+       "elapsed_ms": 9782,
+       "last_step_ms": 9782,
+       "remaining_ms": 8218
+      },
+      "missing": [],
+      "stopwatch": {
+       "held_ms": 0,
+       "state": "doorway opening with cart inside"
+      },
+      "frames": [
+       {
+        "time_s": 9.748495151,
+        "sha256": "9436e61ff3b296e434958d1beb625df1edf9a8115ca4be77e932567cb33470ab"
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "step": 2,
+   "action": null,
+   "status": "rejected",
+   "outcome": null,
+   "start_s": 9.782309738,
+   "end_s": 29.766177267,
+   "generation_s": 17.983867529,
+   "newest_frame_s": 9.748495151,
+   "input_tokens": 4881,
+   "output_tokens": 1024,
+   "offered_actions": [
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": null,
+   "another_step_fits": null,
+   "planned_action": null,
+   "error": "The generation did not choose a required meta-action.",
+   "reasoning": "The user wants me to decide the robot's next action based on the camera images.\nThe robot is stopped at a doorway.\nI need to evaluate the state of the doorway based on the provided rules.\n\n**Rules Summary:**\n1.  **State:** Set state to `clear`, `blocked`, or `moving` for the opening in the newest image.\n2.  **Proceed Condition:** Opening and floor through it are visible, no object stands in or spans the opening, no sign restricts it.\n3.  **First Clear:** If opening first becomes clear, report clear and observe again. Never conclude Proceed in the step where you first see it clear.\n4.  **Hold Condition:** If anything changes in/near doorway, proceed only once latest stopwatch shows state `clear` with `held_ms` >= 4000.\n5.  **Replan Condition:** Route deliberately closed (sign says closed/unavailable, or fixed barrier spans full width). Cart/hand truck is never a barrier.\n6.  **Unresolved Condition:** Door closed, movable object (cart/hand truck) stands in or in front of opening, something moving, opening/floor hidden, or sign unreadable/contradicts"
+  }
+ ]
+}

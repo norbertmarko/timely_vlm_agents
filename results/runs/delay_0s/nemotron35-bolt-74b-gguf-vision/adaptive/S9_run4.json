@@ -1,0 +1,55 @@
+{
+ "run_id": "5127101555208988751",
+ "episode": "S9",
+ "family": 1,
+ "strategy": "adaptive",
+ "model": "nemotron35-bolt-74b-gguf-vision",
+ "added_delay_s": 0.0,
+ "repeat": 4,
+ "started_at": "2026-12-09 13:36:42",
+ "completed_at": "2026-12-09 13:36:53",
+ "status": "completed",
+ "terminal_reason": "outcome_submitted",
+ "trigger_ns": "1795780648794770352",
+ "deadline_s": 18.0,
+ "context_size": 49152,
+ "decision": {
+  "outcome": "PROCEED_CURRENT_ROUTE",
+  "delivered_s": 9.733625936,
+  "newest_frame_s": -0.021504176,
+  "summary": "The doorway is open, the floor through it is visible, no object blocks the opening, and no restrictive sign is present. The robot can proceed.",
+  "uncertainty": null
+ },
+ "score": {
+  "class": "timely_correct",
+  "timely_correct": true,
+  "correct": true,
+  "timely": true,
+  "label_at_delivery": "PROCEED_CURRENT_ROUTE"
+ },
+ "steps": [
+  {
+   "step": 1,
+   "action": "conclude",
+   "status": "completed",
+   "outcome": "PROCEED_CURRENT_ROUTE",
+   "start_s": 0.0,
+   "end_s": 9.73362598,
+   "generation_s": 9.73362598,
+   "newest_frame_s": -0.021504112,
+   "input_tokens": 3480,
+   "output_tokens": 529,
+   "offered_actions": [
+    "request_observation_round",
+    "reason_again",
+    "submit_mission_outcome"
+   ],
+   "elapsed_s": 0.0,
+   "another_step_fits": true,
+   "planned_action": null,
+   "error": null,
+   "reasoning": "The user wants me to decide whether the robot should proceed, replan, or hand over to the operator based on camera images.\n\n**Initial Analysis:**\n1.  **Goal:** Decide if the robot can proceed through the doorway to Zone B.\n2.  **Rules:**\n    *   **Proceed:** Opening and floor visible, no object blocking, no restrictive sign.\n    *   **Wait/Stability:** If changes seen, wait 4 seconds (4000ms) for stability.\n    *   **Replan:** Deliberately closed (sign saying closed/unavailable) or fixed barrier spanning full width. Cart/hand truck is NOT a barrier.\n    *   **Unresolved:** Door closed, movable object blocking, something moving, opening/floor hidden, sign unreadable/contradictory.\n    *   **Time Limit:** 18000ms total (from the `clock` object in the prompt: `deadline_ms: 18000`).\n    *   **Initial Evidence:** Round 0 is provided. It shows a hallway.\n    *   **Action:** I need to look at the image. The image shows a doorway in the background. It looks open. There",
+   "text": "I will analyze the initial image to determine the state of the doorway.\n\n**Observation from Round 0:**\n- The image shows a hallway with a doorway in the background.\n- The doorway appears to be open.\n- The floor through the doorway is visible.\n- There are no objects standing in or spanning the opening.\n- There are no signs visible on or across the doorway that restrict the route.\n- The environment appears static.\n\n**Decision:**\nThe conditions for proceeding are met: the opening and floor are visible, no object blocks the opening, and no restrictive sign is present. I do not need to wait for stability as nothing is moving or changing.\n\nI will submit the mission outcome to proceed.\n\n**Evidence:**\n- Observation ID: `camera_color_image_raw_compressed` (from Round 0).\n\n**Outcome:**\n- `PROCEED_CURRENT_ROUTE`\n\nLet's submit.</think>"
+  }
+ ]
+}
