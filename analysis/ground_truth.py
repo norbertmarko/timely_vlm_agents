@@ -1,4 +1,4 @@
-"""Ground truth from episodes.yaml: the family and the labelled timeline of each recording.
+"""Ground truth from gt/: the family and the labelled timeline of each recording.
 
 Timelines are in seconds from the recording start, half-open [from, to). A time past the last
 interval (after the clip ends) has no label.
@@ -38,16 +38,17 @@ class Episode:
         )
 
 
-def load_episodes(path: Path, main_pattern: str) -> dict[str, Episode]:
+def load_episodes(folder: Path, main_pattern: str) -> dict[str, Episode]:
     pattern = re.compile(main_pattern)
+    files = [yaml.safe_load(path.read_text()) for path in sorted(folder.glob("*.yaml"))]
     return {
-        episode_id: Episode(
-            id=episode_id,
+        data["id"]: Episode(
+            id=data["id"],
             family=data["family"],
             recording_start_ns=int(data["recording_start_ns"]),
             trigger_s=float(data["trigger_s"]),
             timeline=tuple((float(i["from_s"]), float(i["to_s"]), i["label"]) for i in data["timeline"]),
-            main=bool(pattern.match(episode_id)),
+            main=bool(pattern.match(data["id"])),
         )
-        for episode_id, data in yaml.safe_load(path.read_text()).items()
+        for data in files
     }

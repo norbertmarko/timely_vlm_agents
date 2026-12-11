@@ -41,7 +41,7 @@ def read_captions(path: Path = ROOT / "captions.md") -> dict[str, str]:
 def main() -> int:
     cfg = load_config()
     runs, turns = load_runs()
-    episodes = load_episodes(ROOT / "episodes.yaml", cfg.main_episode_pattern)
+    episodes = load_episodes(ROOT / "gt", cfg.main_episode_pattern)
     scored = score(runs, episodes)
 
     problems = validate.report(runs, scored, episodes, cfg, RESULTS)

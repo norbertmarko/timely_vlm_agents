@@ -11,7 +11,7 @@
 |---|---|
 | `results/runs/<delay>/<model>/<strategy>/` | One JSON file per run: every step, the decision, and its score |
 | `results/` | The tables, figures and numbers computed from the runs |
-| `episodes.yaml` | What each recording shows, and the correct decision over time |
+| `gt/` | The ground truth: what each recording shows, and the correct decision over time |
 | `prompts/` | The goal, and the instructions and settings of each strategy |
 | `analysis/` | The scoring, statistics and figures |
 | `assets/go2_description/` | The robot model that the recordings load |
