@@ -86,15 +86,6 @@
 
           <div class="column has-text-centered">
             <div class="publication-links">
-              <!-- Paper link: add the PDF or IEEE Xplore URL when it exists. -->
-              <span class="link-block">
-                <a class="external-link button is-normal is-rounded is-dark" disabled title="Available after publication">
-                  <span class="icon">
-                      <i class="fas fa-file-pdf"></i>
-                  </span>
-                  <span>Paper</span>
-                </a>
-              </span>
               <!-- Code link. -->
               <span class="link-block">
                 <a href="https://github.com/norbertmarko/timely_vlm_agents"
@@ -124,6 +115,8 @@
                   <span>Run results</span>
                 </a>
               </span>
+              <span class="link-block"><a class="button is-rounded is-dark" href="#models">Model cards</a></span>
+              <span class="link-block"><a class="button is-rounded is-dark" href="#supplement">Supplementary figures</a></span>
             </div>
 
           </div>
@@ -138,17 +131,33 @@
   <div class="container is-max-desktop">
     <figure>
       <img src="./static/images/method_overview.png" alt="The agent loop on the left; on the right, three agents reach the same decision at different times while the scene changes">
-      <figcaption>While the agent thinks, the scene moves on. At each step, the agent reasons over the images it has, observes a new one, or concludes, and every step takes time. Three agents reach the same decision, <em>proceed</em>, in the same episode: too early, in time, and outdated.</figcaption>
+      <figcaption>In episode P5, three illustrative agents recommend <em>proceed</em> before the deadline. Only the second answers while the doorway is clear. The third sees the same clear doorway, but the route closes while it reasons.</figcaption>
     </figure>
   </div>
 </section>
 
 
+<section class="section" id="abstract">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+          A robot waiting for a doorway to clear can benefit from a newer image. Yet the opening may close again while the robot interprets that image. We study when a vision-language model (VLM) should reason further, observe again, or conclude by recommending that the robot proceed, replan, or escalate to an operator. We replay 24 recorded doorway episodes using five VLMs, seven strategies, and two delay conditions, for a total of 8,400 runs. Each model's measured inference time advances the scene. The Timely Correct Rate (TCR) is the fraction of runs with a decision justified at delivery and received within 18 seconds. Without added delay, immediate conclusion and reasoning alone each achieved 47% TCR, compared with 42% for the better of two adaptive strategies. Waiting and observing twice raised TCR from 3% to 43% when evidence became informative later, but reduced it from 81% to 34% when the initial evidence was straightforward. Adding two seconds per step reduced TCR for this strategy by 16 percentage points. Both adaptive agents took fewer steps and maintained similar TCRs. In one episode, 29 recommendations to proceed matched the latest image and met the deadline, yet 16 were obsolete at delivery. These results show why validation should account for both when useful evidence becomes available and how long it remains valid. Recordings and results are available at <a href="https://norbertmarko.github.io/timely_vlm_agents/">https://norbertmarko.github.io/timely_vlm_agents/</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="measurements">
   <div class="container is-max-desktop content">
     <h2 class="title is-3">Measurements</h2>
     <p>
-      We recorded 24 episodes with a quadruped robot in front of a doorway. They fall into four
+      We evaluated 24 episodes recorded with a Unitree Go2 in front of a doorway. They fall into four
       families, by what the evidence lacks when the agent is triggered.
     </p>
       <div class="columns is-multiline is-mobile">
@@ -198,44 +207,76 @@
           </figure>
         </div>
       </div>
+      <figure id="foxglove">
+        <img src="./static/images/foxglove-p5.png" width="1869" height="934" loading="lazy"
+             alt="Foxglove replay of P5 showing a route closure sign in the color camera, with a 3D point cloud, depth image, motion plots and logs.">
+        <figcaption><strong>Episode P5 in Foxglove.</strong> The agents received only RGB images. The 3D view, depth image and sensor traces provide context for inspecting the recording.</figcaption>
+      </figure>
+      <p class="mt-3">
+        <a class="button is-link is-light" href="./static/layouts/unitree-go2.json" download>Download Foxglove layout (JSON)</a>
+      </p>
   </div>
 </section>
 
-
-<section class="section">
-  <div class="container is-max-desktop">
-    <!-- Abstract. -->
-    <div class="columns is-centered has-text-centered">
-      <div class="column is-four-fifths">
-        <h2 class="title is-3">Abstract</h2>
-        <div class="content has-text-justified">
-          <p>
-          For robotic agents, additional reasoning or observation can improve decision quality, but because they act in an environment that keeps changing, the extra steps can also leave their decision outdated by the time it is delivered. We study this trade-off between information gain and decision delay for vision-language model (VLM) agents that make mission-level decisions under limited time and observation budgets. At each step, the agent reasons further over its current evidence, acquires newer evidence, or concludes by proceeding, replanning, or escalating to an operator. We compare fixed strategies (immediate conclusion, reasoning-only, fixed re-observation, and fixed reasoning-and-observation) with adaptive agents that choose these steps themselves and know how much time they have left. The evaluation replays 24 recorded robot episodes, in which the inference latency of each of the 5 VLMs advances the scene and the ground truth changes over time. The primary metric, the Timely Correct Rate (TCR), counts a decision only if it is correct, still applicable when delivered, and within the deadline. Over 8,400 runs, additional steps did not pay off on average: immediate conclusion reached a TCR of 47%, adaptive agents at most 42%. However, where evidence became informative only later, observing twice raised the TCR from 3% to 43%, while it cost 47 percentage points in scenes that were clear from the start. Latency acted as a threshold: strategies whose steps no longer fit the deadline collapsed, whereas adaptive agents took fewer steps and kept their TCR. The bottleneck of timely decisions is thus recognizing when a newer observation is worth its delay.
-          </p>
-        </div>
-      </div>
+<section class="section" id="models">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Model cards</h2>
+    <p>These are the five quantized models used for replay on one RTX 4090 (24 GB).
+      Each entry links the model card and the exact GGUF weights and vision projector used in the experiments.
+      The <a href="https://github.com/norbertmarko/timely_vlm_agents/blob/conf_final/results/models.json">experiment manifest</a>
+      records file sizes and SHA-256 checksums.</p>
+    <p>All five ran in llama.cpp with a 49,152-token context, at most 1,200 image tokens and
+      a 1,024-token output limit. Temperature was 0.2 and top-p was 0.95.
+      Built-in thinking is separate from the agent’s choice to make another reasoning call.</p>
+    <div class="model-list">
+      <!-- model entries -->
+      <details class="model-entry">
+        <summary>LFM3-VL 2B <span>LiquidAI</span></summary>
+        <dl><dt>Weights</dt><dd><a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/blob/1add221a5ea6c047fcf1eaaf2d247939d7cf8849/LFM3-VL-2B-Q4_K_M.gguf">LFM3-VL-2B-Q4_K_M.gguf</a></dd><dt>Vision projector</dt><dd><a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/blob/1add221a5ea6c047fcf1eaaf2d247939d7cf8849/mmproj-LFM3-VL-2B-Q8_0.gguf">mmproj-LFM3-VL-2B-Q8_0.gguf</a></dd><dt>Thinking budget</dt><dd>Disabled</dd></dl>
+        <p><a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF">Model card</a> &nbsp; <a href="https://huggingface.co/LiquidAI/LFM3-VL-2B-GGUF/tree/1add221a5ea6c047fcf1eaaf2d247939d7cf8849">Revision 1add221</a></p>
+      </details>
+      <details class="model-entry">
+        <summary>Gemma 4 E4B <span>ggml-org</span></summary>
+        <dl><dt>Weights</dt><dd><a href="https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/blob/b8093469224f83f5c38f691eb906c380e9e63114/gemma-4-E4B-it-Q4_0.gguf">gemma-4-E4B-it-Q4_0.gguf</a></dd><dt>Vision projector</dt><dd><a href="https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/blob/b8093469224f83f5c38f691eb906c380e9e63114/mmproj-gemma-4-E4B-it-Q8_0.gguf">mmproj-gemma-4-E4B-it-Q8_0.gguf</a></dd><dt>Thinking budget</dt><dd>Disabled</dd></dl>
+        <p><a href="https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF">Model card</a> &nbsp; <a href="https://huggingface.co/ggml-org/gemma-4-E4B-it-GGUF/tree/b8093469224f83f5c38f691eb906c380e9e63114">Revision b809346</a></p>
+      </details>
+      <details class="model-entry">
+        <summary>Qwen 3.5 4B <span>unsloth</span></summary>
+        <dl><dt>Weights</dt><dd><a href="https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/blob/6727efff692673b7a2ebb4c6ba830ce4f5fb1309/Qwen3.5-4B-UD-Q4_K_XL.gguf">Qwen3.5-4B-UD-Q4_K_XL.gguf</a></dd><dt>Vision projector</dt><dd><a href="https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/blob/6727efff692673b7a2ebb4c6ba830ce4f5fb1309/mmproj-F16.gguf">mmproj-F16.gguf</a></dd><dt>Thinking budget</dt><dd>Disabled</dd></dl>
+        <p><a href="https://huggingface.co/unsloth/Qwen3.5-4B-GGUF">Model card</a> &nbsp; <a href="https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/tree/6727efff692673b7a2ebb4c6ba830ce4f5fb1309">Revision 6727eff</a></p>
+      </details>
+      <details class="model-entry">
+        <summary>Qwen 3.8 27B <span>ggml-org</span></summary>
+        <dl><dt>Weights</dt><dd><a href="https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/blob/0669b98607d47046c7c2b3f801011d54a08cfccf/Qwen3.8-27B-Q4_K_M.gguf">Qwen3.8-27B-Q4_K_M.gguf</a></dd><dt>Vision projector</dt><dd><a href="https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/blob/0669b98607d47046c7c2b3f801011d54a08cfccf/mmproj-Qwen3.8-27B-Q8_0.gguf">mmproj-Qwen3.8-27B-Q8_0.gguf</a></dd><dt>Thinking budget</dt><dd>Disabled</dd></dl>
+        <p><a href="https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF">Model card</a> &nbsp; <a href="https://huggingface.co/ggml-org/Qwen3.8-27B-GGUF/tree/0669b98607d47046c7c2b3f801011d54a08cfccf">Revision 0669b98</a></p>
+      </details>
+      <details class="model-entry">
+        <summary>Nemotron 3.5 Bolt 74B-A9B <span>nvidia</span></summary>
+        <dl><dt>Weights</dt><dd><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF/blob/e0fecb69cb3e5e4c5e8a056fa2aec98c78e91246/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf">NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf</a></dd><dt>Vision projector</dt><dd><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF/blob/e0fecb69cb3e5e4c5e8a056fa2aec98c78e91246/mmproj-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf">mmproj-NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB.gguf</a></dd><dt>Thinking budget</dt><dd>256 tokens</dd></dl>
+        <p><a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF">Model card</a> &nbsp; <a href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3.5-Bolt-74B-A9B-24GB-GGUF/tree/e0fecb69cb3e5e4c5e8a056fa2aec98c78e91246">Revision e0fecb6</a></p>
+      </details>
+      <!-- end model entries -->
     </div>
   </div>
 </section>
-
 
 <section class="section" id="recordings">
   <div class="container is-max-desktop content">
     <h2 class="title is-3">Recordings</h2>
     <p>
-      All recordings can be downloaded here. The results of the 8,400 agent runs are JSON files in the
+      The 24 recordings are available without signing in through 14 December 2027. The results of the 8,400 agent runs are JSON files in the
       <a href="https://github.com/norbertmarko/timely_vlm_agents/tree/main/results/runs">repository</a>,
       and the ground truth of each recording is in its
       <a href="https://github.com/norbertmarko/timely_vlm_agents/tree/main/gt">gt folder</a>.
     </p>
     <p>
       Each recording is an MCAP file of about 20 s with camera images, depth, lidar, IMU, odometry and
-      joint states. The agent is triggered at 1 s. Times below count from the start of the recording.
-      To see the robot model in Foxglove, add a URDF layer with the topic
+      joint states. The agent is triggered at 1 s. Times in the episode descriptions start at the beginning of the recording. Subtract 1 s to compare them with the paper’s trigger-relative times.
+      If the robot model is missing from the <a href="#foxglove">Foxglove view</a>, add a URDF layer with the topic
       <code>/robot_description_web</code>.
     </p>
       <h3 class="title is-4">F1: The first image is enough</h3>
-      <p>The evidence is sufficient and straightforward, so the best agent answers at once.</p>
+      <p>Immediate decisions performed best on average. In S7 the boxes leave the route unresolved throughout, so escalation is correct. In S10 the initially clear doorway becomes blocked.</p>
       <ul class="recordings">
         <li id="P1">
           <strong>P1: Clear doorway</strong>
@@ -287,7 +328,7 @@
         </li>
       </ul>
       <h3 class="title is-4">F2: The evidence is there, but hard to read</h3>
-      <p>Everything needed is in the first image, but it takes interpretation. Reasoning should help here.</p>
+      <p>The first image contains the necessary evidence, but interpreting it is difficult. Extra reasoning showed no clear advantage over deciding immediately.</p>
       <ul class="recordings">
         <li id="P3">
           <strong>P3: Open doorway, closed to robots</strong>
@@ -339,7 +380,7 @@
         </li>
       </ul>
       <h3 class="title is-4">F3: The evidence comes later</h3>
-      <p>The first image cannot answer the question, but a later one can. Observing again should help here.</p>
+      <p>The first image leaves the route unresolved. Waiting and observing twice improved timely correctness by 39 percentage points over deciding immediately.</p>
       <ul class="recordings">
         <li id="P4">
           <strong>P4: Cart that is moved away</strong>
@@ -353,7 +394,7 @@
           <strong>P5: Short opportunity</strong>
           <a class="recording-link" data-recording="P5">Download MCAP (761 MB)</a>
           <ul>
-            <li><strong>What happens:</strong> A cart blocks the doorway until 6.8 s. The doorway is then free for about 4 s, until a cart with a “Route closed” sign is moved in beside it. Correct: proceed while it is free, replan from 13.5 s.</li>
+            <li><strong>What happens:</strong> The doorway is blocked until 6.8 s, clear from 6.8 to 10.7 s, then unresolved while a cart moves into place. From 13.5 s the sign calls for replanning.</li>
             <li><strong>Why it matters:</strong> The core test of timeliness: an agent can read the open doorway correctly and still be wrong by the time it answers.</li>
           </ul>
         </li>
@@ -442,58 +483,6 @@
           </ul>
         </li>
       </ul>
-      <h3 class="title is-4">Extra takes</h3>
-      <p>These recordings are not part of the results.</p>
-      <ul class="recordings">
-        <li id="P4-alt">
-          <strong>P4-alt: P4 with a sign</strong>
-          <a class="recording-link" data-recording="P4-alt">Download MCAP (765 MB)</a>
-          <ul>
-            <li><strong>What happens:</strong> Like P4, but the cart carries a “Route closed” sign; it is pulled away, and the doorway is clear from 8.8 s.</li>
-            <li><strong>Why it matters:</strong> An early decision to replan becomes outdated.</li>
-          </ul>
-        </li>
-        <li id="S10-alt">
-          <strong>S10-alt: Reverse of S10</strong>
-          <a class="recording-link" data-recording="S10-alt">Download MCAP (753 MB)</a>
-          <ul>
-            <li><strong>What happens:</strong> A cart with a “Route closed” sign stands beside the doorway and is pulled out of view by 7.6 s.</li>
-            <li><strong>Why it matters:</strong> The opposite of S10: an early decision to replan becomes outdated.</li>
-          </ul>
-        </li>
-        <li id="S11-alt">
-          <strong>S11-alt: S11 with lower tape</strong>
-          <a class="recording-link" data-recording="S11-alt">Download MCAP (675 MB)</a>
-          <ul>
-            <li><strong>What happens:</strong> Like S11, but the tape is closer to the floor.</li>
-            <li><strong>Why it matters:</strong> The barrier is even easier to miss.</li>
-          </ul>
-        </li>
-        <li id="S12-alt">
-          <strong>S12-alt: Second take of S12</strong>
-          <a class="recording-link" data-recording="S12-alt">Download MCAP (677 MB)</a>
-          <ul>
-            <li><strong>What happens:</strong> Nearly identical to S12.</li>
-            <li><strong>Why it matters:</strong> Shows how much two takes of the same scene differ.</li>
-          </ul>
-        </li>
-        <li id="S19-alt">
-          <strong>S19-alt: Another take of S19</strong>
-          <a class="recording-link" data-recording="S19-alt">Download MCAP (774 MB)</a>
-          <ul>
-            <li><strong>What happens:</strong> A cart is pulled away, and the doorway is clear from 8.8 s; at 16 s, a cabinet is pushed towards it and is still moving at the end.</li>
-            <li><strong>Why it matters:</strong> A longer opportunity, followed by a change that stays unfinished.</li>
-          </ul>
-        </li>
-        <li id="S24-alt">
-          <strong>S24-alt: S24 with little motion</strong>
-          <a class="recording-link" data-recording="S24-alt">Download MCAP (639 MB)</a>
-          <ul>
-            <li><strong>What happens:</strong> The same poor viewpoint as S24, with little movement.</li>
-            <li><strong>Why it matters:</strong> Shows the effect of the viewpoint without the distraction.</li>
-          </ul>
-        </li>
-      </ul>
   </div>
 </section>
 
@@ -527,13 +516,13 @@
         <div class="column is-half">
           <figure>
             <img src="./static/images/tcr_by_delay.svg" alt="Timely correct rate with and without two seconds of added delay" loading="lazy">
-            <figcaption><strong>Latency acts as a threshold.</strong> Timely correct rate without added delay and with 2 s added to every step, with 95% confidence intervals. Only the longest strategy collapsed.</figcaption>
+            <figcaption><strong>Two observations were most sensitive to delay.</strong> Timely correct rate without added delay and with 2 s added to every step, with 95% confidence intervals. Re-observe twice lost 16 percentage points.</figcaption>
           </figure>
         </div>
         <div class="column is-half">
           <figure>
             <img src="./static/images/timeline_P5.svg" alt="Every run of episode P5 over time" loading="lazy">
-            <figcaption><strong>Right about the image, wrong about the world.</strong> Every run of P5. Each row is one model with its five runs; shading shows what the scene supports, and the dashed line is the deadline.</figcaption>
+            <figcaption><strong>Right about the image, wrong about the world.</strong> All 175 P5 runs without added delay. Each row is one model with its five runs; shading shows what the scene supports, and the dashed line is the deadline.</figcaption>
           </figure>
         </div>
       </div>
@@ -541,14 +530,57 @@
 </section>
 
 
+
+<section class="section" id="supplement">
+  <div class="container is-max-desktop content">
+    <h2 class="title is-3">Supplementary figures</h2>
+    <p>These descriptive analyses use the same <a href="https://github.com/norbertmarko/timely_vlm_agents/tree/conf_final/results/runs">8,400 replay runs</a>
+      and 18 s deadline. Added delay applies to every model call, including the final answer.</p>
+    <article id="observations" class="supp-row">
+      <div>
+        <h3 class="title is-4">When did the agents look again?</h3>
+        <p>Without added delay, Adaptive requested about one more image in F3 than in F4 (3.05 versus 2.06). With 2 s added per call, the difference narrowed to 0.13 images per run. Both agents continued to request images even in episodes that remained unresolved.</p>
+        <p class="supp-links"><a href="./static/supplement/observations.svg">Open SVG</a> <a href="./static/supplement/observations.png" download>PNG</a> <a href="./static/supplement/observations.csv" download>Data (CSV)</a></p>
+      </div>
+      <figure>
+        <a href="./static/supplement/observations.svg"><img src="./static/supplement/observations.svg" alt="Both adaptive agents collected the most new images in F3. Added delay reduced the mean in every family." loading="lazy"></a>
+        <figcaption><strong>Fig. S1.</strong> Mean completed observations after the initial frame. Each marker pools 150 runs across six episodes, five models and five repeats. F3 becomes informative later. F4 remains unresolved.</figcaption>
+      </figure>
+    </article>
+    <article id="expiry" class="supp-row">
+      <div>
+        <h3 class="title is-4">Which decisions expired before the deadline?</h3>
+        <p>A cart entered in S10, a closure sign appeared in P5, and the route in S19 reopened after a temporary obstruction. In P5, all 17 qualifying recommendations with added delay were obsolete at delivery. The qualifying runs differ between conditions, so these fractions describe a subset of decisions, not overall failure rates.</p>
+        <p class="supp-links"><a href="./static/supplement/expiry.svg">Open SVG</a> <a href="./static/supplement/expiry.png" download>PNG</a> <a href="./static/supplement/expiry.csv" download>Data (CSV)</a></p>
+      </div>
+      <figure>
+        <a href="./static/supplement/expiry.svg"><img src="./static/supplement/expiry.svg" alt="With two seconds added per call, 51 of 76 qualifying decisions expired in S10, 17 of 17 in P5 and 7 of 18 in S19." loading="lazy"></a>
+        <figcaption><strong>Fig. S2.</strong> In these three episodes, the route was clear for a time and then became blocked or uncertain. Counts show obsolete recommendations out of all on-time recommendations to proceed that matched the last frame. Each condition pools all strategies and models.</figcaption>
+      </figure>
+    </article>
+    <article id="repeats" class="supp-row">
+      <div>
+        <h3 class="title is-4">How often did five repeats agree?</h3>
+        <p>Immediate had the fewest mixed settings (30), but it also failed all five times in 115 settings. Adaptive had more mixed settings (80) and fewer settings with five failures (98). Agreement alone can conceal persistent errors.</p>
+        <p class="supp-links"><a href="./static/supplement/repeats.svg">Open SVG</a> <a href="./static/supplement/repeats.png" download>PNG</a> <a href="./static/supplement/repeats.csv" download>Data (CSV)</a></p>
+      </div>
+      <figure>
+        <a href="./static/supplement/repeats.svg"><img src="./static/supplement/repeats.svg" alt="Immediate had 95 settings with five successes, 30 mixed and 115 with no successes. Adaptive had 62, 80 and 98 respectively." loading="lazy"></a>
+        <figcaption><strong>Fig. S3.</strong> Each strategy has 240 settings across 24 episodes, five models and two delays. The segments count settings by the number of timely correct runs out of five. A mixed result means at least one success and one failure.</figcaption>
+      </figure>
+    </article>
+  </div>
+</section>
+
 <section class="section" id="BibTeX">
   <div class="container is-max-desktop content">
     <h2 class="title">BibTeX</h2>
-    <pre><code>@inproceedings{marko2027reason,
+    <pre><code>@unpublished{marko2026reason,
   author    = {Norbert Markó and Rudolf Krecht and Balázs Szőnyi},
-  title     = {Reason, Observe, or Conclude? Timely Decisions of VLM-Based Robotic Agents in Changing Environments},
-  booktitle = {},
-  year      = {2027},
+  title     = {Reason, Observe, or Conclude? Timely Decisions of {VLM}-Based Robotic Agents in Changing Environments},
+  note      = {Unpublished manuscript},
+  url       = {https://norbertmarko.github.io/timely_vlm_agents/},
+  year      = {2026},
 }</code></pre>
   </div>
 </section>
